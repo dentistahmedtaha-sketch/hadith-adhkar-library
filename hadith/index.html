@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short hadith and duas</title>
+<meta name="claude:search" content="A small reference library of short, authentic hadiths from Sahih al-Bukhari and Sahih Muslim, and short adhkar and duas from the Quran and the two Sahihs, for students who don't speak Arabic. Each card shows the Arabic with full vowels, a transliteration, a simple English meaning and the exact source number. Search, filter by topic, hide the meaning to practise memorising. Warm cream, brown, terracotta and teal, with a faint eight-pointed zellige star pattern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF3E4,#241A14);
+--card:light-dark(#F3E6CF,#2F231B);
+--ink:light-dark(#3B2A1E,#F6EBD9);
+--soft:light-dark(#3B2A1EB3,#F6EBD9B3);
+--line:light-dark(#3B2A1E22,#F6EBD922);
+--acc:light-dark(#B4532A,#E9A86A);
+--teal:light-dark(#2A7F7A,#6FC3BC);
+--gold:#D9A441;
+--chip:light-dark(#F3E6CF,#2F231B);
+--on:light-dark(#FBF3E4,#241A14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip}
+body::before{content:"";position:absolute;top:0;right:0;width:min(900px,100%);height:760px;pointer-events:none;z-index:0;opacity:.18;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Cg fill='none' stroke='%23D9A441' stroke-width='1.1'%3E%3Crect x='17' y='17' width='20' height='20'/%3E%3Cpath d='M27 13L41 27L27 41L13 27Z'/%3E%3C/g%3E%3C/svg%3E");background-size:54px;
+ -webkit-mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 70%)}
+header,nav,.wrap,main,footer{position:relative;z-index:1}
+button,input{font:inherit;color:inherit}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.star{display:inline-block;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23D9A441'%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4'/%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;flex:none}
+header .pat{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;padding:40px 0 30px;align-items:center}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 6px;font-weight:600;color:var(--ink)}
+.ar-title{font-family:Amiri,serif;font-size:clamp(24px,3.4vw,32px);direction:rtl;text-align:left;color:var(--acc);margin:0 0 14px}
+.lead{max-width:34em;margin:0;color:var(--soft);font-size:17px}
+.counts{display:flex;gap:26px;margin-top:20px;flex-wrap:wrap}
+.counts b{display:block;font-size:32px;line-height:1;color:var(--teal);font-weight:600}
+.counts span{font-size:14px;color:var(--soft)}
+.today{background:var(--card);border-radius:20px;padding:24px 22px 18px;position:relative;border:1px solid var(--line)}
+.today::before{content:"";position:absolute;top:-11px;left:50%;width:22px;height:22px;margin-left:-11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23D9A441'%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4'/%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.today small{font-size:14px;color:var(--teal);font-weight:600}
+.today .ar{font-size:clamp(28px,4vw,38px);margin:10px 0 8px;color:var(--ink)}
+.today .en{margin:0 0 8px}
+.today .src{font-size:14px;color:var(--soft)}
+.today button{position:absolute;top:14px;right:14px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 14px;font-size:14px;cursor:pointer;min-height:36px}
+.ar{font-family:Amiri,serif;direction:rtl;text-align:right;line-height:2;font-weight:400}
+.q{font-family:"Amiri Quran",Amiri,serif;line-height:2.3}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:8px}
+.tab{border:0;background:none;padding:12px 16px;font-weight:600;font-size:17px;border-bottom:3px solid transparent;cursor:pointer;color:var(--soft);min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0 10px}
+.search{flex:1 1 260px;display:flex}
+.search input{width:100%;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:44px}
+.search input::placeholder{color:var(--soft)}
+.toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;min-height:44px;cursor:pointer;font-size:15px}
+.toggle[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.size{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.size button{border:0;background:none;min-width:44px;min-height:44px;cursor:pointer;font-family:Amiri,serif;font-size:18px}
+.size button+button{border-left:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:15px;cursor:pointer;min-height:40px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.chip i{font-style:normal;opacity:.65;margin-left:4px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main{padding:14px 0 40px}
+.group{margin:8px 0 30px}
+.group h2{font-size:24px;font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.group h2::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23D9A441'%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4'/%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;flex:none}
+.group h2::after{content:"";flex:1 1 40px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.6}
+.group h2 .gar{font-family:Amiri,serif;font-weight:400;color:var(--acc);font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:6px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.badge{display:inline-block;background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+.badge.both{background:var(--teal);color:var(--on)}
+.badge.quran{background:var(--gold);color:#3B2A1E}
+.card .ar{font-size:calc(26px * var(--s,1));color:var(--ink);margin:4px 0 2px}
+.when{font-size:15px;font-weight:600;color:var(--acc)}
+.tr{font-style:italic;color:var(--teal);font-size:15.5px;margin:0}
+.en{margin:0;font-size:16.5px}
+.line{display:block}
+.line em{font-style:normal;font-size:13px;color:var(--soft);font-family:Lora,serif;display:block;direction:ltr;text-align:right;line-height:1.3}
+.meta{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.meta a{text-decoration:none;font-weight:600}
+.meta a:hover{text-decoration:underline}
+.note{font-size:14px;color:var(--soft);margin:2px 0 0;background:var(--bg);border-radius:10px;padding:7px 10px}
+.ex{font-size:12.5px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 9px}
+.copy{margin-left:auto;border:1px solid var(--line);background:none;border-radius:10px;padding:0 10px;min-height:36px;cursor:pointer;font-size:14px}
+body.nomean .en,body.nomean .tr.hideable{filter:blur(6px);cursor:pointer}
+body.nomean .en.shown,body.nomean .tr.shown{filter:none}
+body.notr .tr{display:none}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--soft)}
+footer p{max-width:62em;margin:0 0 8px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 0 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#B4532A">
+<link rel="icon" type="image/png" href="../icons/favicon-48.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+</head>
+<body>
+<header>
+  <div class="pat"></div>
+  <div class="wrap hero">
+    <div>
+      <h1>Short hadith and duas</h1>
+      <p class="ar-title">مكتبة الأحاديث القصيرة والأذكار</p>
+      <p class="lead">Short sayings of the Prophet ﷺ from Sahih al-Bukhari and Sahih Muslim, and short duas from the Quran and the two Sahihs. Each one is checked against its source, with the number so you can look it up.</p>
+      <div class="counts" id="counts"></div>
+    </div>
+    <div class="today" id="today"></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <div class="tabrow" role="tablist">
+      <button class="tab" role="tab" id="tab-hadith" data-tab="hadith">Hadith <span class="ar" style="font-size:18px">· الأحاديث</span></button>
+      <button class="tab" role="tab" id="tab-adhkar" data-tab="adhkar">Adhkar and duas <span class="ar" style="font-size:18px">· الأذكار</span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="tools">
+    <label class="search"><input id="q" type="search" placeholder="Search in English, Arabic or transliteration" aria-label="Search"></label>
+    <button class="toggle" id="tTr" aria-pressed="true">Transliteration</button>
+    <button class="toggle" id="tMean" aria-pressed="false">Practice: hide meaning</button>
+    <div class="size" aria-label="Arabic text size"><button id="sDown" aria-label="Smaller Arabic">ع-</button><button id="sUp" aria-label="Larger Arabic">ع+</button></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<main class="wrap" id="list"></main>
+
+<footer>
+  <div class="wrap">
+    <p><b>How these were checked.</b> Every Arabic text on this page was read on its source page at sunnah.com (Sahih al-Bukhari and Sahih Muslim) or quran.com on 18 December 2026, and the number shown is the number on that page. Nothing was added from other collections. Where al-Bukhari and Muslim use slightly different words, the card says whose wording it shows.</p>
+    <p><b>Labels.</b> "Bukhari &amp; Muslim" means the hadith is in both books. "Part of a longer hadith" means the card shows one short line of it. Quran duas are written in the script of the mushaf, as on quran.com. The English meanings are simple explanations for learners, not word-for-word translations.</p>
+  </div>
+</footer>
+
+<script>
+{
+const HT={faith:["Faith and intention","الإيمان والنية"],speech:["Speech and honesty","الكلام والصدق"],kind:["Kindness and giving","الرحمة والعطاء"],char:["Good character","حسن الخلق"],ppl:["Family, neighbours, friends","الأسرة والجيران"],prayer:["Prayer","الصلاة"],know:["Knowledge and Quran","العلم والقرآن"],clean:["Cleanliness","الطهارة"],food:["Eating and drinking","آداب الطعام"]};
+const AT={day:["Through the day","أذكار اليوم"],mosque:["Wudu, prayer and the mosque","الوضوء والصلاة والمسجد"],dhikr:["Remembering Allah","ذكر الله"],dua:["Duas","أدعية"]};
+
+// r: refs as "B:13" (Bukhari), "M:45a" (Muslim), "Q:2/201" (Quran). b: in both Sahihs. x: part of a longer hadith.
+const H=[
+{t:"faith",ar:"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",tr:"Innamal-a'malu bin-niyyat, wa innama li-kullimri'in ma nawa",en:"Actions are only by intentions, and every person gets only what they intended.",n:"Umar ibn al-Khattab",r:["B:1","M:1907a"],b:1,x:1,note:"Wording of al-Bukhari. Muslim's wording is very close."},
+{t:"faith",ar:"بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ",tr:"Buniyal-Islamu 'ala khams",en:"Islam is built on five (pillars).",n:"Abdullah ibn Umar",r:["B:8","M:16b"],b:1,x:1,note:"The hadith goes on to name the five pillars."},
+{t:"faith",ar:"لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",tr:"La yu'minu ahadukum hatta yuhibba li-akhihi ma yuhibbu li-nafsih",en:"None of you truly believes until he loves for his brother what he loves for himself.",n:"Anas ibn Malik",r:["B:13","M:45a"],b:1,note:"Wording of al-Bukhari."},
+{t:"faith",ar:"إِنَّ اللَّهَ لاَ يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",tr:"Innallaha la yanzuru ila suwarikum wa amwalikum, wa lakin yanzuru ila qulubikum wa a'malikum",en:"Allah does not look at how you look or how much money you have. He looks at your hearts and your actions.",n:"Abu Huraira",r:["M:2564c"]},
+{t:"faith",ar:"مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",tr:"Man yuridillahu bihi khayran yufaqqihhu fid-din",en:"When Allah wants good for someone, He gives them understanding of the religion.",n:"Mu'awiya ibn Abi Sufyan",r:["B:71","M:1037a"],b:1,x:1},
+
+{t:"speech",ar:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",tr:"Man kana yu'minu billahi wal-yawmil-akhiri fal-yaqul khayran aw li-yasmut",en:"Whoever believes in Allah and the Last Day should say something good or stay quiet.",n:"Abu Huraira",r:["B:6018","M:47a"],b:1,x:1,note:"Wording of Muslim. In al-Bukhari this line starts with «وَ» (and)."},
+{t:"speech",ar:"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",tr:"Al-Muslimu man salimal-Muslimuna min lisanihi wa yadih",en:"A Muslim is someone whose words and hands don't hurt other Muslims.",n:"Abdullah ibn Amr (al-Bukhari), Jabir (Muslim)",r:["B:10","M:41"],b:1,x:1},
+{t:"speech",ar:"الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",tr:"Al-kalimatut-tayyibatu sadaqah",en:"A kind word is charity.",n:"Abu Huraira",r:["B:2989","M:1009"],b:1,x:1},
+{t:"speech",ar:"آيَةُ الْمُنَافِقِ ثَلاَثٌ إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ",tr:"Ayatul-munafiqi thalath: idha haddatha kadhab, wa idha wa'ada akhlaf, wa idhu'tumina khan",en:"The signs of a hypocrite are three: when he speaks, he lies; when he promises, he breaks it; when he is trusted, he betrays.",n:"Abu Huraira",r:["B:33","M:59a"],b:1,note:"Wording of al-Bukhari."},
+{t:"speech",ar:"لاَ يَدْخُلُ الْجَنَّةَ نَمَّامٌ",tr:"La yadkhulul-jannata nammam",en:"Someone who carries tales between people to cause trouble will not enter Paradise.",n:"Hudhaifa",r:["M:105a"],note:"Al-Bukhari 6056 has the same meaning with the word «قَتَّاتٌ»."},
+{t:"speech",ar:"مَنْ غَشَّنَا فَلَيْسَ مِنَّا",tr:"Man ghashshana fa-laysa minna",en:"Whoever cheats us is not one of us.",n:"Abu Huraira",r:["M:101"],x:1},
+
+{t:"kind",ar:"مَنْ لاَ يَرْحَمُ لاَ يُرْحَمُ",tr:"Man la yarhamu la yurham",en:"Whoever is not merciful will not be shown mercy.",n:"Abu Huraira",r:["B:5997","M:2318a"],b:1,x:1,note:"Wording of al-Bukhari. The Prophet ﷺ said it after kissing his grandson al-Hasan."},
+{t:"kind",ar:"إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ فِي الأَمْرِ كُلِّهِ",tr:"Innallaha rafiqun yuhibbur-rifqa fil-amri kullih",en:"Allah is gentle and loves gentleness in everything.",n:"Aisha",r:["B:6927"],x:1,note:"Al-Bukhari 6024 and Muslim 2165a have the same words without «رَفِيقٌ»."},
+{t:"kind",ar:"لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",tr:"La tahqiranna minal-ma'rufi shay'an wa law an talqa akhaka bi-wajhin talq",en:"Never think any good deed is too small, even meeting your brother with a smiling face.",n:"Abu Dharr",r:["M:2626"]},
+{t:"kind",ar:"كُلُّ مَعْرُوفٍ صَدَقَةٌ",tr:"Kullu ma'rufin sadaqah",en:"Every good deed is charity.",n:"Jabir (al-Bukhari), Hudhaifa (Muslim)",r:["B:6021","M:1005"],b:1},
+{t:"kind",ar:"اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ",tr:"Ittaqun-nara wa law bi-shiqqi tamrah",en:"Protect yourselves from the Fire, even by giving half a date.",n:"Adi ibn Hatim",r:["B:1417","M:1016c"],b:1},
+{t:"kind",ar:"يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا",tr:"Yassiru wa la tu'assiru, wa bashshiru wa la tunaffiru",en:"Make things easy, not hard. Give good news, and don't push people away.",n:"Anas ibn Malik",r:["B:69"],note:"Muslim 1734 has «وَسَكِّنُوا» (calm people) in place of «وَبَشِّرُوا»."},
+
+{t:"char",ar:"إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلاَقًا",tr:"Inna min khiyarikum ahsanakum akhlaqa",en:"The best of you are those with the best manners.",n:"Abdullah ibn Amr",r:["B:3559"],x:1,note:"Muslim 2321a has the same meaning with the word «أَحَاسِنَكُمْ»."},
+{t:"char",ar:"الْحَيَاءُ لاَ يَأْتِي إِلاَّ بِخَيْرٍ",tr:"Al-haya'u la ya'ti illa bi-khayr",en:"Modesty (haya') brings nothing but good.",n:"Imran ibn Husain",r:["B:6117","M:37a"],b:1},
+{t:"char",ar:"لاَ تَغْضَبْ",tr:"La taghdab",en:"Don't get angry. (A man asked the Prophet ﷺ for advice. He said this, and repeated it again and again.)",n:"Abu Huraira",r:["B:6116"],x:1},
+{t:"char",ar:"لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",tr:"Laysash-shadidu bis-sura'ah, innamash-shadidulladhi yamliku nafsahu 'indal-ghadab",en:"The strong person is not the one who wins at wrestling. The strong person is the one who controls himself when angry.",n:"Abu Huraira",r:["B:6114","M:2609a"],b:1},
+{t:"char",ar:"الْبِرُّ حُسْنُ الْخُلُقِ",tr:"Al-birru husnul-khuluq",en:"Goodness is good character.",n:"An-Nawwas ibn Sam'an",r:["M:2553a"],x:1},
+{t:"char",ar:"الدِّينُ النَّصِيحَةُ",tr:"Ad-dinun-nasihah",en:"The religion is sincerity and sincere advice.",n:"Tamim ad-Dari",r:["M:55a"],x:1},
+{t:"char",ar:"لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ، وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ",tr:"Laysal-ghina 'an kathratil-'arad, wa lakinnal-ghina ghinan-nafs",en:"Being rich is not having lots of things. Real richness is a heart that is content.",n:"Abu Huraira",r:["B:6446","M:1051"],b:1},
+
+{t:"ppl",ar:"يَا رَسُولَ اللَّهِ مَنْ أَحَقُّ بِحُسْنِ صَحَابَتِي؟ قَالَ: أُمُّكَ. قَالَ: ثُمَّ مَنْ؟ قَالَ: أُمُّكَ. قَالَ: ثُمَّ مَنْ؟ قَالَ: أُمُّكَ. قَالَ: ثُمَّ مَنْ؟ قَالَ: ثُمَّ أَبُوكَ",tr:"Ya Rasulallah, man ahaqqu bi-husni sahabati? Qala: ummuk. Qala: thumma man? Qala: ummuk. Qala: thumma man? Qala: ummuk. Qala: thumma man? Qala: thumma abuk",en:"\"O Messenger of Allah, who most deserves my good company?\" He said: \"Your mother.\" \"Then who?\" \"Your mother.\" \"Then who?\" \"Your mother.\" \"Then who?\" \"Then your father.\"",n:"Abu Huraira",r:["B:5971","M:2548a"],b:1,note:"Wording of al-Bukhari, punctuation added for reading."},
+{t:"ppl",ar:"مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ حَتَّى ظَنَنْتُ أَنَّهُ سَيُوَرِّثُهُ",tr:"Ma zala Jibrilu yusini bil-jari hatta zanantu annahu sa-yuwarrithuh",en:"Jibril kept telling me to be good to neighbours, until I thought he would make them inherit from us.",n:"Abdullah ibn Umar",r:["B:6015","B:6014","M:2624a"],b:1,note:"Wording of al-Bukhari 6015. Aisha's report (al-Bukhari 6014, Muslim 2624a) has nearly the same words."},
+{t:"ppl",ar:"الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا",tr:"Al-mu'minu lil-mu'mini kal-bunyani yashuddu ba'duhu ba'da",en:"A believer to another believer is like a building: each part holds the other up.",n:"Abu Musa al-Ash'ari",r:["B:6026","M:2585"],b:1},
+{t:"ppl",ar:"حَقُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ خَمْسٌ: رَدُّ السَّلاَمِ، وَعِيَادَةُ الْمَرِيضِ، وَاتِّبَاعُ الْجَنَائِزِ، وَإِجَابَةُ الدَّعْوَةِ، وَتَشْمِيتُ الْعَاطِسِ",tr:"Haqqul-Muslimi 'alal-Muslimi khams: raddus-salam, wa 'iyadatul-marid, wattiba'ul-jana'iz, wa ijabatud-da'wah, wa tashmitul-'atis",en:"A Muslim has five rights over another Muslim: answering his salam, visiting him when he is sick, following his funeral, accepting his invitation, and saying \"yarhamukallah\" when he sneezes.",n:"Abu Huraira",r:["B:1240","M:2162a"],b:1,note:"Wording of al-Bukhari, colon added for reading."},
+{t:"ppl",ar:"أَوَلاَ أَدُلُّكُمْ عَلَى شَىْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ؟ أَفْشُوا السَّلاَمَ بَيْنَكُمْ",tr:"A wa la adullukum 'ala shay'in idha fa'altumuhu tahababtum? Afshus-salama baynakum",en:"Shall I tell you something that will make you love each other if you do it? Spread salam among yourselves.",n:"Abu Huraira",r:["M:54a"],x:1},
+
+{t:"prayer",ar:"أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ",tr:"Ahabbul-a'mali ilallahi ta'ala adwamuha wa in qall",en:"The deeds Allah loves most are the ones done regularly, even if they are small.",n:"Aisha",r:["M:783b","B:6464"],b:1,note:"Wording of Muslim. Al-Bukhari 6464 has the same meaning in slightly different words."},
+{t:"prayer",ar:"صَلاَةُ الْجَمَاعَةِ أَفْضَلُ مِنْ صَلاَةِ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً",tr:"Salatul-jama'ati afdalu min salatil-fadhdhi bi-sab'in wa 'ishrina darajah",en:"Praying together in congregation is twenty-seven times better than praying alone.",n:"Abdullah ibn Umar",r:["M:650a","B:645"],b:1,note:"Wording of Muslim. Al-Bukhari has «تَفْضُلُ صَلاَةَ الْفَذِّ»."},
+{t:"prayer",ar:"مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ",tr:"Man sallal-bardayni dakhalal-jannah",en:"Whoever prays the two cool prayers (Fajr and Asr) will enter Paradise.",n:"Abu Musa al-Ash'ari",r:["B:574","M:635a"],b:1},
+{t:"prayer",ar:"إِذَا دَخَلَ أَحَدُكُمُ الْمَسْجِدَ فَلْيَرْكَعْ رَكْعَتَيْنِ قَبْلَ أَنْ يَجْلِسَ",tr:"Idha dakhala ahadukumul-masjida fal-yarka' rak'atayni qabla an yajlis",en:"When one of you enters the mosque, he should pray two rak'ahs before sitting down.",n:"Abu Qatada",r:["B:444","M:714a"],b:1},
+{t:"prayer",ar:"صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي",tr:"Sallu kama ra'aytumuni usalli",en:"Pray the way you have seen me pray.",n:"Malik ibn al-Huwayrith",r:["B:631"],x:1},
+
+{t:"know",ar:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",tr:"Khayrukum man ta'allamal-Qur'ana wa 'allamah",en:"The best of you are those who learn the Quran and teach it.",n:"Uthman ibn Affan",r:["B:5027"]},
+{t:"know",ar:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",tr:"Man salaka tariqan yaltamisu fihi 'ilman sahhalallahu lahu bihi tariqan ilal-jannah",en:"Whoever takes a path to look for knowledge, Allah makes a path to Paradise easy for him.",n:"Abu Huraira",r:["M:2699a"],x:1},
+
+{t:"clean",ar:"الطُّهُورُ شَطْرُ الإِيمَانِ",tr:"At-tuhuru shatrul-iman",en:"Being clean and pure is half of faith.",n:"Abu Malik al-Ash'ari",r:["M:223"],x:1},
+{t:"clean",ar:"لَوْلاَ أَنْ أَشُقَّ عَلَى أُمَّتِي ـ أَوْ عَلَى النَّاسِ ـ لأَمَرْتُهُمْ بِالسِّوَاكِ مَعَ كُلِّ صَلاَةٍ",tr:"Lawla an ashuqqa 'ala ummati (aw 'alan-nas) la-amartuhum bis-siwaki ma'a kulli salah",en:"If it were not too hard on my Ummah, I would have told them to use the siwak (tooth stick) with every prayer.",n:"Abu Huraira",r:["B:887","M:252"],b:1,note:"Wording of al-Bukhari. The words between the dashes («or: on the people») are the narrator being careful about the exact word. Muslim has «عِنْدَ كُلِّ صَلاَةٍ»."},
+{t:"clean",ar:"الْفِطْرَةُ خَمْسٌ ـ أَوْ خَمْسٌ مِنَ الْفِطْرَةِ ـ الْخِتَانُ، وَالاِسْتِحْدَادُ، وَنَتْفُ الإِبْطِ، وَتَقْلِيمُ الأَظْفَارِ، وَقَصُّ الشَّارِبِ",tr:"Al-fitratu khams (aw khamsun minal-fitrah): al-khitan, wal-istihdad, wa natful-ibt, wa taqlimul-azfar, wa qassush-sharib",en:"Five things are part of the natural way (fitrah): circumcision, removing private hair, removing underarm hair, cutting the nails, and trimming the moustache.",n:"Abu Huraira",r:["B:5889","M:257a"],b:1,note:"Wording and order of al-Bukhari. Better suited to older students."},
+
+{t:"food",ar:"يَا غُلاَمُ سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ وَكُلْ مِمَّا يَلِيكَ",tr:"Ya ghulam, sammillah, wa kul bi-yaminik, wa kul mimma yalik",en:"Young boy, say Bismillah, eat with your right hand, and eat from what is in front of you.",n:"Umar ibn Abi Salamah",r:["B:5376","M:2022a"],b:1},
+{t:"food",ar:"طَعَامُ الاِثْنَيْنِ كَافِي الثَّلاَثَةِ",tr:"Ta'amul-ithnayni kafith-thalathah",en:"Food for two is enough for three.",n:"Abu Huraira",r:["B:5392","M:2058"],b:1,x:1},
+{t:"food",ar:"إِذَا شَرِبَ أَحَدُكُمْ فَلاَ يَتَنَفَّسْ فِي الإِنَاءِ",tr:"Idha shariba ahadukum fala yatanaffas fil-ina'",en:"When one of you drinks, he should not breathe into the cup.",n:"Abu Qatada",r:["B:153","M:267a"],b:1,x:1,note:"Wording of al-Bukhari. Muslim 267a has «وَلاَ يَتَنَفَّسْ فِي الإِنَاءِ»."}
+];
+
+// Adhkar: w = when to say it. ar may be a list of [text, who says it].
+const A=[
+{t:"day",w:"Before eating",ar:"سَمِّ اللَّهَ",tr:"Sammillah: say \"Bismillah\"",en:"Say the name of Allah (Bismillah) before you eat.",n:"Umar ibn Abi Salamah",r:["B:5376","M:2022a"],b:1,x:1,note:"From the hadith «يَا غُلاَمُ سَمِّ اللَّهَ» in the Hadith tab."},
+{t:"day",w:"After eating",ar:"الْحَمْدُ لِلَّهِ كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ وَلاَ مُسْتَغْنًى عَنْهُ، رَبَّنَا",tr:"Alhamdu lillahi kathiran tayyiban mubarakan fih, ghayra makfiyyin, wa la muwadda'in wa la mustaghnan 'anhu, rabbana",en:"All praise is for Allah, much good and blessed praise. We can never give enough of it, never leave it, and never do without it, our Lord.",n:"Abu Umama",r:["B:5458"]},
+{t:"day",w:"Before sleeping",ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",tr:"Bismika Allahumma amutu wa ahya",en:"In Your name, O Allah, I die and I live.",n:"Hudhaifa",r:["B:6324"]},
+{t:"day",w:"On waking up",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",tr:"Alhamdu lillahilladhi ahyana ba'da ma amatana wa ilayhin-nushur",en:"Praise be to Allah, who gave us life after He made us die (in sleep), and to Him we will return.",n:"Hudhaifa",r:["B:6312"]},
+{t:"day",w:"Entering the toilet",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",tr:"Allahumma inni a'udhu bika minal-khubuthi wal-khaba'ith",en:"O Allah, I ask You to protect me from evil devils, male and female.",n:"Anas ibn Malik",r:["B:142","M:375a"],b:1,note:"Wording of al-Bukhari."},
+{t:"day",w:"When someone sneezes",ar:[["الْحَمْدُ لِلَّهِ","The one who sneezes says"],["يَرْحَمُكَ اللَّهُ","The one who hears says"],["يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ","The one who sneezed answers"]],tr:"Alhamdulillah · Yarhamukallah · Yahdikumullahu wa yuslihu balakum",en:"Praise be to Allah. · May Allah have mercy on you. · May Allah guide you and set your affairs right.",n:"Abu Huraira",r:["B:6224"]},
+{t:"day",w:"Visiting someone who is sick",ar:"لاَ بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",tr:"La ba's, tahurun in sha' Allah",en:"Don't worry, it is a cleansing (from sins), if Allah wills.",n:"Abdullah ibn Abbas",r:["B:3616"]},
+{t:"day",w:"When angry",ar:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",tr:"A'udhu billahi minash-shaytanir-rajim",en:"I seek Allah's protection from Shaytan, the rejected one.",n:"Sulaiman ibn Surad",r:["B:6115","M:2610a"],b:1},
+{t:"day",w:"Arriving at a new place",ar:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",tr:"A'udhu bi-kalimatillahit-tammati min sharri ma khalaq",en:"I seek protection in Allah's perfect words from the harm of what He created.",n:"Khawla bint Hakim",r:["M:2708a"]},
+{t:"day",w:"When riding a car or animal",ar:"سُبۡحَٰنَ ٱلَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُۥ مُقۡرِنِينَ وَإِنَّآ إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ",tr:"Subhanalladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila rabbina la-munqalibun",en:"Glory be to the One who made this serve us; we could not have done it ourselves. And to our Lord we will surely return.",r:["Q:43/13-14"],q:1},
+
+{t:"mosque",w:"After wudu",ar:"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",tr:"Ashhadu an la ilaha illallahu wahdahu la sharika lah, wa ashhadu anna Muhammadan 'abduhu wa rasuluh",en:"I bear witness that there is no god but Allah alone, with no partner, and I bear witness that Muhammad is His servant and messenger.",n:"Umar ibn al-Khattab",r:["M:234b"],note:"Whoever makes wudu well and says this, the eight gates of Paradise are opened for him."},
+{t:"mosque",w:"Entering and leaving the mosque",ar:[["اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ","Entering"],["اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ","Leaving"]],tr:"Allahummaftah li abwaba rahmatik · Allahumma inni as'aluka min fadlik",en:"O Allah, open for me the doors of Your mercy. · O Allah, I ask You for Your bounty.",n:"Abu Humaid or Abu Usaid",r:["M:713a"]},
+{t:"mosque",w:"Right after the salam of prayer",ar:[["أَسْتَغْفِرُ اللَّهَ","3 times"],["اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ",""]],tr:"Astaghfirullah (3 times) · Allahumma antas-salam wa minkas-salam, tabarakta dhal-jalali wal-ikram",en:"I ask Allah for forgiveness. · O Allah, You are Peace and peace comes from You. Blessed are You, Owner of majesty and honour.",n:"Thawban",r:["M:591"],note:"The hadith says he asked forgiveness three times. The narrator al-Awza'i explained that he said «أَسْتَغْفِرُ اللَّهَ»."},
+{t:"mosque",w:"After every prayer",ar:[["سُبْحَانَ اللَّهِ","33 times"],["الْحَمْدُ لِلَّهِ","33 times"],["اللَّهُ أَكْبَرُ","33 times"],["لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ","Once, to make 100"]],tr:"Subhanallah (33) · Alhamdulillah (33) · Allahu akbar (33) · La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir",en:"Glory be to Allah. · Praise be to Allah. · Allah is the Greatest. · There is no god but Allah alone, with no partner. His is the kingdom and His is the praise, and He has power over everything.",n:"Abu Huraira",r:["M:597a"],note:"The hadith gives the counts and the last line to complete 100. His sins are forgiven even if they are like the foam of the sea."},
+
+{t:"dhikr",w:"Any time: light on the tongue, heavy on the scale",ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",tr:"Subhanallahi wa bihamdih, subhanallahil-'azim",en:"Glory be to Allah and praise be to Him. Glory be to Allah, the Most Great.",n:"Abu Huraira",r:["B:6406","M:2694"],b:1,note:"Two phrases light on the tongue, heavy on the scale, and loved by the Most Merciful."},
+{t:"dhikr",w:"Any time: a treasure of Paradise",ar:"لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",tr:"La hawla wa la quwwata illa billah",en:"There is no power and no strength except with Allah.",n:"Abu Musa al-Ash'ari",r:["B:6384","M:2704a"],b:1,note:"The Prophet ﷺ called it a treasure from the treasures of Paradise."},
+{t:"dhikr",w:"Any time: the words Allah loves most",ar:"سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلاَ إِلَهَ إِلاَّ اللَّهُ، وَاللَّهُ أَكْبَرُ",tr:"Subhanallah, walhamdulillah, wa la ilaha illallah, wallahu akbar",en:"Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Greatest.",n:"Samura ibn Jundub",r:["M:2137a"],note:"It doesn't matter which one you start with. Commas added for reading."},
+{t:"dhikr",w:"When afraid or facing something hard",ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",tr:"Hasbunallahu wa ni'mal-wakil",en:"Allah is enough for us, and He is the best One to rely on.",n:"Abdullah ibn Abbas",r:["Q:3/173","B:4563"],note:"Written as in al-Bukhari 4563. Ibrahim said it when he was thrown into the fire."},
+
+{t:"dua",w:"The dua the Prophet ﷺ made most",ar:"رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ",tr:"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar",en:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",n:"Anas ibn Malik",r:["Q:2/201","B:6389"],q:1,note:"Al-Bukhari 6389 says this was the dua he made most often, starting with «اللَّهُمَّ»."},
+{t:"dua",w:"For more knowledge",ar:"وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",tr:"(Wa qul) Rabbi zidni 'ilma",en:"(And say:) My Lord, increase me in knowledge.",r:["Q:20/114"],q:1},
+{t:"dua",w:"Before studying or a hard task",ar:"رَبِّ ٱشۡرَحۡ لِي صَدۡرِي وَيَسِّرۡ لِيٓ أَمۡرِي",tr:"Rabbishrah li sadri, wa yassir li amri",en:"My Lord, open my heart for me, and make my task easy for me.",r:["Q:20/25-26"],q:1,note:"The dua of Prophet Musa."},
+{t:"dua",w:"For parents",ar:"وَقُل رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا",tr:"(Wa qul) Rabbirhamhuma kama rabbayani saghira",en:"(And say:) My Lord, have mercy on them, as they raised me when I was small.",r:["Q:17/24"],q:1},
+{t:"dua",w:"For a steady heart",ar:"رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ",tr:"Rabbana la tuzigh qulubana ba'da idh hadaytana wa hab lana min ladunka rahmah, innaka antal-wahhab",en:"Our Lord, don't let our hearts go astray after You have guided us, and give us mercy from You. You are the Giver.",r:["Q:3/8"],q:1},
+{t:"dua",w:"For guidance and goodness",ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",tr:"Allahumma inni as'alukal-huda wat-tuqa wal-'afafa wal-ghina",en:"O Allah, I ask You for guidance, piety, purity, and not needing anyone but You.",n:"Abdullah ibn Mas'ud",r:["M:2721a"]},
+{t:"dua",w:"A dua for everything you need",ar:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي",tr:"Allahummaghfir li warhamni wahdini wa 'afini warzuqni",en:"O Allah, forgive me, have mercy on me, guide me, keep me healthy, and give me what I need.",n:"Tariq ibn Ashyam",r:["M:2697b"],note:"The Prophet ﷺ taught it to a man who had just become Muslim."},
+{t:"dua",w:"Against laziness",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ",tr:"Allahumma inni a'udhu bika minal-'ajzi wal-kasal",en:"O Allah, I ask You to protect me from being helpless and lazy.",n:"Anas ibn Malik",r:["B:6367","M:2706a"],b:1,x:1}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const strip=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/ى/g,"ي").replace(/ۡ/g,"");
+const refInfo=r=>{const[c,v]=r.split(":");
+  if(c==="B")return{label:"Bukhari "+v,url:"https://sunnah.com/bukhari:"+v};
+  if(c==="M")return{label:"Muslim "+v,url:"https://sunnah.com/muslim:"+v};
+  const[s,a]=v.split("/");return{label:"Quran "+s+":"+a,url:"https://quran.com/"+s+"/"+a.split("-")[0]}};
+const badge=d=>{const hasQ=d.r.some(r=>r[0]==="Q");
+  if(hasQ)return`<span class="badge quran">Quran</span>`;
+  if(d.b)return`<span class="badge both">Bukhari &amp; Muslim</span>`;
+  return`<span class="badge">${d.r[0][0]==="B"?"Sahih al-Bukhari":"Sahih Muslim"}</span>`};
+
+let store={};try{store=JSON.parse(localStorage.getItem("hadithLib")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("hadithLib",JSON.stringify(store))}catch(e){}};
+let tab=location.hash==="#adhkar"?"adhkar":"hadith",topic="all",scale=store.s||1;
+document.documentElement.style.setProperty("--s",scale);
+
+const arHtml=d=>{const cls="ar"+(d.q?" q":"");
+  if(Array.isArray(d.ar))return`<div class="${cls}">${d.ar.map(([a,who])=>`<span class="line">${esc(a)}${who?`<em>${esc(who)}</em>`:""}</span>`).join("")}</div>`;
+  return`<div class="${cls}">${esc(d.ar)}</div>`};
+const arText=d=>Array.isArray(d.ar)?d.ar.map(x=>x[0]).join("\n"):d.ar;
+const refText=d=>d.r.map(r=>refInfo(r).label).join(", ");
+
+const card=(d,i)=>`<article class="card">
+  <div class="top">${badge(d)}${d.x?`<span class="ex">Part of a longer hadith</span>`:""}</div>
+  ${d.w?`<div class="when">${esc(d.w)}</div>`:""}
+  ${arHtml(d)}
+  <p class="tr hideable">${esc(d.tr)}</p>
+  <p class="en">${esc(d.en)}</p>
+  ${d.note?`<p class="note">${esc(d.note)}</p>`:""}
+  <div class="meta">${d.n?`<span>Narrated by ${esc(d.n)}</span>`:""}${d.r.map(r=>{const f=refInfo(r);return`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label)}</a>`}).join("")}<button class="copy" data-k="${i}">Copy</button></div>
+</article>`;
+
+const data=()=>tab==="hadith"?H:A, topics=()=>tab==="hadith"?HT:AT;
+
+function render(){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+  const T=topics(),D=data(),q=$("q").value.trim().toLowerCase(),qa=strip(q);
+  const match=d=>!q||[d.en,d.tr,d.n||"",d.w||"",refText(d)].join(" ").toLowerCase().includes(q)||strip(arText(d)).includes(qa);
+  const cnt=k=>D.filter(d=>d.t===k&&match(d)).length;
+  $("chips").innerHTML=`<button class="chip" data-t="all" aria-pressed="${topic==="all"}">All <i>${D.filter(match).length}</i></button>`+
+    Object.keys(T).map(k=>`<button class="chip" data-t="${k}" aria-pressed="${topic===k}">${esc(T[k][0])} <i>${cnt(k)}</i></button>`).join("");
+  let html="";
+  for(const k of Object.keys(T)){
+    if(topic!=="all"&&topic!==k)continue;
+    const items=D.map((d,i)=>[d,i]).filter(([d])=>d.t===k&&match(d));
+    if(!items.length)continue;
+    html+=`<section class="group"><h2>${esc(T[k][0])} <span class="gar">${esc(T[k][1])}</span></h2><div class="grid">${items.map(([d,i])=>card(d,i)).join("")}</div></section>`;
+  }
+  $("list").innerHTML=html||`<p class="empty">Nothing matches that search.</p>`;
+}
+
+function today(){
+  const d=new Date(),start=new Date(d.getFullYear(),0,0),day=Math.floor((d-start)/864e5);
+  const h=H[day%H.length];
+  $("today").innerHTML=`<small>Hadith of the day</small><button id="next">Another</button>
+    <div class="ar">${esc(h.ar)}</div><p class="en">${esc(h.en)}</p><div class="src">${esc(refText(h))}${h.n?" · "+esc(h.n):""}</div>`;
+  let k=day%H.length;
+  $("next").onclick=()=>{k=(k+1)%H.length;const x=H[k];
+    $("today").querySelector(".ar").textContent=x.ar;$("today").querySelector(".en").textContent=x.en;
+    $("today").querySelector(".src").textContent=refText(x)+(x.n?" · "+x.n:"")};
+}
+
+$("counts").innerHTML=`<div><b>${H.length}</b><span>hadiths</span></div><div><b>${A.length}</b><span>adhkar and duas</span></div><div><b>2</b><span>books: Bukhari and Muslim</span></div>`;
+
+document.querySelector(".tabrow").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tab=b.dataset.tab;topic="all";history.replaceState(null,"","#"+tab);render()});
+addEventListener("hashchange",()=>{tab=location.hash==="#adhkar"?"adhkar":"hadith";topic="all";render()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;topic=b.dataset.t;render()});
+$("q").addEventListener("input",render);
+const setTr=on=>{$("tTr").setAttribute("aria-pressed",on);document.body.classList.toggle("notr",!on);store.tr=on;save()};
+const setMean=on=>{$("tMean").setAttribute("aria-pressed",on);document.body.classList.toggle("nomean",on)};
+$("tTr").onclick=()=>setTr($("tTr").getAttribute("aria-pressed")!=="true");
+$("tMean").onclick=()=>setMean($("tMean").getAttribute("aria-pressed")!=="true");
+const setS=v=>{scale=Math.min(1.8,Math.max(.8,Math.round(v*10)/10));document.documentElement.style.setProperty("--s",scale);store.s=scale;save()};
+$("sUp").onclick=()=>setS(scale+.1);$("sDown").onclick=()=>setS(scale-.1);
+$("list").addEventListener("click",async e=>{
+  const c=e.target.closest(".copy");
+  if(c){const d=data()[+c.dataset.k];try{await navigator.clipboard.writeText(arText(d)+"\n"+d.en+"\n("+refText(d)+")");c.textContent="Copied"}catch(err){c.textContent="Can't copy here"}setTimeout(()=>c.textContent="Copy",1600);return}
+  const m=e.target.closest(".en,.tr");if(m&&document.body.classList.contains("nomean"))m.classList.toggle("shown");
+});
+addEventListener("claude:export",e=>e.detail.setRows("#list",[...H.map(d=>({Library:"Hadith",Topic:HT[d.t][0],Arabic:arText(d),Transliteration:d.tr,Meaning:d.en,Narrator:d.n||"",Source:refText(d),Note:d.note||""})),...A.map(d=>({Library:"Adhkar",Topic:AT[d.t][0],When:d.w,Arabic:arText(d),Transliteration:d.tr,Meaning:d.en,Narrator:d.n||"",Source:refText(d),Note:d.note||""}))]));
+
+if(store.tr===false)setTr(false);
+today();render();
+}
+</script>
+<script src="../app.js"></script>
+</body>
+</html>

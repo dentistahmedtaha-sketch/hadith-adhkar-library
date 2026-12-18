@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily adhkar and duas</title>
+<meta name="claude:search" content="A small library of short daily adhkar and duas for learners who don't speak Arabic. Each card shows the Arabic with full vowel marks, an easy transliteration, a simple English meaning, when to say it, and its source in the Quran or an authentic hadith. Grouped by moments of the day, with search and a practice mode that hides the meaning for memorization. Warm cream pages with terracotta, teal and gold, and a faint field of eight-pointed zellige stars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF3E4,#241A14);
+--card:light-dark(#F3E6CF,#2F231B);
+--ink:light-dark(#3B2A1E,#F6EBD9);
+--soft:light-dark(#3B2A1EB3,#F6EBD9B3);
+--tc:light-dark(#B4532A,#E9A86A);
+--tq:light-dark(#2A7F7A,#6FC3BC);
+--gold:#D9A441;
+--line:light-dark(#3B2A1E24,#F6EBD924);
+--chip:light-dark(#F3E6CF,#2F231B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip;position:relative}
+a{color:inherit}
+.field{position:absolute;top:0;right:0;width:min(900px,100%);height:min(720px,90vh);pointer-events:none;z-index:0;
+-webkit-mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 75%);mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 75%)}
+.field svg{width:100%;height:100%;display:block;opacity:.14;color:var(--tc)}
+header,nav,main,.about{position:relative;z-index:1}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{padding-block:clamp(40px,7vw,88px) clamp(20px,3vw,32px)}
+.stars{display:flex;gap:8px;margin-bottom:18px}
+svg.st{width:14px;height:14px;flex:none;display:block}
+.s1{fill:var(--tc)}.s2{fill:var(--tq)}.s3{fill:var(--gold)}
+h1{font:600 clamp(32px,5vw,52px)/1.05 Lora,Georgia,serif;margin:0;color:var(--ink)}
+.har{font:700 clamp(34px,6vw,56px)/1.5 Amiri,serif;margin:10px 0 4px;direction:rtl;text-align:start;color:var(--tc)}
+header p{margin:6px 0 0;font-size:18px;color:var(--soft);max-width:56ch}
+.hstats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;color:var(--soft);font-size:16px}
+.hstats b{color:var(--tc);font-size:20px;font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;flex:1 1 100%}
+.scroll::-webkit-scrollbar{display:none}
+.scroll a{flex:none;text-decoration:none;background:var(--chip);color:var(--ink);padding:9px 15px;border-radius:999px;font-size:15px;min-height:40px;display:flex;align-items:center;gap:7px}
+.scroll a svg.st{width:10px;height:10px}
+input#q{flex:1 1 220px;font:16px Lora,Georgia,serif;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+label.pr{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px;padding:0 4px}
+label.pr input{width:20px;height:20px;accent-color:var(--tc)}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+main{padding-block:12px 48px}
+section{margin-top:38px}
+section h2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 16px;font:600 25px/1.2 Lora,Georgia,serif;padding-bottom:10px;border-bottom:1px solid var(--line)}
+section h2 svg.st{width:16px;height:16px}
+section h2 .a{margin-inline-start:auto;font:700 28px/1.3 Amiri,serif;color:var(--tq)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.when{font-weight:600;font-size:16px;color:var(--tc)}
+.n{flex:none;background:var(--tc);color:var(--bg);font-weight:700;font-size:14px;border-radius:999px;padding:3px 11px}
+.ln{display:grid;gap:4px}
+.ln small{font-size:13px;font-weight:600;color:var(--soft)}
+.ar{direction:rtl;text-align:right;font:400 clamp(26px,3.4vw,32px)/2 Amiri,serif;color:var(--ink)}
+.ar.q{font-family:"Amiri Quran",Amiri,serif;line-height:2.3}
+.tr{font-style:italic;color:var(--tq)}
+.en{color:var(--ink)}
+.note{font-size:15px;color:var(--soft)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.src{font-size:14px;font-weight:600;color:var(--soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.src svg.st{width:10px;height:10px}
+.src a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.g{font-weight:400}
+button.cp{font:600 14px Lora,Georgia,serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;cursor:pointer}
+body.practice .card:not(.open) .tr,body.practice .card:not(.open) .en{filter:blur(7px);user-select:none}
+body.practice .card{cursor:pointer}
+.hint{display:none;font-size:14px;color:var(--soft);margin:10px 0 0}
+body.practice .hint{display:block}
+.empty{display:none;padding:30px 0;color:var(--soft);font-size:17px}
+.about{background:var(--card);padding-block:28px;margin-top:20px}
+.about .stars{margin-bottom:12px}
+.about p{margin:0 0 8px;max-width:75ch;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){body.practice .tr,body.practice .en{transition:filter .2s}}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#B4532A">
+<link rel="icon" type="image/png" href="../icons/favicon-48.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><polygon id="star" points="12.00,0.00 14.76,5.35 20.49,3.51 18.65,9.24 24.00,12.00 18.65,14.76 20.49,20.49 14.76,18.65 12.00,24.00 9.24,18.65 3.51,20.49 5.35,14.76 0.00,12.00 5.35,9.24 3.51,3.51 9.24,5.35"/></defs></svg>
+<div class="field" aria-hidden="true"><svg><defs><pattern id="pt" width="54" height="46" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="17" y="13" width="20" height="20"/><path d="M27 9 L41 23 L27 37 L13 23 Z"/><rect x="-10" y="-10" width="20" height="20"/><path d="M0 -14 L14 0 L0 14 L-14 0 Z"/><rect x="44" y="-10" width="20" height="20"/><path d="M54 -14 L68 0 L54 14 L40 0 Z"/><rect x="-10" y="36" width="20" height="20"/><path d="M0 32 L14 46 L0 60 L-14 46 Z"/><rect x="44" y="36" width="20" height="20"/><path d="M54 32 L68 46 L54 60 L40 46 Z"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg></div>
+<header class="band">
+<div class="wrap">
+<div class="stars" aria-hidden="true"><svg class="st s1" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="st s2" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="st s3" viewBox="0 0 24 24"><use href="#star"/></svg></div>
+<h1>Daily adhkar and duas</h1>
+<div class="har" lang="ar">أَذْكَارٌ وَأَدْعِيَةٌ قَصِيرَةٌ</div>
+<p>Short words of remembrance for every moment of the day. Each one comes from the Quran or an authentic hadith, with its source on the card.</p>
+<div class="hstats"><span><b id="cnt">42</b> cards</span><span><b>10</b> moments</span><span>Quran, Bukhari and Muslim first</span></div>
+</div>
+</header>
+
+<nav class="band">
+<div class="wrap bar">
+<div class="scroll" id="chips"></div>
+<input id="q" type="search" placeholder="Search: sleep, food, rain, forgiveness" aria-label="Search adhkar" autocomplete="off">
+<label class="pr"><input type="checkbox" id="pm"> Practice mode</label>
+</div>
+<div class="wrap"><p class="hint">Practice mode: read the Arabic, say the meaning, then tap the card to check.</p></div>
+</nav>
+
+<main class="band"><div class="wrap" id="list"></div><div class="wrap empty" id="none">Nothing matches that search.</div></main>
+
+<div class="about band"><div class="wrap">
+<div class="stars" aria-hidden="true"><svg class="st s1" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="st s2" viewBox="0 0 24 24"><use href="#star"/></svg><svg class="st s3" viewBox="0 0 24 24"><use href="#star"/></svg></div>
+<p>How these were checked: every Arabic text was read on its source page (sunnah.com for hadith, quran.com for the Quran) in December 2026. Items from Sahih al-Bukhari and Sahih Muslim need no grading. Items from other books show their grade and who graded it.</p>
+<p>For Quran verses that open after another word in the verse (like "wa qul"), the card starts at the dua itself, so the first letter is read without the doubled sound it has mid-verse.</p>
+</div></div>
+
+<script>
+{
+const S=[
+['sleep','Waking and sleeping','النَّوْمُ وَالِاسْتِيقَاظُ'],
+['eat','Eating','الطَّعَامُ'],
+['home','Home, mosque, greeting','الْبَيْتُ وَالْمَسْجِدُ'],
+['body','Bathroom and clothes','الْخَلَاءُ وَاللِّبَاسُ'],
+['travel','Travel and going out','السَّفَرُ'],
+['prayer','Adhan and prayer','الْأَذَانُ وَالصَّلَاةُ'],
+['day','Morning and evening','الصَّبَاحُ وَالْمَسَاءُ'],
+['any','Any time','فِي كُلِّ وَقْتٍ'],
+['life','Moments in life','مَوَاقِفُ'],
+['dua','Short duas','أَدْعِيَةٌ قَصِيرَةٌ']];
+
+const B=n=>['Sahih al-Bukhari '+n,'https://sunnah.com/bukhari:'+n];
+const M=n=>['Sahih Muslim '+n,'https://sunnah.com/muslim:'+n];
+const D=(n,g)=>['Sunan Abi Dawud '+n,'https://sunnah.com/abudawud:'+n,g];
+const T=(n,g)=>['Jami at-Tirmidhi '+n,'https://sunnah.com/tirmidhi:'+n,g];
+const Q=(s,a)=>['Quran '+s+':'+a,'https://quran.com/'+s+'/'+a];
+
+/* l: lines [label, arabic, transliteration]; q: Quran script */
+const I=[
+{s:'sleep',w:'When you wake up',l:[['','الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ','Alhamdu lillahil-ladhi ahyana ba\'da ma amatana wa ilayhin-nushur']],en:'All praise is for Allah, who gave us life after taking it away in sleep, and to Him we will return.',src:[B(6312)]},
+{s:'sleep',w:'When you lie down to sleep',l:[['','بِاسْمِكَ أَمُوتُ وَأَحْيَا','Bismika amutu wa ahya']],en:'In Your name (O Allah) I die and I live.',src:[B(6312)]},
+{s:'sleep',w:'In bed, before sleeping',n:'33 · 33 · 34',l:[['33 times','سُبْحَانَ اللَّهِ','Subhanallah'],['33 times','الْحَمْدُ لِلَّهِ','Alhamdulillah'],['34 times','اللَّهُ أَكْبَرُ','Allahu akbar']],en:'Glory be to Allah. All praise is for Allah. Allah is the Greatest.',note:'The Prophet ﷺ taught this to Ali and Fatimah and said it was better for them than a servant.',src:[B(3705)]},
+
+{s:'eat',w:'Before you eat or drink',l:[['','بِسْمِ اللَّهِ','Bismillah']],en:'In the name of Allah.',note:'The Prophet ﷺ told a boy: say Allah\'s name, eat with your right hand, and eat from what is in front of you.',src:[B(5376)]},
+{s:'eat',w:'If you forgot to say Bismillah',l:[['','بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ','Bismillahi awwalahu wa akhirah']],en:'In the name of Allah, at its beginning and at its end.',src:[D(3767,'Sahih (al-Albani)')]},
+{s:'eat',w:'After you finish eating',l:[['','الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا الطَّعَامَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ','Alhamdu lillahil-ladhi at\'amani hadhat-ta\'ama wa razaqanihi min ghayri hawlin minni wa la quwwah']],en:'All praise is for Allah, who fed me this food and gave it to me, without any power or strength from me.',src:[D(4023,'Hasan (al-Albani)')]},
+{s:'eat',w:'For the people who fed you',l:[['','اللَّهُمَّ بَارِكْ لَهُمْ فِي مَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ','Allahumma barik lahum fima razaqtahum waghfir lahum warhamhum']],en:'O Allah, bless them in what You have given them, forgive them, and have mercy on them.',src:[M(2042)]},
+
+{s:'home',w:'When you leave home',l:[['','بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ','Bismillah, tawakkaltu \'alallah, la hawla wa la quwwata illa billah']],en:'In the name of Allah. I trust in Allah. There is no power and no strength except with Allah.',src:[D(5095,'Sahih (al-Albani)')]},
+{s:'home',w:'When you meet someone or enter a room',l:[['','السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ','As-salamu \'alaykum wa rahmatullahi wa barakatuh']],en:'Peace be upon you, and the mercy of Allah and His blessings.',note:'The Prophet ﷺ said the short greeting earns ten rewards, adding "wa rahmatullah" twenty, and the full greeting thirty.',src:[D(5195,'Sahih (al-Albani)')]},
+{s:'home',w:'Entering and leaving the mosque',l:[['Going in','اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ','Allahummaf-tah li abwaba rahmatik'],['Coming out','اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ','Allahumma inni as\'aluka min fadlik']],en:'Going in: O Allah, open for me the doors of Your mercy. Coming out: O Allah, I ask You for Your favour.',src:[M(713)]},
+
+{s:'body',w:'Before entering the bathroom',l:[['','اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ','Allahumma inni a\'udhu bika minal-khubuthi wal-khaba\'ith']],en:'O Allah, I seek refuge with You from evil and from evil beings.',src:[B(142)]},
+{s:'body',w:'After leaving the bathroom',l:[['','غُفْرَانَكَ','Ghufranak']],en:'I ask for Your forgiveness.',src:[D(30,'Sahih (al-Albani)')]},
+{s:'body',w:'When you put on clothes',l:[['','الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ','Alhamdu lillahil-ladhi kasani hadhath-thawba wa razaqanihi min ghayri hawlin minni wa la quwwah']],en:'All praise is for Allah, who clothed me with this and gave it to me, without any power or strength from me.',src:[D(4023,'Hasan (al-Albani)')]},
+
+{s:'travel',w:'When you get in a car or ride',q:1,l:[['','سُبۡحَٰنَ ٱلَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُۥ مُقۡرِنِينَ ۝ وَإِنَّآ إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ','Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun']],en:'Glory be to the One who made this serve us, when we could never have done it ourselves. And to our Lord we will surely return.',src:[Q(43,'13-14')]},
+{s:'travel',w:'Going up and going down',l:[['Going up','اللَّهُ أَكْبَرُ','Allahu akbar'],['Going down','سُبْحَانَ اللَّهِ','Subhanallah']],en:'Going up (stairs, a hill, a plane taking off): Allah is the Greatest. Going down: Glory be to Allah.',note:'The Companions said: when we went up we said takbir, and when we went down we said tasbih.',src:[B(2993)]},
+{s:'travel',w:'When you arrive somewhere new',l:[['','أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ','A\'udhu bikalimatillahit-tammati min sharri ma khalaq']],en:'I seek refuge in the perfect words of Allah from the evil of what He created.',src:[M(2708)]},
+
+{s:'prayer',w:'After you hear the adhan',l:[['','رَضِيتُ بِاللَّهِ رَبًّا وَبِمُحَمَّدٍ رَسُولاً وَبِالإِسْلاَمِ دِينًا','Raditu billahi rabban, wa bi Muhammadin rasulan, wa bil-islami dina']],en:'I am pleased with Allah as my Lord, with Muhammad as my Messenger, and with Islam as my religion.',note:'The Prophet ﷺ said whoever says this when hearing the caller to prayer is forgiven his sins.',src:[M(386)]},
+{s:'prayer',w:'Right after the salam',n:'3 times, then once',l:[['3 times','أَسْتَغْفِرُ اللَّهَ','Astaghfirullah'],['Then','اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ','Allahumma antas-salam wa minkas-salam, tabarakta dhal-jalali wal-ikram']],en:'I ask Allah for forgiveness. O Allah, You are Peace and from You comes peace. Blessed are You, Owner of majesty and honour.',note:'The hadith says he sought forgiveness three times. The words "Astaghfirullah" are how al-Awza\'i, one of its narrators, explained it.',src:[M(591)]},
+{s:'prayer',w:'After every prayer',n:'33 · 33 · 33 · 1',l:[['33 times','سُبْحَانَ اللَّهِ','Subhanallah'],['33 times','الْحَمْدُ لِلَّهِ','Alhamdulillah'],['33 times','اللَّهُ أَكْبَرُ','Allahu akbar'],['To make 100','لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ','La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa \'ala kulli shay\'in qadir']],en:'Glory be to Allah. All praise is for Allah. Allah is the Greatest. None has the right to be worshipped but Allah alone, with no partner. His is the kingdom and His is all praise, and He has power over everything.',note:'The Prophet ﷺ said the sins of whoever does this are forgiven, even if they are like the foam of the sea.',src:[M(597)]},
+{s:'prayer',w:'After every prayer',l:[['','اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ','Allahumma a\'inni \'ala dhikrika wa shukrika wa husni \'ibadatik']],en:'O Allah, help me to remember You, to thank You, and to worship You well.',note:'The Prophet ﷺ taught this to Mu\'adh and told him not to leave it after any prayer.',src:[D(1522,'Sahih (al-Albani)')]},
+
+{s:'day',w:'Every morning and evening',n:'100 times',l:[['','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','Subhanallahi wa bihamdih']],en:'Glory be to Allah, and all praise is His.',src:[M(2692)]},
+{s:'day',w:'Every morning and evening',n:'3 times',l:[['','بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَىْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ','Bismillahil-ladhi la yadurru ma\'as-mihi shay\'un fil-ardi wa la fis-sama\', wa huwas-sami\'ul-\'alim']],en:'In the name of Allah, with whose name nothing on earth or in the heavens can cause harm. He is the All-Hearing, the All-Knowing.',note:'Whoever says it three times is protected from sudden harm until the next morning or evening.',src:[D(5088,'Sahih (al-Albani)')]},
+{s:'day',w:'Once a day, up to 100 times',n:'100 times',l:[['','لاَ إِلَهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهْوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ','La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa \'ala kulli shay\'in qadir']],en:'None has the right to be worshipped but Allah alone, with no partner. His is the kingdom and His is all praise, and He has power over everything.',note:'Said 100 times in a day: reward like freeing ten slaves, 100 good deeds written, 100 sins erased, and protection from Shaytan until evening.',src:[B(6403)]},
+
+{s:'any',w:'Light on the tongue, heavy on the scale',l:[['','سُبْحَانَ اللَّهِ الْعَظِيمِ، سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','Subhanallahil-\'azim, subhanallahi wa bihamdih']],en:'Glory be to Allah the Magnificent. Glory be to Allah, and all praise is His.',note:'The Prophet ﷺ called these two phrases light on the tongue, heavy on the scale, and loved by the Most Merciful.',src:[B(6406)]},
+{s:'any',w:'A treasure of Paradise',l:[['','لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ','La hawla wa la quwwata illa billah']],en:'There is no power and no strength except with Allah.',src:[B(4205)]},
+{s:'any',w:'Seeking forgiveness, many times a day',l:[['','أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ','Astaghfirullaha wa atubu ilayh']],en:'I ask Allah to forgive me, and I turn back to Him.',note:'The Prophet ﷺ said he said this more than seventy times a day.',src:[B(6307)]},
+{s:'any',w:'When you hear the Prophet\'s name',l:[['','اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ','Allahumma salli \'ala Muhammad, wa \'ala ali Muhammad']],en:'O Allah, send Your blessings on Muhammad and on the family of Muhammad.',note:'These are the opening words of the salawat the Prophet ﷺ taught. He said whoever blesses him once, Allah blesses ten times.',src:[B(3370),M(408)]},
+
+{s:'life',w:'When someone sneezes',l:[['The one who sneezes','الْحَمْدُ لِلَّهِ','Alhamdulillah'],['The one who hears','يَرْحَمُكَ اللَّهُ','Yarhamukallah'],['The sneezer replies','يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ','Yahdikumullahu wa yuslihu balakum']],en:'All praise is for Allah. May Allah have mercy on you. May Allah guide you and set your affairs right.',src:[B(6224)]},
+{s:'life',w:'When you feel angry',l:[['','أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ','A\'udhu billahi minash-shaytanir-rajim']],en:'I seek refuge with Allah from Shaytan, the rejected one.',src:[B(6115)]},
+{s:'life',w:'When something sad happens',q:1,l:[['','إِنَّا لِلَّهِ وَإِنَّآ إِلَيۡهِ رَٰجِعُونَ','Inna lillahi wa inna ilayhi raji\'un']],en:'We belong to Allah, and to Him we will return.',src:[Q(2,156)]},
+{s:'life',w:'When you see something you like',q:1,l:[['','مَا شَآءَ ٱللَّهُ لَا قُوَّةَ إِلَّا بِٱللَّهِ','Ma sha\'allah, la quwwata illa billah']],en:'This is what Allah willed. There is no strength except with Allah.',src:[Q(18,39)]},
+{s:'life',w:'When it rains',l:[['','صَيِّبًا نَافِعًا','Sayyiban nafi\'a']],en:'(O Allah, make it) a beneficial rain.',src:[B(1032)]},
+{s:'life',w:'When you visit someone who is sick',l:[['','لاَ بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ','La ba\'s, tahurun in sha\'allah']],en:'No harm. It is a cleansing (from sins), if Allah wills.',src:[B(3616)]},
+{s:'life',w:'When someone does you a favour',l:[['','جَزَاكَ اللَّهُ خَيْرًا','Jazakallahu khayra']],en:'May Allah reward you with good.',src:[T(2035,'Hasan (Darussalam)')]},
+{s:'life',w:'When you feel worried or in trouble',q:1,l:[['','لَآ إِلَٰهَ إِلَّآ أَنتَ سُبۡحَٰنَكَ إِنِّي كُنتُ مِنَ ٱلظَّٰلِمِينَ','La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin']],en:'There is no god but You. Glory be to You. I have truly done wrong.',note:'The dua of Prophet Yunus (Jonah) inside the whale.',src:[Q(21,87)]},
+
+{s:'dua',w:'The dua the Prophet ﷺ made most',l:[['','اللَّهُمَّ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً، وَفِي الآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ','Allahumma rabbana atina fid-dunya hasanah, wa fil-akhirati hasanah, wa qina \'adhaban-nar']],en:'O Allah, our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.',note:'The same words are in the Quran (2:201).',src:[B(6389)]},
+{s:'dua',w:'Before studying or speaking',q:1,l:[['','رَبِّ ٱشۡرَحۡ لِي صَدۡرِي ۝ وَيَسِّرۡ لِيٓ أَمۡرِي ۝ وَٱحۡلُلۡ عُقۡدَةٗ مِّن لِّسَانِي ۝ يَفۡقَهُواْ قَوۡلِي','Rabbish-rah li sadri, wa yassir li amri, wahlul \'uqdatan min lisani, yafqahu qawli']],en:'My Lord, open my heart, make my task easy, and untie the knot from my tongue, so they understand what I say.',note:'The dua of Prophet Musa (Moses). A lovely one for students learning Arabic.',src:[Q(20,'25-28')]},
+{s:'dua',w:'For more knowledge',q:1,l:[['','رَبِّ زِدۡنِي عِلۡمٗا','Rabbi zidni \'ilma']],en:'My Lord, increase me in knowledge.',src:[Q(20,114)]},
+{s:'dua',w:'For your parents',q:1,l:[['','رَبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا','Rabbir-hamhuma kama rabbayani saghira']],en:'My Lord, have mercy on them both, as they raised me when I was small.',src:[Q(17,24)]},
+{s:'dua',w:'For guidance and a good life',l:[['','اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى','Allahumma inni as\'alukal-huda wat-tuqa wal-\'afafa wal-ghina']],en:'O Allah, I ask You for guidance, piety, purity, and to need no one but You.',src:[M(2721)]},
+{s:'dua',w:'To stay firm in faith',l:[['','يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ','Ya muqallibal-qulub, thabbit qalbi \'ala dinik']],en:'O Turner of hearts, keep my heart firm on Your religion.',src:[T(2140,'Hasan (at-Tirmidhi)')]},
+{s:'dua',w:'Asking Allah to pardon you',l:[['','اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي','Allahumma innaka \'afuwwun karimun tuhibbul-\'afwa fa\'fu \'anni']],en:'O Allah, You are the One who pardons, the Generous. You love to pardon, so pardon me.',note:'The Prophet ﷺ taught this to Aishah for Laylat al-Qadr. Some editions do not have the word "karim".',src:[T(3513,'Sahih (Darussalam)')]}
+];
+
+const ST=c=>'<svg class="st '+c+'" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const strip=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[ٱأإآ]/g,'ا');
+
+$('cnt').textContent=I.length;
+$('chips').innerHTML=S.map(([id,en,ar],k)=>'<a href="#'+id+'">'+ST('s'+(1+k%3))+esc(en)+'</a>').join('');
+
+const card=(x,i)=>{
+  const ls=x.l.map(([lab,a,t])=>'<div class="ln">'+(lab?'<small>'+esc(lab)+'</small>':'')+'<div class="ar'+(x.q?' q':'')+'" lang="ar">'+(x.q?'﴿ ':'')+esc(a)+(x.q?' ﴾':'')+'</div><div class="tr">'+esc(t)+'</div></div>').join('');
+  const src=x.src.map(([lab,u,g])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(lab)+'</a>'+(g?' <span class="g">· '+esc(g)+'</span>':'')).join(' · ');
+  return '<article class="card" data-i="'+i+'"><div class="top"><div class="when">'+esc(x.w)+'</div>'+(x.n?'<span class="n">'+esc(x.n)+'</span>':'')+'</div>'+ls+'<div class="en">'+esc(x.en)+'</div>'+(x.note?'<div class="note">'+esc(x.note)+'</div>':'')+'<div class="foot"><div class="src">'+ST('s3')+'<span>'+src+'</span>'+'</div><button class="cp" type="button" data-i="'+i+'">Copy</button></div></article>';
+};
+
+function draw(){
+  const q=$('q').value.trim().toLowerCase(), qa=strip(q);
+  let shown=0;
+  $('list').innerHTML=S.map(([id,en,ar],k)=>{
+    const items=I.map((x,i)=>[x,i]).filter(([x])=>x.s===id).filter(([x])=>{
+      if(!q)return true;
+      const hay=(x.w+' '+x.en+' '+(x.note||'')+' '+x.l.map(l=>l[0]+' '+l[2]).join(' ')+' '+en).toLowerCase();
+      return hay.includes(q)||(qa&&x.l.some(l=>strip(l[1]).includes(qa)));
+    });
+    shown+=items.length;
+    if(!items.length)return '';
+    return '<section id="'+id+'"><h2>'+ST('s'+(1+k%3))+'<span>'+esc(en)+'</span><span class="a" lang="ar">'+esc(ar)+'</span></h2><div class="grid">'+items.map(([x,i])=>card(x,i)).join('')+'</div></section>';
+  }).join('');
+  $('none').style.display=shown?'none':'block';
+}
+draw();
+
+$('q').addEventListener('input',draw);
+try{ if(localStorage.getItem('adhkar-practice')==='1'){$('pm').checked=true;document.body.classList.add('practice');} }catch(e){}
+$('pm').addEventListener('change',e=>{document.body.classList.toggle('practice',e.target.checked);try{localStorage.setItem('adhkar-practice',e.target.checked?'1':'0')}catch(err){}});
+
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('button.cp');
+  if(b){
+    const x=I[+b.dataset.i];
+    const txt=x.l.map(l=>l[1]).join('\n')+'\n'+x.l.map(l=>l[2]).join(' / ')+'\n'+x.en+'\n'+x.src.map(s=>s[0]+(s[2]?' ('+s[2]+')':'')).join(', ');
+    try{await navigator.clipboard.writeText(txt);b.textContent='Copied';}catch(err){b.textContent='Copy failed';}
+    setTimeout(()=>b.textContent='Copy',1600);
+    return;
+  }
+  if(e.target.closest('a'))return;
+  const c=e.target.closest('.card');
+  if(c&&document.body.classList.contains('practice'))c.classList.toggle('open');
+});
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
+  'Moment':S.find(s=>s[0]===x.s)[1],'When':x.w,'Count':x.n||'',
+  'Arabic':x.l.map(l=>(l[0]?l[0]+': ':'')+l[1]).join(' | '),
+  'Transliteration':x.l.map(l=>l[2]).join(' | '),'Meaning':x.en,'Note':x.note||'',
+  'Source':x.src.map(s=>s[0]+(s[2]?' ('+s[2]+')':'')).join(', '),'Link':x.src.map(s=>s[1]).join(' ')}))));
+}
+</script>
+<script src="../app.js"></script>
+</body>
+</html>
