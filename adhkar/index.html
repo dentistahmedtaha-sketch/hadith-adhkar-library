@@ -416,7 +416,8 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
 <script src="../app.js?v=19"></script>
 <!-- tall-share:start -->
 <script>
-/* طَلّ share card: a "Share as image" button on every item page. Styling and sharing only; reads the page, changes no content. */
+/* طَلّ share sheet: "Share" on every item page. Makes the picture in the visitor's own browser (canvas), no server or API.
+   It only reads the page that is open and changes no content. Source: /mnt/project-files/tall-brand/share/share.js */
 (function () {
   "use strict";
   if (window.__tallShare) return; window.__tallShare = 1;
@@ -428,7 +429,8 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
     acc: "#2F6B4F", sky: "#4F7F99", sage: "#8FB08A" };
   var DROP = "M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z";
   var AR = "Amiri", ARQ = "'Amiri Quran', Amiri", SER = "'Cormorant Garamond', Amiri, Georgia, serif", SANS = "'Source Sans 3', Amiri, system-ui, sans-serif";
-  var SIZES = { sq: [1080, 1080], st: [1080, 1920] };
+  var SIZES = { pt: [1080, 1350, "Portrait"], sq: [1080, 1080, "Square"], st: [1080, 1920, "Story"] };
+  var READ = 0.6; // smallest text scale before the text goes onto a second picture instead of shrinking
 
   function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
   function own(el) { // the element's own text, without child elements (for "Topic · <span>Arabic</span>")
@@ -438,66 +440,69 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
   }
   function hashKind() { var m = location.hash.match(/^#([hdsn])-(\d+)$/); return m ? { k: m[1], n: +m[2] } : null; }
 
-  // ---------- read the open page ----------
+  // ---------- read the open page (the same text the visitor sees) ----------
   function readItem(h, art) {
     var P = art.querySelector(".parab"); if (!P) return null;
-    var it = { k: h.k, n: h.n, top: KIND[h.k], blocks: [], title: "" };
-    var topic = own(art.querySelector(".ptopic"));
-    var B = it.blocks;
+    var it = { k: h.k, n: h.n, top: KIND[h.k], blocks: [], title: "", text: [] };
+    var topic = own(art.querySelector(".ptopic")), B = it.blocks, T = it.text;
     if (h.k === "h" || h.k === "d") {
-      if (h.k === "h") it.top = "Hadith" + (topic ? " · " + topic : "");
-      else it.top = txt(art.querySelector("h1")) || KIND.d;
-      var pls = P.querySelectorAll(".pl"), first = "";
+      it.top = h.k === "h" ? "Hadith" + (topic ? " · " + topic : "") : (txt(art.querySelector("h1")) || KIND.d);
+      if (h.k === "d") T.push(it.top);
+      var pls = P.querySelectorAll(".pl");
       for (var i = 0; i < pls.length; i++) {
         var a = pls[i].querySelector(".ar"); if (!a) continue;
         var lab = txt(pls[i].querySelector("small")), q = a.classList.contains("q"), at = a.textContent.replace(/\s+/g, " ").trim();
-        if (!first) first = at;
-        if (lab) B.push({ f: SANS, w: 600, sz: 22, lh: 1.3, c: C.sky, t: lab.toUpperCase(), ls: 2, gap: i ? 20 : 0 });
-        B.push({ f: q ? ARQ : AR, w: 400, sz: q ? 56 : 60, lh: q ? 1.95 : 1.8, c: C.ink, t: at, rtl: 1, gap: lab ? 2 : (i ? 18 : 0), main: 1 });
+        if (lab) B.push({ f: SANS, w: 600, sz: 22, lh: 1.3, c: C.sky, t: lab.toUpperCase(), ls: 2, gap: i ? 22 : 0 });
+        B.push({ f: q ? ARQ : AR, w: 400, sz: q ? 56 : 60, lh: q ? 1.95 : 1.8, c: C.ink, t: at, rtl: 1, gap: lab ? 2 : (i ? 18 : 0) });
         var ltr = txt(pls[i].querySelector(".tr"));
-        if (ltr) B.push({ f: SANS, w: 400, it: 1, sz: 27, lh: 1.35, c: C.sky, t: ltr, gap: 4, opt: 3 });
+        if (ltr) B.push({ f: SANS, w: 400, it: 1, sz: 27, lh: 1.35, c: C.sky, t: ltr, gap: 4, opt: 1 });
+        T.push((lab ? lab + ": " : "") + at + (ltr ? "\n" + ltr : ""));
       }
       var tr = txt(P.querySelector(":scope > p.tr"));
-      if (tr) B.push({ f: SANS, w: 400, it: 1, sz: 28, lh: 1.35, c: C.sky, t: tr, gap: 14, opt: 3 });
+      if (tr) { B.push({ f: SANS, w: 400, it: 1, sz: 28, lh: 1.35, c: C.sky, t: tr, gap: 14, opt: 1 }); T.push(tr); }
       var en = txt(P.querySelector(".pen"));
-      if (en) B.push({ f: SER, w: 600, sz: 40, lh: 1.28, c: C.ink, t: en, gap: 26 });
+      if (en) { B.push({ f: SER, w: 600, sz: 40, lh: 1.28, c: C.ink, t: en, gap: 26 }); T.push(en); }
       var refs = [].map.call(art.querySelectorAll(".psrc a"), txt).filter(Boolean).join(" · ");
-      if (art.querySelector(".ptop .ex")) refs += refs ? " (part of a longer hadith)" : "";
+      if (refs && art.querySelector(".ptop .ex")) refs += " (part of a longer hadith)";
+      if (!refs) refs = txt(art.querySelector(".psrc .grade"));
       var by = "";
       [].forEach.call(art.querySelectorAll(".psrc span"), function (s) { var t = txt(s); if (/^Narrated by /.test(t)) by = t; });
-      if (!refs) refs = txt(art.querySelector(".psrc .grade"));
-      B.push({ rule: 1, gap: 30 });
-      if (refs) B.push({ f: SANS, w: 600, sz: 26, lh: 1.3, c: C.acc, t: refs, gap: 22 });
-      if (by) B.push({ f: SANS, w: 400, sz: 23, lh: 1.3, c: C.soft, t: by, gap: 6, opt: 1 });
+      B.push({ rule: 1, gap: 34 });
+      if (refs) B.push({ f: SANS, w: 600, sz: 26, lh: 1.3, c: C.acc, t: refs, gap: 24 });
+      if (by) B.push({ f: SANS, w: 400, sz: 23, lh: 1.3, c: C.soft, t: by, gap: 6 });
+      T.push([by, refs].filter(Boolean).join(" · "));
       it.title = (en.length > 150 ? en.slice(0, 147).replace(/\s+\S*$/, "") + "…" : en) + (refs ? " (" + refs.split(" (")[0] + ")" : "");
       it.file = (h.k === "h" ? "hadith-" : "dhikr-") + h.n;
     } else {
       var nm = P.querySelector(".nm"), ra = nm && nm.querySelector(".ra");
       var nameAr = own(nm) || txt(nm), enName = h.k === "s" ? txt(art.querySelector("h1")) : txt(P.querySelector(".ntr"));
+      var sub = txt(P.querySelector(".nt")), ta = txt(P.querySelector(".nta")), pen = txt(P.querySelector(".pen"));
       it.top = KIND[h.k] + (topic ? " · " + topic : "");
-      B.push({ f: AR, w: 700, sz: h.k === "n" ? 130 : 96, lh: 1.45, c: C.ink, t: nameAr, rtl: 1, main: 1 });
+      B.push({ f: AR, w: 700, sz: h.k === "n" ? 130 : 96, lh: 1.45, c: C.ink, t: nameAr, rtl: 1 });
       if (ra) B.push({ f: AR, w: 400, sz: 34, lh: 1.4, c: C.acc, t: txt(ra), rtl: 1, gap: 0 });
       if (h.k === "s") {
         if (enName) B.push({ f: SER, w: 600, sz: 52, lh: 1.15, c: C.ink, t: enName, gap: 10 });
-        var ta = txt(P.querySelector(".nta")); if (ta) B.push({ f: AR, w: 400, sz: 38, lh: 1.5, c: C.acc, t: ta, rtl: 1, gap: 8 });
-        var nt = txt(P.querySelector(".nt")); if (nt) B.push({ f: SANS, w: 600, sz: 27, lh: 1.3, c: C.sky, t: nt, gap: 4 });
+        if (ta) B.push({ f: AR, w: 400, sz: 38, lh: 1.5, c: C.acc, t: ta, rtl: 1, gap: 8 });
+        if (sub) B.push({ f: SANS, w: 600, sz: 27, lh: 1.3, c: C.sky, t: sub, gap: 4 });
       } else {
         if (enName) B.push({ f: SER, w: 600, it: 1, sz: 46, lh: 1.15, c: C.sky, t: enName, gap: 4 });
-        var mn = txt(P.querySelector(".nt")); if (mn) B.push({ f: SANS, w: 600, sz: 32, lh: 1.3, c: C.acc, t: mn, gap: 8 });
+        if (sub) B.push({ f: SANS, w: 600, sz: 32, lh: 1.3, c: C.acc, t: sub, gap: 8 });
       }
-      var pen = txt(P.querySelector(".pen")); if (pen) B.push({ f: SER, w: 600, sz: 36, lh: 1.28, c: C.ink, t: pen, gap: 24, opt: 1 });
+      if (pen) B.push({ f: SER, w: 600, sz: 36, lh: 1.28, c: C.ink, t: pen, gap: 24 });
+      T.push(nameAr + (ra ? " " + txt(ra) : ""), [enName, ta, sub].filter(Boolean).join(" · "), pen);
       var key = art.querySelector(".key");
       if (key) {
-        var kar = key.querySelector(".kar"), ken = txt(key.querySelector(".ken")), ks = txt(key.querySelector(".ksrc a"));
-        B.push({ rule: 1, gap: 34, opt: 2, grp: "k" });
-        if (kar) B.push({ f: kar.classList.contains("q") ? ARQ : AR, w: 400, sz: 44, lh: 1.85, c: C.ink, t: kar.textContent.replace(/\s+/g, " ").trim(), rtl: 1, gap: 26, opt: 2, grp: "k" });
-        if (ken) B.push({ f: SER, w: 600, it: 1, sz: 32, lh: 1.25, c: C.soft, t: ken, gap: 8, opt: 2, grp: "k" });
-        if (ks) B.push({ f: SANS, w: 600, sz: 24, lh: 1.3, c: C.acc, t: ks, gap: 12, opt: 2, grp: "k" });
+        var kar = key.querySelector(".kar"), ken = txt(key.querySelector(".ken")), ks = txt(key.querySelector(".ksrc a")), kt = kar ? kar.textContent.replace(/\s+/g, " ").trim() : "";
+        B.push({ rule: 1, gap: 34, opt: 1 });
+        if (kt) B.push({ f: kar.classList.contains("q") ? ARQ : AR, w: 400, sz: 44, lh: 1.85, c: C.ink, t: kt, rtl: 1, gap: 26, opt: 1 });
+        if (ken) B.push({ f: SER, w: 600, it: 1, sz: 32, lh: 1.25, c: C.soft, t: ken, gap: 8, opt: 1 });
+        if (ks) B.push({ f: SANS, w: 600, sz: 24, lh: 1.3, c: C.acc, t: ks, gap: 12, opt: 1 });
+        T.push([kt, ken, ks ? "(" + ks + ")" : ""].filter(Boolean).join("\n"));
       }
-      var sub = txt(P.querySelector(".nt"));
       it.title = enName + (sub ? " · " + sub : "");
       it.file = (h.k === "s" ? "companion-" : "name-") + h.n;
     }
+    it.text = T.filter(Boolean).join("\n\n");
     return it;
   }
 
@@ -514,8 +519,8 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
   }
   function layout(ctx, blocks, s, maxW) {
     var out = [], y = 0;
-    blocks.forEach(function (b, i) {
-      if (b.rule) { y += b.gap * s; out.push({ rule: 1, y: y }); return; }
+    blocks.forEach(function (b) {
+      if (b.rule) { y += b.gap * s; out.push({ rule: 1, y: y, top: y, bot: y }); return; }
       ctx.font = font(b, s); ctx.direction = b.rtl ? "rtl" : "ltr";
       if ("letterSpacing" in ctx) ctx.letterSpacing = b.ls ? b.ls + "px" : "0px";
       var lines = wrap(ctx, b.t, maxW), lh = b.sz * s * b.lh;
@@ -524,34 +529,45 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
         for (var k = 0; k < 10; k++) { var m = (lo + hi) / 2; if (wrap(ctx, b.t, m).length > n) lo = m; else hi = m; }
         lines = wrap(ctx, b.t, hi);
       }
-      y += (i ? b.gap * s : 0);
+      y += (out.length ? b.gap * s : 0);
       lines.forEach(function (l) { // make room for tall marks (tashkeel, shadda) above and below the line
-        var m = ctx.measureText(l), up = Math.max(lh / 2, (m.actualBoundingBoxAscent || 0) + b.sz * s * 0.06),
-          dn = Math.max(lh / 2, (m.actualBoundingBoxDescent || 0) + b.sz * s * 0.06);
-        out.push({ b: b, t: l, y: y + up }); y += up + dn;
+        var mm = ctx.measureText(l), up = Math.max(lh / 2, (mm.actualBoundingBoxAscent || 0) + b.sz * s * 0.06),
+          dn = Math.max(lh / 2, (mm.actualBoundingBoxDescent || 0) + b.sz * s * 0.06);
+        out.push({ b: b, t: l, top: y, y: y + up, bot: y + up + dn }); y += up + dn;
       });
     });
     return { items: out, h: y };
   }
-  function fit(ctx, blocks, maxW, maxH, smax) {
-    var list = blocks.slice(), MIN = 0.34;
-    for (;;) {
-      var best = null, lo = MIN, hi = smax, T = layout(ctx, list, smax, maxW);
-      if (T.h <= maxH) best = { s: smax, L: T };
-      else if ((T = layout(ctx, list, MIN, maxW)).h <= maxH) {
-        best = { s: MIN, L: T };
-        for (var k = 0; k < 14; k++) { var m = (lo + hi) / 2; T = layout(ctx, list, m, maxW); if (T.h <= maxH) { lo = m; best = { s: m, L: T }; } else hi = m; }
-      }
-      var hasOpt = list.some(function (b) { return b.opt; });
-      // Rather drop an optional line (transliteration, narrator, the quote) than shrink the main text too far.
-      if (best && (best.s >= 0.62 || !hasOpt)) return best;
-      if (!hasOpt) return { s: MIN, L: layout(ctx, list, MIN, maxW) };
-      list = drop(list);
-    }
+  function best(ctx, list, maxW, maxH, smax) { // largest scale from READ to smax that fits, or null
+    var T = layout(ctx, list, smax, maxW); if (T.h <= maxH) return { s: smax, L: T };
+    T = layout(ctx, list, READ, maxW); if (T.h > maxH) return null;
+    var lo = READ, hi = smax, r = { s: READ, L: T };
+    for (var k = 0; k < 14; k++) { var m = (lo + hi) / 2; T = layout(ctx, list, m, maxW); if (T.h <= maxH) { lo = m; r = { s: m, L: T }; } else hi = m; }
+    return r;
   }
-  function drop(list) {
-    var top = Math.max.apply(null, list.map(function (b) { return b.opt || 0; }));
-    return list.filter(function (b) { return (b.opt || 0) !== top; });
+  // One picture if the text fits at a readable size; else without the extras (transliteration, the quote);
+  // else every word of it, spread over two or more pictures. Nothing of the text itself is ever cut.
+  function plan(ctx, blocks, maxW, maxH, smax) {
+    var r = best(ctx, blocks, maxW, maxH, smax);
+    if (!r) { var lite = blocks.filter(function (b) { return !b.opt; }); if (lite.length < blocks.length) r = best(ctx, lite, maxW, maxH, smax); }
+    if (r) return { s: r.s, pages: [{ items: r.L.items, h: r.L.h }] };
+    var L = layout(ctx, blocks, READ, maxW), pages = [], cur = [], start = null;
+    L.items.forEach(function (x) {
+      if (start === null) { if (x.rule) return; start = x.top; }
+      if (x.bot - start > maxH && cur.length) {
+        // keep a small label (like "33 times") with the line that follows it
+        var last = cur[cur.length - 1], carry = [];
+        if (last.b && last.b.ls && cur.length > 1) carry.push(cur.pop());
+        pages.push(cur); cur = carry;
+        if (x.rule && !carry.length) { start = null; return; }
+        start = carry.length ? carry[0].top : x.top;
+      }
+      cur.push(x);
+    });
+    if (cur.length) pages.push(cur);
+    return { s: READ, pages: pages.map(function (p) {
+      var t0 = p[0].top; return { items: p.map(function (x) { return { b: x.b, t: x.t, rule: x.rule, y: x.y - t0 }; }), h: p[p.length - 1].bot - t0 };
+    }) };
   }
   function rr(ctx, x, y, w, h, r) {
     ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
@@ -580,60 +596,62 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
     return c;
   }
 
+  // Returns one canvas per picture (usually one).
   function draw(it, sz) {
     var W = SIZES[sz][0], H = SIZES[sz][1], story = sz === "st";
-    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    var ctx = cv.getContext("2d"); ctx.textBaseline = "middle"; ctx.textAlign = "center";
-    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-    ctx.save(); ctx.globalAlpha = 0.34; ctx.drawImage(pattern(W, H), 0, 0); ctx.restore();
+    var M = 64, footH = story ? 460 : 200, padX = 64, padY = story ? 76 : 64;
+    var areaY = story ? 330 : (sz === "pt" ? 176 : 156), areaH = H - areaY - footH, cardW = W - 2 * M, maxW = cardW - 2 * padX;
+    var m = document.createElement("canvas").getContext("2d"); m.textBaseline = "middle"; m.textAlign = "center";
+    var P = plan(m, it.blocks, maxW, areaH - 2 * padY, story ? 1.5 : 1.3), n = P.pages.length, pat = pattern(W, H);
+    var tallest = Math.max.apply(null, P.pages.map(function (p) { return p.h; }));
+    // A story card hugs its text and sits in the middle; the other sizes fill their space.
+    var cardH = story ? Math.max(tallest + 2 * padY, 760) : areaH, cardY = story ? areaY + (areaH - cardH) / 2 : areaY;
+    return P.pages.map(function (pg, pi) {
+      var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d"); ctx.textBaseline = "middle"; ctx.textAlign = "center";
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.globalAlpha = 0.34; ctx.drawImage(pat, 0, 0); ctx.restore();
 
-    var M = 64, footH = story ? 460 : 196, padX = 64, padY = story ? 76 : 64;
-    var areaY = story ? 330 : 156, areaH = H - areaY - footH, cardX = M, cardW = W - 2 * M, maxW = cardW - 2 * padX;
-    var F = fit(ctx, it.blocks, maxW, areaH - 2 * padY, story ? 1.5 : 1.3);
-    // A story card hugs its text and sits in the middle; a square card fills its space.
-    var cardH = story ? Math.max(F.L.h + 2 * padY, 760) : areaH, cardY = story ? areaY + (areaH - cardH) / 2 : areaY;
-    var headY = cardY - 52, maxH = cardH - 2 * padY;
+      // header: the kind of text, and the page number when there is more than one picture
+      ctx.direction = "ltr"; ctx.font = "600 " + (story ? 28 : 25) + "px " + SANS; if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
+      ctx.fillStyle = C.sky; ctx.fillText((it.top + (n > 1 ? " · " + (pi + 1) + " of " + n : "")).toUpperCase(), W / 2, cardY - 52, W - 2 * M);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
-    // header label
-    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "ltr";
-    ctx.font = "600 " + (story ? 28 : 25) + "px " + SANS; if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
-    ctx.fillStyle = C.sky; ctx.fillText(it.top.toUpperCase(), W / 2, headY, W - 2 * M);
-    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+      // card
+      ctx.save(); ctx.shadowColor = "rgba(30,58,46,.16)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
+      rr(ctx, M, cardY, cardW, cardH, 40); ctx.fillStyle = C.card; ctx.fill(); ctx.restore();
+      rr(ctx, M, cardY, cardW, cardH, 40); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(W / 2, cardY, 26, 0, 7); ctx.fillStyle = C.bg; ctx.fill();
+      dropAt(ctx, W / 2, cardY, 30, C.sage);
 
-    // card
-    ctx.save(); ctx.shadowColor = "rgba(30,58,46,.16)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
-    rr(ctx, cardX, cardY, cardW, cardH, 40); ctx.fillStyle = C.card; ctx.fill(); ctx.restore();
-    rr(ctx, cardX, cardY, cardW, cardH, 40); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
-    ctx.beginPath(); ctx.arc(W / 2, cardY, 26, 0, 7); ctx.fillStyle = C.bg; ctx.fill();
-    dropAt(ctx, W / 2, cardY, 30, C.sage);
+      var y0 = cardY + padY + (cardH - 2 * padY - pg.h) / 2;
+      pg.items.forEach(function (l) {
+        if (l.rule) { var ry = y0 + l.y; ctx.strokeStyle = "rgba(143,176,138,.7)"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(W / 2 - 150, ry); ctx.lineTo(W / 2 - 22, ry); ctx.moveTo(W / 2 + 22, ry); ctx.lineTo(W / 2 + 150, ry); ctx.stroke();
+          dropAt(ctx, W / 2, ry, 18, C.sage); return; }
+        ctx.font = font(l.b, P.s); ctx.fillStyle = l.b.c; ctx.direction = l.b.rtl ? "rtl" : "ltr";
+        if ("letterSpacing" in ctx) ctx.letterSpacing = l.b.ls ? l.b.ls + "px" : "0px";
+        ctx.fillText(l.t, W / 2, y0 + l.y);
+      });
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+      if (n > 1 && pi < n - 1) { ctx.direction = "ltr"; ctx.font = "italic 600 24px " + SER; ctx.fillStyle = C.soft; ctx.fillText("continued →", W - M - 90, cardY + cardH - 30); }
 
-    var y0 = cardY + padY + (maxH - F.L.h) / 2;
-    F.L.items.forEach(function (l) {
-      if (l.rule) { var ry = y0 + l.y; ctx.strokeStyle = "rgba(143,176,138,.7)"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(W / 2 - 150, ry); ctx.lineTo(W / 2 - 22, ry); ctx.moveTo(W / 2 + 22, ry); ctx.lineTo(W / 2 + 150, ry); ctx.stroke();
-        dropAt(ctx, W / 2, ry, 18, C.sage); return; }
-      ctx.font = font(l.b, F.s); ctx.fillStyle = l.b.c; ctx.direction = l.b.rtl ? "rtl" : "ltr";
-      if ("letterSpacing" in ctx) ctx.letterSpacing = l.b.ls ? l.b.ls + "px" : "0px";
-      ctx.fillText(l.t, W / 2, y0 + l.y);
+      // footer: brand mark (left) and byline (right)
+      var z = story ? 1.3 : 1, fy = story ? H - 300 : H - footH / 2, fx = M + 8;
+      ctx.direction = "ltr"; ctx.textAlign = "left";
+      dropAt(ctx, fx + 15 * z, fy - 14 * z, 34 * z, C.sky);
+      ctx.font = "700 " + 60 * z + "px " + AR; ctx.fillStyle = C.ink; ctx.direction = "rtl";
+      var nx = fx + 42 * z, nw = ctx.measureText("طَلّ").width; ctx.fillText("طَلّ", nx, fy - 12 * z);
+      ctx.direction = "ltr";
+      ctx.font = "italic 600 " + 30 * z + "px " + SER; ctx.fillStyle = C.soft; ctx.fillText("Tall", nx + nw + 14 * z, fy - 6 * z);
+      ctx.font = "italic 600 " + 26 * z + "px " + SER; ctx.fillStyle = C.acc; ctx.fillText("A Little Drop of Faith.", fx, fy + 40 * z);
+      var by = "Prepared by: Dr. Ahmed Taha";
+      ctx.font = "600 " + 24 * z + "px " + SANS; var bw = ctx.measureText(by).width, pw = bw + 72 * z, ph = 52 * z, px = W - M - 8 - pw, py = fy + 2 * z - ph / 2;
+      rr(ctx, px, py, pw, ph, ph / 2); ctx.strokeStyle = "rgba(143,176,138,.9)"; ctx.lineWidth = 2; ctx.stroke();
+      dropAt(ctx, px + 28 * z, py + ph / 2, 20 * z, C.sage);
+      ctx.fillStyle = C.ink; ctx.fillText(by, px + 46 * z, py + ph / 2 + 1);
+      return cv;
     });
-    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-
-    // footer: brand mark (left) and byline (right)
-    var z = story ? 1.3 : 1, fy = story ? H - 300 : H - footH / 2, fx = M + 8;
-    ctx.direction = "ltr"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-    dropAt(ctx, fx + 15 * z, fy - 14 * z, 34 * z, C.sky);
-    ctx.font = "700 " + 60 * z + "px " + AR; ctx.fillStyle = C.ink; ctx.direction = "rtl";
-    var nx = fx + 42 * z, nw = ctx.measureText("طَلّ").width; ctx.fillText("طَلّ", nx, fy - 12 * z);
-    ctx.direction = "ltr";
-    ctx.font = "italic 600 " + 30 * z + "px " + SER; ctx.fillStyle = C.soft; ctx.fillText("Tall", nx + nw + 14 * z, fy - 6 * z);
-    ctx.font = "italic 600 " + 26 * z + "px " + SER; ctx.fillStyle = C.acc; ctx.fillText("A Little Drop of Faith.", fx, fy + 40 * z);
-
-    var by = "Prepared by: Dr. Ahmed Taha";
-    ctx.font = "600 " + 24 * z + "px " + SANS; var bw = ctx.measureText(by).width, pw = bw + 72 * z, ph = 52 * z, px = W - M - 8 - pw, py = fy + 2 * z - ph / 2;
-    rr(ctx, px, py, pw, ph, ph / 2); ctx.strokeStyle = "rgba(143,176,138,.9)"; ctx.lineWidth = 2; ctx.stroke();
-    dropAt(ctx, px + 28 * z, py + ph / 2, 20 * z, C.sage);
-    ctx.fillStyle = C.ink; ctx.fillText(by, px + 46 * z, py + ph / 2 + 1);
-    return cv;
   }
 
   function fontsReady() {
@@ -646,109 +664,156 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
     ]).catch(function () {}).then(function () { return f.ready; });
   }
   function toBlob(cv) {
-    return new Promise(function (res) {
-      if (cv.toBlob) cv.toBlob(function (b) { res(b); }, "image/png");
+    return new Promise(function (res, rej) {
+      if (cv.toBlob) cv.toBlob(function (b) { b ? res(b) : rej(new Error("png")); }, "image/png");
       else { var d = atob(cv.toDataURL("image/png").split(",")[1]), a = new Uint8Array(d.length); for (var i = 0; i < d.length; i++) a[i] = d.charCodeAt(i); res(new Blob([a], { type: "image/png" })); }
     });
   }
 
-  // ---------- the dialog ----------
+  // ---------- the share sheet ----------
   var css = document.createElement("style");
   css.textContent =
     ".tshare-row{display:flex;justify-content:center;margin:18px 0 0}" +
-    ".tshare-btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px 0 16px;border-radius:999px;border:0;cursor:pointer;" +
-    "background:light-dark(#2F6B4F,#9ED1AE);color:light-dark(#F8F6EE,#121C18);font:600 16px/1 'Source Sans 3',system-ui,sans-serif;box-shadow:0 8px 20px -12px #1E3A2E80}" +
+    ".tshare-btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 22px 0 16px;border-radius:999px;border:0;cursor:pointer;" +
+    "background:light-dark(#2F6B4F,#9ED1AE);color:light-dark(#F8F6EE,#121C18);font:600 16px/1 'Source Sans 3',system-ui,sans-serif;box-shadow:0 8px 20px -12px #1E3A2E80;transition:background .15s}" +
     ".tshare-btn:hover{background:light-dark(#1E3A2E,#B9E2C4)}.tshare-btn:focus-visible{outline:3px solid #9CC6DB;outline-offset:2px}.tshare-btn svg{width:18px;height:18px}" +
-    ".tshare-ov{position:fixed;inset:0;z-index:100;background:rgba(18,28,24,.55);display:grid;place-items:center;padding:16px;overscroll-behavior:contain}" +
-    ".tshare-box{background:light-dark(#F8F6EE,#121C18);color:light-dark(#1E3A2E,#E6EEE6);border-radius:24px;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;" +
+    ".tshare-ov{position:fixed;inset:0;z-index:100;background:rgba(18,28,24,.55);display:grid;place-items:center;padding:16px;overscroll-behavior:contain;animation:tshIn .18s ease-out}" +
+    "@keyframes tshIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.tshare-ov{animation:none}}" +
+    ".tshare-box{background:light-dark(#F8F6EE,#121C18);color:light-dark(#1E3A2E,#E6EEE6);border-radius:24px;width:min(480px,100%);max-height:calc(100dvh - 32px);overflow:auto;" +
     "padding:16px 18px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);font:16px/1.45 'Source Sans 3',system-ui,sans-serif}" +
-    ".tshare-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}.tshare-head b{font:600 24px/1.1 'Cormorant Garamond',Georgia,serif;flex:1}" +
+    ".tshare-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}.tshare-head b{font:600 26px/1.1 'Cormorant Garamond',Georgia,serif;flex:1}" +
     ".tshare-x{width:44px;height:44px;border-radius:999px;border:0;background:light-dark(#EDF1E6,#1C2924);color:inherit;font-size:24px;line-height:1;cursor:pointer}" +
-    ".tshare-sz{display:flex;gap:8px;margin:0 0 12px}.tshare-sz button{flex:1;min-height:42px;border-radius:999px;cursor:pointer;font:600 15px/1 'Source Sans 3',system-ui,sans-serif;" +
+    ".tshare-sz{display:flex;gap:6px;margin:0 0 12px}.tshare-sz button{flex:1;min-height:42px;border-radius:999px;cursor:pointer;font:600 15px/1 'Source Sans 3',system-ui,sans-serif;" +
     "border:1px solid light-dark(#1E3A2E33,#E6EEE633);background:transparent;color:inherit}" +
     ".tshare-sz button[aria-pressed=true]{background:light-dark(#2F6B4F,#9ED1AE);color:light-dark(#F8F6EE,#121C18);border-color:transparent}" +
-    ".tshare-pv{display:grid;place-items:center;background:light-dark(#EDF1E6,#1C2924);border-radius:16px;padding:10px;min-height:200px}" +
-    ".tshare-pv img{display:block;max-width:100%;max-height:min(56dvh,520px);border-radius:8px;box-shadow:0 8px 24px -12px rgba(0,0,0,.4)}" +
-    ".tshare-pv .wait{font-size:15px;opacity:.7}" +
-    ".tshare-act{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.tshare-act button{flex:1 1 120px;min-height:46px;border-radius:999px;cursor:pointer;" +
+    ".tshare-pv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;background:light-dark(#EDF1E6,#1C2924);border-radius:16px;padding:10px;min-height:220px;align-items:center}" +
+    ".tshare-pv img{display:block;flex:none;margin:auto;max-width:100%;max-height:min(52dvh,500px);border-radius:8px;box-shadow:0 8px 24px -12px rgba(0,0,0,.4);scroll-snap-align:center}" +
+    ".tshare-pv.many img{max-width:86%}" +
+    ".tshare-pv .wait{margin:auto;font-size:15px;opacity:.7;text-align:center}" +
+    ".tshare-cap{margin:8px 2px 0;font-size:14px;opacity:.8}" +
+    ".tshare-lab{margin:14px 2px 6px;font:600 13px/1 'Source Sans 3',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65}" +
+    ".tshare-act{display:flex;flex-wrap:wrap;gap:8px}.tshare-act button{flex:1 1 128px;min-height:46px;border-radius:999px;cursor:pointer;" +
     "font:600 15px/1 'Source Sans 3',system-ui,sans-serif;border:1px solid light-dark(#1E3A2E33,#E6EEE633);background:light-dark(#EDF1E6,#1C2924);color:inherit}" +
     ".tshare-act button.pri{background:light-dark(#2F6B4F,#9ED1AE);color:light-dark(#F8F6EE,#121C18);border-color:transparent}" +
+    ".tshare-act button:disabled{opacity:.5;cursor:default}" +
     ".tshare-act button:focus-visible,.tshare-sz button:focus-visible,.tshare-x:focus-visible{outline:3px solid #9CC6DB;outline-offset:2px}" +
-    ".tshare-msg{margin:10px 2px 0;font-size:14px;opacity:.8;min-height:1em}" +
+    ".tshare-msg{margin:12px 2px 0;font-size:14px;opacity:.85;min-height:1em}" +
     "@media print{.tshare-row{display:none}}";
   document.head.appendChild(css);
 
   var ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="' + DROP + '"/></svg>';
-  var ov = null, cur = null, blobs = {}, size = "sq", lastFocus = null;
+  var ov = null, cur = null, made = {}, making = {}, urls = [], size = "pt", lastFocus = null;
 
-  function canShareFiles(f) { try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [f] })); } catch (e) { return false; } }
   function link() {
     var h = hashKind(); if (!h) return SITE;
     var onSite = /^https?:$/.test(location.protocol) && location.hostname.indexOf("github.io") > 0;
-    return onSite ? location.href.split("#")[0] + "#" + h.k + "-" + h.n : SITE + LIB[h.k] + "#" + h.k + "-" + h.n;
+    return (onSite ? location.href.split("#")[0] : SITE + LIB[h.k]) + "#" + h.k + "-" + h.n;
   }
+  function fullText() { return cur.text + "\n\nطَلّ · Tall: A Little Drop of Faith.\nPrepared by Dr. Ahmed Taha\n" + link(); }
   function msg(t) { if (ov) ov.querySelector(".tshare-msg").textContent = t || ""; }
-  function fileOf(b) { var n = "tall-" + cur.file + (size === "st" ? "-story" : "") + ".png"; try { return new File([b], n, { type: "image/png" }); } catch (e) { b.name = n; return b; } }
+  function files() {
+    var bl = made[size] || [], n = bl.length;
+    return bl.map(function (b, i) {
+      var name = "tall-" + cur.file + "-" + SIZES[size][2].toLowerCase() + (n > 1 ? "-" + (i + 1) : "") + ".png";
+      try { return new File([b], name, { type: "image/png" }); } catch (e) { b.name = name; return b; }
+    });
+  }
+  function canShareFiles(f) { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: f })); } catch (e) { return false; } }
+  function freeUrls() { urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = []; }
+  function copy(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(function () { return oldCopy(t); });
+    return oldCopy(t);
+  }
+  function oldCopy(t) { // older browsers, and frames where the clipboard API is blocked
+    return new Promise(function (res, rej) {
+      var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;opacity:0";
+      (ov || document.body).appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); ok ? res() : rej();
+    });
+  }
 
   function render() {
-    var pv = ov.querySelector(".tshare-pv"), want = size;
+    var want = size, pv = ov.querySelector(".tshare-pv");
     ov.querySelectorAll(".tshare-sz button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.sz === size); });
-    if (blobs[size]) { show(); return; }
-    pv.innerHTML = '<span class="wait">Making the picture…</span>';
-    fontsReady().then(function () { return toBlob(draw(cur, want)); }).then(function (b) {
-      blobs[want] = b; if (size === want) show();
-    }).catch(function () { pv.innerHTML = '<span class="wait">Sorry, the picture could not be made on this device.</span>'; });
+    if (made[want]) { show(); return; }
+    freeUrls(); pv.className = "tshare-pv"; pv.innerHTML = '<span class="wait">Making the picture…</span>';
+    ov.querySelector(".tshare-cap").textContent = ""; setBusy(true);
+    if (!making[want]) making[want] = fontsReady()
+      .then(function () { return Promise.all(draw(cur, want).map(toBlob)); })
+      .then(function (bl) { made[want] = bl; making[want] = null; return bl; }, function (e) { making[want] = null; throw e; });
+    making[want].then(function () { if (ov && size === want) show(); }, function () {
+      if (!ov || size !== want) return; setBusy(false);
+      pv.innerHTML = '<span class="wait">Sorry, the picture could not be made on this device. You can still share or copy the text.</span>';
+    });
   }
+  function setBusy(on) { if (ov) ov.querySelectorAll("[data-pic]").forEach(function (b) { b.disabled = on; }); }
   function show() {
-    var pv = ov.querySelector(".tshare-pv"), b = blobs[size], u = URL.createObjectURL(b);
-    pv.innerHTML = ""; var img = new Image(); img.src = u; img.alt = "Share picture: " + (cur.title || cur.top); pv.appendChild(img);
-    var f = fileOf(b), sh = ov.querySelector('[data-act="share"]');
-    sh.hidden = !canShareFiles(f);
-    ov.querySelector('[data-act="copy"]').hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
-    msg(sh.hidden ? "Save the picture, then send it on WhatsApp or post it on Instagram. You can also long-press or right-click it." : "");
+    var pv = ov.querySelector(".tshare-pv"), bl = made[size], n = bl.length;
+    freeUrls(); pv.innerHTML = ""; pv.className = "tshare-pv" + (n > 1 ? " many" : "");
+    bl.forEach(function (b, i) {
+      var u = URL.createObjectURL(b); urls.push(u);
+      var img = new Image(); img.src = u; img.alt = "Picture " + (n > 1 ? (i + 1) + " of " + n + ": " : ": ") + (cur.title || cur.top); pv.appendChild(img);
+    });
+    ov.querySelector(".tshare-cap").textContent = n > 1 ? "This text is long, so it comes as " + n + " pictures, to keep every word readable. Swipe to see them all." : "";
+    setBusy(false);
+    var sh = ov.querySelector('[data-act="share"]');
+    sh.hidden = !canShareFiles(files());
+    ov.querySelector('[data-act="copyimg"]').hidden = !(n === 1 && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+    msg(sh.hidden ? "To send the picture, save it first, then add it in WhatsApp or Instagram. You can also long-press or right-click it." : "");
   }
   function save() {
-    var b = blobs[size]; if (!b) return;
-    var a = document.createElement("a"), u = URL.createObjectURL(b);
-    a.href = u; a.download = fileOf(b).name || "tall.png"; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
-    msg("If nothing downloaded, long-press or right-click the picture and choose Save.");
+    var fl = files(); if (!fl.length) return;
+    fl.forEach(function (f, i) {
+      setTimeout(function () {
+        var a = document.createElement("a"), u = URL.createObjectURL(f);
+        a.href = u; a.download = f.name || "tall.png"; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
+      }, i * 400);
+    });
+    msg((fl.length > 1 ? "Saving " + fl.length + " pictures. " : "") + "If nothing downloaded, long-press or right-click the picture and choose Save.");
   }
   function act(e) {
-    var b = e.target.closest("button"); if (!b) return;
+    var b = e.target.closest("button"); if (!b || b.disabled) return;
     if (b.classList.contains("tshare-x")) { close(); return; }
-    if (b.dataset.sz) { size = b.dataset.sz; render(); return; }
-    var a = b.dataset.act, bl = blobs[size]; if (!a || !bl) return;
+    if (b.dataset.sz) { size = b.dataset.sz; msg(""); render(); return; }
+    var a = b.dataset.act;
     if (a === "share") {
-      var f = fileOf(bl);
-      navigator.share({ files: [f], title: cur.title || "طَلّ", text: (cur.title ? cur.title + "\n" : "") + link() }).then(function () { msg(""); })
-        .catch(function (err) { if (err && err.name === "AbortError") return; save(); });
+      navigator.share({ files: files(), title: cur.title || "طَلّ", text: (cur.title ? cur.title + "\n" : "") + link() })
+        .then(function () { msg(""); }, function (err) { if (err && err.name === "AbortError") return; msg("Sharing the picture didn't work here, so I'm saving it instead."); save(); });
     } else if (a === "save") save();
-    else if (a === "copy") {
-      navigator.clipboard.write([new ClipboardItem({ "image/png": bl })]).then(function () { msg("Picture copied. Paste it into WhatsApp or anywhere."); },
-        function () { msg("Copying isn't allowed here. Use Save image instead."); });
-    }
+    else if (a === "copyimg") {
+      navigator.clipboard.write([new ClipboardItem({ "image/png": made[size][0] })]).then(function () { msg("Picture copied. Paste it into WhatsApp or anywhere."); },
+        function () { msg("Copying pictures isn't allowed here. Use Save picture instead."); });
+    } else if (a === "text") {
+      if (navigator.share) navigator.share({ title: cur.title || "طَلّ", text: fullText() }).then(function () { msg(""); },
+        function (err) { if (err && err.name === "AbortError") return; copy(fullText()).then(function () { msg("Sharing isn't available here, so the text was copied instead."); }, function () { msg("Sharing isn't available here."); }); });
+      else copy(fullText()).then(function () { msg("This browser can't open a share menu, so the text was copied. Paste it anywhere."); }, function () { msg("Couldn't copy here."); });
+    } else if (a === "copytext") copy(fullText()).then(function () { msg("Text copied, with its source and link."); }, function () { msg("Couldn't copy here."); });
+    else if (a === "copylink") copy(link()).then(function () { msg("Link copied. It opens this exact page: " + link()); }, function () { msg("Couldn't copy here. The link is: " + link()); });
   }
   function key(e) {
     if (!ov) return;
     if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
     if (e.key === "Tab") {
-      var f = [].filter.call(ov.querySelectorAll("button"), function (b) { return !b.hidden; });
+      var f = [].filter.call(ov.querySelectorAll("button"), function (b) { return !b.hidden && !b.disabled; });
       if (!f.length) return; var i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
     }
   }
   function open() {
     var h = hashKind(), page = document.getElementById("page"), art = page && page.querySelector("article");
-    if (!h || !art) return;
+    if (!h || !art || ov) return;
     cur = readItem(h, art); if (!cur) return;
-    blobs = {}; size = "sq"; lastFocus = document.activeElement;
+    made = {}; making = {}; size = "pt"; lastFocus = document.activeElement;
     ov = document.createElement("div"); ov.className = "tshare-ov";
-    ov.innerHTML = '<div class="tshare-box" role="dialog" aria-modal="true" aria-label="Share as a picture">' +
-      '<div class="tshare-head"><b>Share as a picture</b><button class="tshare-x" type="button" aria-label="Close">×</button></div>' +
-      '<div class="tshare-sz" role="group" aria-label="Picture size"><button type="button" data-sz="sq" aria-pressed="true">Square · posts &amp; WhatsApp</button><button type="button" data-sz="st" aria-pressed="false">Story</button></div>' +
-      '<div class="tshare-pv"></div>' +
-      '<div class="tshare-act"><button type="button" class="pri" data-act="share" hidden>Share</button><button type="button" data-act="save">Save image</button><button type="button" data-act="copy" hidden>Copy image</button></div>' +
+    ov.innerHTML = '<div class="tshare-box" role="dialog" aria-modal="true" aria-label="Share">' +
+      '<div class="tshare-head"><b>Share</b><button class="tshare-x" type="button" aria-label="Close">×</button></div>' +
+      '<div class="tshare-sz" role="group" aria-label="Picture size">' +
+      '<button type="button" data-sz="pt" aria-pressed="true">Portrait</button><button type="button" data-sz="sq" aria-pressed="false">Square</button><button type="button" data-sz="st" aria-pressed="false">Story</button></div>' +
+      '<div class="tshare-pv"></div><p class="tshare-cap"></p>' +
+      '<p class="tshare-lab">Picture</p><div class="tshare-act">' +
+      '<button type="button" class="pri" data-act="share" data-pic hidden>Share picture</button><button type="button" data-act="save" data-pic>Save picture</button><button type="button" data-act="copyimg" data-pic hidden>Copy picture</button></div>' +
+      '<p class="tshare-lab">Text and link</p><div class="tshare-act">' +
+      '<button type="button" data-act="text">Share as text</button><button type="button" data-act="copytext">Copy text</button><button type="button" data-act="copylink">Copy link</button></div>' +
       '<p class="tshare-msg" aria-live="polite"></p></div>';
     ov.addEventListener("click", function (e) { if (e.target === ov) close(); else act(e); });
     ["touchstart", "touchmove", "touchend", "wheel"].forEach(function (t) { ov.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
@@ -757,7 +822,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
     render();
   }
   function close() {
-    if (!ov) return; ov.remove(); ov = null; document.documentElement.style.overflow = "";
+    if (!ov) return; freeUrls(); ov.remove(); ov = null; made = {}; document.documentElement.style.overflow = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   addEventListener("keydown", key, true);
@@ -766,13 +831,13 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
   // ---------- the button under each item ----------
   function addButton() {
     var page = document.getElementById("page"); if (!page) return;
-    var art = page.querySelector("article"), P = art && art.querySelector(".parab");
-    if (!P || !hashKind() || art.querySelector(".tshare-row")) return;
+    var art = page.querySelector("article"), P = art && art.querySelector(".parab"), h = hashKind();
+    if (!P || !h || art.querySelector(".tshare-row")) return;
     var row = document.createElement("div"); row.className = "tshare-row";
-    row.innerHTML = '<button type="button" class="tshare-btn">' + ICON + 'Share as a picture</button>';
+    row.innerHTML = '<button type="button" class="tshare-btn">' + ICON + 'Share</button>';
     row.firstChild.addEventListener("click", open);
-    var after = art.querySelector(".psrc") && (hashKind().k === "h" || hashKind().k === "d") ? art.querySelector(".psrc") : P;
-    after.insertAdjacentElement("afterend", row);
+    var src = art.querySelector(".psrc");
+    ((h.k === "h" || h.k === "d") && src ? src : P).insertAdjacentElement("afterend", row);
   }
   function start() {
     var page = document.getElementById("page"); if (!page) return;
