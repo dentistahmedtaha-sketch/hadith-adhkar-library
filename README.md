@@ -1,6 +1,6 @@
-# Tall · طَلّ
+# TALL · طَلّ
 
-The teaching library of Dr. Ahmed Taha. The name comes from Quran 2:265: «فَإِن لَّمْ يُصِبْهَا وَابِلٞ فَطَلّٞ», if no heavy rain falls, a light rain is enough.
+A Little Drop of Faith. The teaching library of Dr. Ahmed Taha. The name comes from Quran 2:265: «فَإِن لَّمْ يُصِبْهَا وَابِلٞ فَطَلّٞ», if no heavy rain falls, a light rain is enough.
 
 A small offline-ready site with three libraries for students of Arabic and Islamic studies:
 

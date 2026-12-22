@@ -1,13 +1,13 @@
 {
-  "name": "Tall · طَلّ",
-  "short_name": "Tall",
-  "description": "Tall: short authentic hadith, daily adhkar and duas, and stories of the Companions for students of Arabic and Islamic studies.",
+  "name": "TALL · طَلّ",
+  "short_name": "TALL",
+  "description": "TALL (طَلّ), a little drop of faith: short authentic hadith, daily adhkar and duas, and stories of the Companions for students of Arabic and Islamic studies.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FBF3E4",
-  "theme_color": "#B4532A",
+  "background_color": "#F8F6EE",
+  "theme_color": "#1E3A2E",
   "lang": "en",
   "icons": [
     {

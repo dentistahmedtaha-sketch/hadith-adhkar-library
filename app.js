@@ -19,10 +19,10 @@
     var css = document.createElement('style');
     css.textContent =
       '.mk-home{position:fixed;left:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:8px;' +
-      'padding:8px 16px 8px 12px;min-height:44px;border-radius:999px;text-decoration:none;font:600 15px/1 Lora,Georgia,serif;' +
-      'background:light-dark(#F3E6CF,#2F231B);color:light-dark(#3B2A1E,#F6EBD9);border:1px solid light-dark(#3B2A1E24,#F6EBD924);' +
+      'padding:8px 16px 8px 12px;min-height:44px;border-radius:999px;text-decoration:none;font:600 15px/1 'Source Sans 3',system-ui,sans-serif;' +
+      'background:light-dark(#EDF1E6,#1C2924);color:light-dark(#1E3A2E,#E6EEE6);border:1px solid light-dark(#1E3A2E24,#E6EEE624);' +
       'box-shadow:0 4px 14px #0000001f}' +
-      '.mk-home:hover{border-color:#D9A441}' +
+      '.mk-home:hover{border-color:#8FB08A}' +
       '.mk-home svg{width:18px;height:18px}' +
       '@media print{.mk-home{display:none}}';
     document.head.appendChild(css);
@@ -30,8 +30,8 @@
     a.className = 'mk-home';
     a.href = base.href;
     a.setAttribute('aria-label', 'Back to the library home');
-    a.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="#D9A441"><rect x="3.3" y="3.3" width="9.4" height="9.4"/>' +
-      '<rect x="3.3" y="3.3" width="9.4" height="9.4" transform="rotate(45 8 8)"/></g></svg>Home';
+    a.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="#8FB08A"><path d="M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z"/>' +
+      '</g></svg>Home';
     document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(a); });
   }
 
