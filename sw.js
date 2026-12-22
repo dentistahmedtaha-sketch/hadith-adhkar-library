@@ -1,5 +1,5 @@
 // Offline support for Tall (طَلّ), the teaching library.
-const VERSION = 'maktaba-v9';
+const VERSION = 'maktaba-v10';
 const CORE = [
   './', 'index.html', 'app.js', 'manifest.webmanifest',
   'hadith/', 'hadith/index.html', 'adhkar/', 'adhkar/index.html', 'sahaba/', 'sahaba/index.html',
