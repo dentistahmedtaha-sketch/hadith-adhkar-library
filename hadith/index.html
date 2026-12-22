@@ -615,20 +615,21 @@ today();route();
     });
     return { items: out, h: y };
   }
-  function best(ctx, list, maxW, maxH, smax) { // largest scale from READ to smax that fits, or null
+  function best(ctx, list, maxW, maxH, smax, smin) { // largest scale from smin to smax that fits, or null
     var T = layout(ctx, list, smax, maxW); if (T.h <= maxH) return { s: smax, L: T };
-    T = layout(ctx, list, READ, maxW); if (T.h > maxH) return null;
-    var lo = READ, hi = smax, r = { s: READ, L: T };
+    T = layout(ctx, list, smin, maxW); if (T.h > maxH) return null;
+    var lo = smin, hi = smax, r = { s: smin, L: T };
     for (var k = 0; k < 14; k++) { var m = (lo + hi) / 2; T = layout(ctx, list, m, maxW); if (T.h <= maxH) { lo = m; r = { s: m, L: T }; } else hi = m; }
     return r;
   }
-  // One picture if the text fits at a readable size; else without the extras (transliteration, the quote);
-  // else every word of it, spread over two or more pictures. Nothing of the text itself is ever cut.
+  // One picture with everything if it fits at a comfortable size; else one picture without the extras
+  // (transliteration, the quote) if that fits at a readable size; else everything, spread over two or more
+  // pictures. The Arabic, the meaning and the source are never cut.
   function plan(ctx, blocks, maxW, maxH, smax) {
-    var r = best(ctx, blocks, maxW, maxH, smax);
-    if (!r) { var lite = blocks.filter(function (b) { return !b.opt; }); if (lite.length < blocks.length) r = best(ctx, lite, maxW, maxH, smax); }
+    var lite = blocks.filter(function (b) { return !b.opt; });
+    var r = best(ctx, blocks, maxW, maxH, smax, lite.length < blocks.length ? 0.8 : READ) || (lite.length < blocks.length && best(ctx, lite, maxW, maxH, smax, READ));
     if (r) return { s: r.s, pages: [{ items: r.L.items, h: r.L.h }] };
-    var L = layout(ctx, blocks, READ, maxW), pages = [], cur = [], start = null;
+    var S = 0.75, L = layout(ctx, blocks, S, maxW), pages = [], cur = [], start = null;
     L.items.forEach(function (x) {
       if (start === null) { if (x.rule) return; start = x.top; }
       if (x.bot - start > maxH && cur.length) {
@@ -642,7 +643,7 @@ today();route();
       cur.push(x);
     });
     if (cur.length) pages.push(cur);
-    return { s: READ, pages: pages.map(function (p) {
+    return { s: S, pages: pages.map(function (p) {
       var t0 = p[0].top; return { items: p.map(function (x) { return { b: x.b, t: x.t, rule: x.rule, y: x.y - t0 }; }), h: p[p.length - 1].bot - t0 };
     }) };
   }
@@ -831,7 +832,7 @@ today();route();
     freeUrls(); pv.innerHTML = ""; pv.className = "tshare-pv" + (n > 1 ? " many" : "");
     bl.forEach(function (b, i) {
       var u = URL.createObjectURL(b); urls.push(u);
-      var img = new Image(); img.src = u; img.alt = "Picture " + (n > 1 ? (i + 1) + " of " + n + ": " : ": ") + (cur.title || cur.top); pv.appendChild(img);
+      var img = new Image(); img.src = u; img.alt = "Picture" + (n > 1 ? " " + (i + 1) + " of " + n + ": " : ": ") + (cur.title || cur.top); pv.appendChild(img);
     });
     ov.querySelector(".tshare-cap").textContent = n > 1 ? "This text is long, so it comes as " + n + " pictures, to keep every word readable. Swipe to see them all." : "";
     setBusy(false);
