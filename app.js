@@ -3,7 +3,14 @@
   var base = new URL('./', document.currentScript.src);
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register(new URL('sw.js', base), { scope: base.pathname }).catch(function () {});
+      navigator.serviceWorker.register(new URL('sw.js', base), { scope: base.pathname }).then(function (reg) {
+        reg.update().catch(function () {});
+      }).catch(function () {});
+    });
+    // When a new version takes over, reload once so the open page shows it.
+    var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !reloaded) { reloaded = true; location.reload(); }
     });
   }
 

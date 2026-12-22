@@ -385,7 +385,7 @@ $("list").addEventListener("click",async e=>{
   if(c){const d=data()[+c.dataset.k];try{await navigator.clipboard.writeText(arText(d)+"\n"+d.en+"\n("+refText(d)+")");c.textContent="Copied"}catch(err){c.textContent="Can't copy here"}setTimeout(()=>c.textContent="Copy",1600);return}
   const m=e.target.closest(".en,.tr");if(m&&document.body.classList.contains("nomean")){m.classList.toggle("shown");return}
   if(e.target.closest("a,button"))return;
-  const cd=e.target.closest(".card");if(cd)location.hash=cd.dataset.open;
+  const cd=e.target.closest(".card");if(cd){location.hash=cd.dataset.open;route()}
 });
 addEventListener("claude:export",e=>e.detail.setRows("#list",[...H.map(d=>({Library:"Hadith",Topic:HT[d.t][0],Arabic:arText(d),Transliteration:d.tr,Meaning:d.en,Narrator:d.n||"",Source:refText(d),Note:d.note||""})),...A.map(d=>({Library:"Adhkar",Topic:AT[d.t][0],When:d.w,Arabic:arText(d),Transliteration:d.tr,Meaning:d.en,Narrator:d.n||"",Source:refText(d),Note:d.note||""}))]));
 
@@ -397,6 +397,7 @@ const explain=x=>!x||!x.m?"":`<h2>What it means</h2><p class="pm">${rich(x.m)}</
   ${x.s?`<div class="sch"><h2>From the scholars</h2><p>${rich(x.s)}</p></div>`:""}
   <div class="try"><h2>Try this</h2><p>${rich(x.d)}</p></div>`;
 const FINE=`<p class="fine">This explanation is a short summary for students of the meaning given by the scholars of hadith and tafsir. Where a point comes from one scholar's book, the page names it. For rulings, ask your teacher.</p>`;
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('#page a[href^="#"],a.more[href^="#"]');if(!a)return;e.preventDefault();e.stopPropagation();if(a.getAttribute("aria-disabled")==="true")return;location.hash=a.getAttribute("href");route()},true);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("reading")){const b=document.querySelector(".pback");if(b)b.click()}});
 
 const BOOKS={B:"Fath al-Bari by Ibn Hajar, on Sahih al-Bukhari",M:"al-Minhaj by al-Nawawi, on Sahih Muslim",Q:"Tafsir Ibn Kathir"};
@@ -406,7 +407,7 @@ const grade=d=>{const q=d.r.some(r=>r[0]==="Q");
 const pArab=d=>{const cls="ar"+(d.q?" q":"");
   if(Array.isArray(d.ar))return d.ar.map(([a,who])=>`<div class="pl">${who?`<small>${esc(who)}</small>`:""}<div class="${cls}" lang="ar">${esc(a)}</div></div>`).join("");
   return`<div class="pl"><div class="${cls}" lang="ar">${esc(d.ar)}</div></div>`};
-let reading=null;
+let reading=null,routed=false;
 function showPage(kind,n){
   const D=kind==="h"?H:A,T=kind==="h"?HT:AT,d=D[n-1],x=X[d.k],tn=kind==="h"?"hadith":"adhkar";
   reading=kind+"-"+n;
@@ -431,7 +432,9 @@ function showPage(kind,n){
 }
 function route(){
   const m=location.hash.match(/^#([ha])-(\d+)$/);
-  if(m&&(m[1]==="h"?H:A)[m[2]-1]){tab=m[1]==="h"?"hadith":"adhkar";showPage(m[1],+m[2]);return}
+  if(m&&(m[1]==="h"?H:A)[m[2]-1]){if(reading===m[1]+"-"+m[2])return;tab=m[1]==="h"?"hadith":"adhkar";showPage(m[1],+m[2]);return}
+  if(!reading&&document.body.classList.contains("reading")===false&&routed){const t=location.hash==="#adhkar"?"adhkar":"hadith";if(t===tab)return}
+  routed=true;
   const back=reading;reading=null;
   document.body.classList.remove("reading");$("page").hidden=true;$("page").innerHTML="";
   const t=location.hash==="#adhkar"?"adhkar":"hadith";if(t!==tab){tab=t;topic="all"}

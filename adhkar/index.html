@@ -308,7 +308,7 @@ $('list').addEventListener('click',async e=>{
   const c=e.target.closest('.card');
   if(!c)return;
   if(document.body.classList.contains('practice'))c.classList.toggle('open');
-  else location.hash='d-'+(+c.dataset.i+1);
+  else{location.hash='d-'+(+c.dataset.i+1);route()}
 });
 
 const ARX=/[\u0600-\u06FF][\u0600-\u06FF\u064B-\u0670\u06D6-\u06ED\s]*[\u0600-\u06FF]|[\u0600-\u06FF]/g;
@@ -319,6 +319,7 @@ const explain=x=>!x||!x.m?"":`<h2>What it means</h2><p class="pm">${rich(x.m)}</
   ${x.s?`<div class="sch"><h2>From the scholars</h2><p>${rich(x.s)}</p></div>`:""}
   <div class="try"><h2>Try this</h2><p>${rich(x.d)}</p></div>`;
 const FINE=`<p class="fine">This explanation is a short summary for students of the meaning given by the scholars of hadith and tafsir. Where a point comes from one scholar's book, the page names it. For rulings, ask your teacher.</p>`;
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('#page a[href^="#"],a.more[href^="#"]');if(!a)return;e.preventDefault();e.stopPropagation();if(a.getAttribute("aria-disabled")==="true")return;location.hash=a.getAttribute("href");route()},true);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("reading")){const b=document.querySelector(".pback");if(b)b.click()}});
 
 const BOOKS={bukhari:"Fath al-Bari by Ibn Hajar, on Sahih al-Bukhari",muslim:"al-Minhaj by al-Nawawi, on Sahih Muslim",abudawud:"'Awn al-Ma'bud, on Sunan Abi Dawud",tirmidhi:"Tuhfat al-Ahwadhi, on Jami' at-Tirmidhi","quran.com":"Tafsir Ibn Kathir"};
@@ -351,7 +352,7 @@ function showPage(n){
 }
 function route(){
   const m=location.hash.match(/^#d-(\d+)$/);
-  if(m&&I[m[1]-1]){showPage(+m[1]);return}
+  if(m&&I[m[1]-1]){if(reading!=='d-'+m[1])showPage(+m[1]);return}
   if(!document.body.classList.contains('reading'))return;
   const back=reading;reading=null;
   document.body.classList.remove('reading');$('page').hidden=true;$('page').innerHTML='';

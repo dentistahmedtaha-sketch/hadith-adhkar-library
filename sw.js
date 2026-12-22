@@ -1,5 +1,5 @@
 // Offline support for the Hadith & Adhkar Library.
-const VERSION = 'maktaba-v2';
+const VERSION = 'maktaba-v3';
 const CORE = [
   './', 'index.html', 'app.js', 'manifest.webmanifest',
   'hadith/', 'hadith/index.html', 'adhkar/', 'adhkar/index.html',
@@ -9,7 +9,8 @@ const CORE = [
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's own HTTP cache, so a new version always stores fresh pages.
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -28,7 +29,7 @@ self.addEventListener('fetch', e => {
   // Pages: try the network first so updates show, fall back to the saved copy offline.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, { cache: 'no-cache' }).then(res => {
         if (res.ok) {
           const copy = res.clone();
           caches.open(VERSION).then(c => c.put(req, copy));
@@ -52,6 +53,11 @@ self.addEventListener('fetch', e => {
 
   // Everything else on this site: saved copy first.
   if (url.origin === self.location.origin) {
+    // Pages fetched without navigating (rare) also check the server first.
+    if (req.destination === 'document' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+      e.respondWith(fetch(req, { cache: 'no-cache' }).catch(() => caches.match(req)));
+      return;
+    }
     e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
   }
 });
