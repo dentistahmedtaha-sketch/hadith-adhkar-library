@@ -1,11 +1,12 @@
 # Hadith & Adhkar Library · مكتبة الحديث والأذكار
 
-A small offline-ready site with two libraries for students of Arabic and Islamic studies:
+A small offline-ready site with three libraries for students of Arabic and Islamic studies:
 
 - **Short hadith** (`hadith/`): from Sahih al-Bukhari and Sahih Muslim.
 - **Adhkar & duas** (`adhkar/`): from the Quran and the Sunnah, each with its grading and source.
+- **Companions** (`sahaba/`): short stories of the Sahaba for children, each with its ayah or hadith and source.
 
-The home page (`index.html`) links to both. The site is an installable web app, so it can sit on your desktop or Dock like a program and keeps working without internet once it has been opened.
+The home page (`index.html`) links to all three. The site is an installable web app, so it can sit on your desktop or Dock like a program and keeps working without internet once it has been opened.
 
 ## بالمصري: إزاي تحط الأيقونة على اللابتوب
 
@@ -40,6 +41,7 @@ After the first visit it works offline. When the files here change, it picks up 
 | `index.html` | Home page linking to both libraries |
 | `hadith/index.html` | The hadith library |
 | `adhkar/index.html` | The adhkar and duas library |
+| `sahaba/index.html` | The companions library |
 | `manifest.webmanifest` | App name, colors and icons for installing |
 | `sw.js` | Service worker that keeps the pages and fonts for offline use |
 | `app.js` | Registers the service worker, shows the install button, adds a Home button to the libraries |

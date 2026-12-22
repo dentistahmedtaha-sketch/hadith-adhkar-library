@@ -1,7 +1,7 @@
 {
   "name": "Hadith & Adhkar Library",
   "short_name": "Maktaba",
-  "description": "Short authentic hadith and daily adhkar and duas for students of Arabic and Islamic studies.",
+  "description": "Short authentic hadith, daily adhkar and duas, and stories of the Companions for students of Arabic and Islamic studies.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -17,6 +17,7 @@
   ],
   "shortcuts": [
     { "name": "Hadith library", "url": "hadith/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Adhkar and duas", "url": "adhkar/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Adhkar and duas", "url": "adhkar/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Companions library", "url": "sahaba/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

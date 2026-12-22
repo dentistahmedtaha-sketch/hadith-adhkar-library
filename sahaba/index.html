@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companions of the Prophet</title>
+<meta name="claude:search" content="A children's library of the Companions of the Prophet (Sahaba): 41 companions, men and women, each with a short story in simple English, the key ayah or authentic hadith about them in Arabic with transliteration and the exact source, what we learn, a fun fact and a question to talk about. Sources are the Quran, Sahih al-Bukhari and Sahih Muslim, with a few sahih or hasan hadith from other books; anything from the books of sira is marked. Warm cream, brown, terracotta and teal with a faint zellige star pattern.">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#B4532A">
+<link rel="icon" type="image/png" href="../icons/favicon-48.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF3E4,#241A14);
+--card:light-dark(#F3E6CF,#2F231B);
+--ink:light-dark(#3B2A1E,#F6EBD9);
+--soft:light-dark(#3B2A1EB3,#F6EBD9B3);
+--line:light-dark(#3B2A1E22,#F6EBD922);
+--acc:light-dark(#B4532A,#E9A86A);
+--teal:light-dark(#2A7F7A,#6FC3BC);
+--gold:#D9A441;
+--chip:light-dark(#F3E6CF,#2F231B);
+--on:light-dark(#FBF3E4,#241A14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip}
+body::before{content:"";position:absolute;top:0;right:0;width:min(900px,100%);height:760px;pointer-events:none;z-index:0;opacity:.18;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Cg fill='none' stroke='%23D9A441' stroke-width='1.1'%3E%3Crect x='17' y='17' width='20' height='20'/%3E%3Cpath d='M27 13L41 27L27 41L13 27Z'/%3E%3C/g%3E%3C/svg%3E");background-size:54px;
+ -webkit-mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 70%)}
+header,nav,.wrap,main,footer{position:relative;z-index:1}
+button,input{font:inherit;color:inherit}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.star{display:inline-block;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23D9A441'%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4'/%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;flex:none}
+header .pat{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;padding:40px 0 30px;align-items:center}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 6px;font-weight:600;color:var(--ink)}
+.ar-title{font-family:Amiri,serif;font-size:clamp(24px,3.4vw,32px);direction:rtl;text-align:left;color:var(--acc);margin:0 0 14px}
+.lead{max-width:34em;margin:0;color:var(--soft);font-size:17px}
+.counts{display:flex;gap:26px;margin-top:20px;flex-wrap:wrap}
+.counts b{display:block;font-size:32px;line-height:1;color:var(--teal);font-weight:600}
+.counts span{font-size:14px;color:var(--soft)}
+.today{background:var(--card);border-radius:20px;padding:24px 22px 18px;position:relative;border:1px solid var(--line)}
+.today::before{content:"";position:absolute;top:-11px;left:50%;width:22px;height:22px;margin-left:-11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23D9A441'%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4'/%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.today small{font-size:14px;color:var(--teal);font-weight:600}
+.today .ar{font-size:clamp(28px,4vw,38px);margin:10px 0 8px;color:var(--ink)}
+.today .en{margin:0 0 8px}
+.today .src{font-size:14px;color:var(--soft)}
+.today button{position:absolute;top:14px;right:14px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 14px;font-size:14px;cursor:pointer;min-height:36px}
+.ar{font-family:Amiri,serif;direction:rtl;text-align:right;line-height:2;font-weight:400}
+.q{font-family:"Amiri Quran",Amiri,serif;line-height:2.3}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:8px}
+.tab{border:0;background:none;padding:12px 16px;font-weight:600;font-size:17px;border-bottom:3px solid transparent;cursor:pointer;color:var(--soft);min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0 10px}
+.search{flex:1 1 260px;display:flex}
+.search input{width:100%;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:44px}
+.search input::placeholder{color:var(--soft)}
+.toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;min-height:44px;cursor:pointer;font-size:15px}
+.toggle[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.size{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.size button{border:0;background:none;min-width:44px;min-height:44px;cursor:pointer;font-family:Amiri,serif;font-size:18px}
+.size button+button{border-left:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:15px;cursor:pointer;min-height:40px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.chip i{font-style:normal;opacity:.65;margin-left:4px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main{padding:14px 0 40px}
+.group{margin:8px 0 30px}
+.group h2{font-size:24px;font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.group h2::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23D9A441'%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4'/%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;flex:none}
+.group h2::after{content:"";flex:1 1 40px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.6}
+.group h2 .gar{font-family:Amiri,serif;font-weight:400;color:var(--acc);font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:6px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+.badge{display:inline-block;background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+.badge.both{background:var(--teal);color:var(--on)}
+.badge.quran{background:var(--gold);color:#3B2A1E}
+.card .ar{font-size:calc(26px * var(--s,1));color:var(--ink);margin:4px 0 2px}
+.when{font-size:15px;font-weight:600;color:var(--acc)}
+.tr{font-style:italic;color:var(--teal);font-size:15.5px;margin:0}
+.en{margin:0;font-size:16.5px}
+.line{display:block}
+.line em{font-style:normal;font-size:13px;color:var(--soft);font-family:Lora,serif;display:block;direction:ltr;text-align:right;line-height:1.3}
+.meta{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.meta a{text-decoration:none;font-weight:600}
+.meta a:hover{text-decoration:underline}
+.note{font-size:14px;color:var(--soft);margin:2px 0 0;background:var(--bg);border-radius:10px;padding:7px 10px}
+.ex{font-size:12.5px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:1px 9px}
+.copy{margin-left:auto;border:1px solid var(--line);background:none;border-radius:10px;padding:0 10px;min-height:36px;cursor:pointer;font-size:14px}
+body.nomean .en,body.nomean .tr.hideable{filter:blur(6px);cursor:pointer}
+body.nomean .en.shown,body.nomean .tr.shown{filter:none}
+body.notr .tr{display:none}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:15px;color:var(--soft)}
+footer p{max-width:62em;margin:0 0 8px}
+@media(min-width:700px){.chips{flex-wrap:wrap;overflow-x:visible}.chip{white-space:normal}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 0 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+nav.tabs{display:none}
+/* Explanation page */
+body.reading #top,body.reading nav.tabs,body.reading #toolbar,body.reading #list,body.reading #foot{display:none}
+
+[hidden]{display:none!important}
+.card{cursor:pointer}
+.card.flash{outline:3px solid var(--gold);outline-offset:3px}
+a.more{font-weight:600;font-size:14px;text-decoration:none;color:var(--acc);display:inline-flex;align-items:center;min-height:36px;white-space:nowrap}
+a.more:hover{text-decoration:underline}
+.page{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 18px 96px}
+.pbar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pbar a{text-decoration:none;color:var(--ink)}
+.pback{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
+.pnum{margin-inline-start:auto;font-size:14px;color:var(--soft);white-space:nowrap}
+.pnav{display:flex;gap:6px}
+.pnav a{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--card);font-size:20px;line-height:1}
+.pnav a[aria-disabled=true]{opacity:.35;pointer-events:none}
+.ptop{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:24px 0 4px;font-size:14px;color:var(--soft)}
+.ptopic{font-weight:600;color:var(--acc)}
+.page h1{font:600 clamp(26px,4.4vw,36px)/1.15 Lora,Georgia,serif;margin:4px 0 0;color:var(--ink)}
+.cnt{display:inline-block;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-top:10px}
+.parab{background:var(--card);border-radius:22px;padding:30px 22px 20px;margin:20px 0 0;position:relative;border:1px solid var(--line)}
+.parab::before{content:"";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23D9A441'%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4'/%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.parab .pl+.pl{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.parab small{display:block;font-size:13px;font-weight:600;color:var(--soft);text-align:center}
+.parab .ar{font-family:Amiri,serif;direction:rtl;text-align:center;font-size:calc(clamp(28px,5vw,40px) * var(--s,1));line-height:2;margin:0;color:var(--ink)}
+.parab .ar.q{font-family:"Amiri Quran",Amiri,serif;line-height:2.3}
+.parab .ar em{display:block;font:600 13px/1.3 Lora,serif;font-style:normal;color:var(--soft);direction:ltr;text-align:center}
+.parab .tr{text-align:center;font-style:italic;color:var(--teal);font-size:17px;margin:6px 0 0;filter:none!important}
+.parab .pen{text-align:center;font-size:clamp(18px,2.4vw,20px);margin:16px auto 0;max-width:36em;filter:none!important}
+.psrc{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 14px;font-size:15px;color:var(--soft);align-items:center}
+.psrc a{font-weight:600;color:var(--acc);text-underline-offset:3px}
+.grade{display:inline-block;background:var(--teal);color:var(--bg);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.pnote{font-size:15px;color:var(--soft);background:var(--card);border-radius:12px;padding:9px 14px;margin:14px 0 0}
+.page h2{font:600 22px/1.2 Lora,Georgia,serif;margin:34px 0 12px;display:flex;align-items:center;gap:10px;border:0;padding:0;color:var(--ink)}
+.page h2::before{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23D9A441'%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4'/%3E%3Crect x='3.3' y='3.3' width='9.4' height='9.4' transform='rotate(45 8 8)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.page p{margin:0 0 10px}
+.pm{font-size:18px;line-height:1.7}
+.ls{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:l}
+.ls li{counter-increment:l;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.ls li::before{content:counter(l);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--acc);font-weight:600;font-size:15px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.word{background:var(--card);border-radius:14px;padding:10px 14px}
+.word b{display:block;font:400 28px/1.7 Amiri,serif;direction:rtl;text-align:right;color:var(--ink)}
+.word i{display:block;color:var(--teal);font-size:15px}
+.word span{display:block;font-size:15px}
+.sch{border-inline-start:3px solid var(--gold);padding:2px 0 2px 18px;margin-top:34px}
+.sch h2{margin-top:0}
+.sch p{font-size:17px}
+.try{background:var(--card);border-radius:18px;padding:16px 20px 8px;margin-top:34px}
+.try h2{margin-top:0;color:var(--teal)}
+.ar-in{font-family:Amiri,serif;font-size:1.2em;line-height:1.4}
+.rm{font-size:15px;color:var(--soft);margin-top:30px!important}
+.fine{font-size:14px;color:var(--soft)}
+.pfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:30px}
+.pfoot a{background:var(--card);border-radius:16px;padding:12px 16px;text-decoration:none;color:var(--ink);min-height:44px;display:block}
+.pfoot a small{display:block;font-size:13px;color:var(--soft)}
+.pfoot a b{display:block;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfoot a b.ar{font:400 21px/1.6 Amiri,serif;direction:rtl}
+.pfoot .nx{text-align:end;grid-column:2}
+.full{background:var(--card);border-radius:18px;padding:16px 20px 10px;border:1px solid var(--line)}
+.full .far{font-family:Amiri,serif;direction:rtl;text-align:right;font-size:calc(25px * var(--s,1));line-height:2.05;margin:0 0 10px;color:var(--ink)}
+.full .fen{font-size:17px;margin:0 0 10px}
+.full .ffx{font-size:16px;color:var(--soft);border-top:1px dashed var(--line);padding-top:10px}
+.full .fsrc{font-size:14px;color:var(--soft)}
+.full .fsrc a{color:var(--acc);font-weight:600}
+@media print{.pbar,.pfoot{display:none}}
+
+.card .nar{font-family:Amiri,serif;direction:rtl;text-align:right;font-size:calc(30px * var(--s,1));line-height:1.7;color:var(--ink);margin:2px 0 0}
+.card .nar small,.parab .ra{font-size:.5em;color:var(--teal);margin-inline-start:6px}
+.card h3{font:600 19px/1.25 Lora,Georgia,serif;margin:0;color:var(--ink)}
+.card .ttl{font-size:15px;font-weight:600;color:var(--acc);margin:0}
+.card .who{font-size:15.5px;margin:2px 0 0;color:var(--soft)}
+.badge.ten{background:var(--gold);color:#3B2A1E}
+.parab .nm{font-family:Amiri,serif;direction:rtl;text-align:center;font-size:calc(clamp(34px,6vw,48px) * var(--s,1));line-height:1.6;margin:0;color:var(--ink)}
+.parab .nta{font-family:Amiri,serif;text-align:center;color:var(--acc);font-size:24px;margin:2px 0 0}
+.parab .nt{text-align:center;font-weight:600;color:var(--teal);margin:6px 0 0;font-size:18px}
+.story p{font-size:18px;line-height:1.75;margin:0 0 14px}
+.keys{display:grid;gap:12px}
+.key{background:var(--card);border-radius:18px;padding:16px 20px 12px;border:1px solid var(--line)}
+.key .kar{font-family:Amiri,serif;direction:rtl;text-align:right;font-size:calc(26px * var(--s,1));line-height:2;margin:0;color:var(--ink)}
+.key .kar.q{font-family:"Amiri Quran",Amiri,serif;line-height:2.3}
+.key .tr{margin:4px 0 0}
+.key .ken{margin:6px 0 0;font-size:17px}
+.key .knote{font-size:14.5px;color:var(--soft);margin:8px 0 0}
+.key .ksrc{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--soft)}
+.key .ksrc a{font-weight:600;color:var(--acc)}
+.grade.q{background:var(--gold);color:#3B2A1E}
+.grade.h{background:var(--acc)}
+.srcs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.srcs li{background:var(--card);border-radius:12px;padding:9px 14px;font-size:15.5px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.srcs li a{font-weight:600;color:var(--acc)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--soft)}
+.pill.sira{border-color:var(--acc);color:var(--acc)}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Companions of the Prophet ﷺ</h1>
+      <p class="ar-title">مكتبة الصحابة رضي الله عنهم</p>
+      <p class="lead">Short true stories of the men and women who lived with the Prophet ﷺ, for young learners. Each page has the story, the ayah or hadith about them with its source, what we learn, and a question to talk about. Tap any card to read.</p>
+      <div class="counts" id="counts"></div>
+    </div>
+    <div class="today" id="today"></div>
+  </div>
+</header>
+
+<div class="wrap" id="toolbar">
+  <div class="tools">
+    <label class="search"><input id="q" type="search" placeholder="Search a name in English or Arabic" aria-label="Search"></label>
+    <button class="toggle" id="tTr" aria-pressed="true">Transliteration</button>
+    <div class="size" aria-label="Arabic text size"><button id="sDown" aria-label="Smaller Arabic">ع-</button><button id="sUp" aria-label="Larger Arabic">ع+</button></div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<main class="wrap" id="list"></main>
+<div class="page" id="page" hidden></div>
+
+<footer id="foot">
+  <div class="wrap">
+    <p><b>How this was checked.</b> Every Arabic ayah and hadith on these pages was read on its own page at quran.com or sunnah.com on 22 December 2026, and the number shown is the number on that page. Almost all of them are from the Quran, Sahih al-Bukhari and Sahih Muslim. Five come from other books and each shows its grade: Jami‘ at-Tirmidhi 3747 (sahih), 2516 (hasan) and 3331 (sahih), Sunan Abi Dawud 1522 (sahih, al-Albani) and Sunan Ibn Majah 150 (hasan).</p>
+    <p><b>The stories.</b> Each story retells what those texts say, in simple English for children, and lists its sources at the end of the page. A few small details, such as a nickname or a person’s background, come from the books of sira and history, like Ibn Sa‘d’s at-Tabaqat, and are marked “From the sira” so you can tell them apart. No weak or made-up stories were used.</p>
+    <p><b>Labels.</b> “Promised Paradise” marks the ten companions named together in the hadith of ‘Abd ar-Rahman ibn ‘Awf (at-Tirmidhi 3747). Nine of the ten have pages here; the tenth, Sa‘id ibn Zayd, does not have one yet. “Part of a longer hadith” means the box shows one line of it. The English is a simple meaning for learners, not a word-for-word translation.</p>
+  </div>
+</footer>
+<script>
+{
+const G={caliph:["The four caliphs","الخلفاء الأربعة"],women:["Women of faith","الصحابيات"],young:["Young companions","صغار الصحابة"],quran:["Teachers of Quran and knowledge","أهل القرآن والعلم"],brave:["Brave and loyal","الشجعان الأوفياء"],give:["Generous hearts and seekers of truth","الكرماء وطلاب الحق"]};
+const S=[
+{id:"abu-bakr",g:"caliph",n:"Abu Bakr as-Siddiq",ar:"أَبُو بَكْرٍ الصِّدِّيقُ",ra:"عنه",t:"The truthful friend",ta:"الصِّدِّيق",ten:1,
+w:"The Prophet’s ﷺ closest friend, and the first caliph after him.",
+s:["Abu Bakr was the best friend of the Prophet ﷺ. When the Prophet ﷺ told people about Islam, Abu Bakr believed him straight away and stayed by his side in easy days and hard days.",
+"When the Prophet ﷺ left Makkah for Madinah, Abu Bakr travelled with him. On the way they hid in a cave while the enemies searched for them. Abu Bakr was worried, and the Prophet ﷺ said to him: “Do not be sad. Allah is with us.” Allah tells this story in the Quran.",
+"One day the Prophet ﷺ climbed Mount Uhud with Abu Bakr, Umar and Uthman, and the mountain shook. He said: “Be still, Uhud! On you are a Prophet, a Siddiq and two martyrs.” The Siddiq, the truthful one, was Abu Bakr.",
+"The Prophet ﷺ also said that if he were to take one person from his ummah as his very closest friend, he would take Abu Bakr, “but he is my brother and my companion.” After the Prophet ﷺ died, Abu Bakr became the first caliph."],
+k:[{ar:"ثَانِيَ اثْنَيْنِ إِذْ هُمَا فِي ٱلْغَارِ إِذْ يَقُولُ لِصَٰحِبِهِۦ لَا تَحْزَنۡ إِنَّ ٱللَّهَ مَعَنَاۖ",tr:"Thaniya-thnayni idh huma fil-ghari idh yaqulu li-sahibihi la tahzan innallaha ma'ana",en:"He was one of two, when the two of them were in the cave, and he said to his companion: Do not be sad, Allah is with us.",r:"Q:9/40",q:1},
+{ar:"اثْبُتْ أُحُدُ فَإِنَّمَا عَلَيْكَ نَبِيٌّ وَصِدِّيقٌ وَشَهِيدَانِ",tr:"Uthbut Uhud, fa-innama 'alayka nabiyyun wa siddiqun wa shahidan",en:"Be still, Uhud! On you are a Prophet, a Siddiq (truthful one) and two martyrs.",r:"B:3675"},
+{ar:"وَلَوْ كُنْتُ مُتَّخِذًا مِنْ أُمَّتِي خَلِيلاً لاَتَّخَذْتُ، أَبَا بَكْرٍ وَلَكِنْ أَخِي وَصَاحِبِي",tr:"Wa law kuntu muttakhidhan min ummati khalilan lat-takhadhtu Aba Bakr, wa lakin akhi wa sahibi",en:"If I were to take a closest friend from my ummah, I would take Abu Bakr. But he is my brother and my companion.",r:"B:3656"}],
+l:["A true friend stays with you when things are hard, not only when they are easy.","When you are scared, remember: Allah is with us.","Believing the truth and saying the truth make you a Siddiq."],
+f:"The Quran calls him “the second of two”, because he was the only person with the Prophet ﷺ in the cave.",
+ask:"What did the Prophet ﷺ say to Abu Bakr in the cave? When could you say it to yourself?",
+so:[["The cave and “Do not be sad”","Q:9/40"],["Mount Uhud shaking","B:3675"],["“My brother and my companion”","B:3656"],["One of the ten promised Paradise","T:3747"]]},
+
+{id:"umar",g:"caliph",n:"Umar ibn al-Khattab",ar:"عُمَرُ بْنُ الْخَطَّابِ",ra:"عنه",t:"The strong one who stood for what is right",ta:"الفاروق",ten:1,
+w:"A strong, brave companion, and the second caliph.",
+s:["Umar was big, strong and serious. Once some women of Quraysh were sitting with the Prophet ﷺ, talking loudly. When Umar asked to come in, they quickly went quiet and hid behind the curtain, and the Prophet ﷺ laughed.",
+"Then the Prophet ﷺ told Umar something amazing: “By the One in whose hand my soul is, Shaytan never meets you walking on a road without taking a different road from yours.” Shaytan stays away from a person who sticks firmly to what Allah loves.",
+"Umar was also one of the companions on Mount Uhud when the Prophet ﷺ said: “On you are a Prophet, a Siddiq and two martyrs.” After Abu Bakr, Umar became the second caliph, and he is remembered for being fair to everyone."],
+k:[{ar:"إِيهًا يَا ابْنَ الْخَطَّابِ وَالَّذِي نَفْسِي بِيَدِهِ مَا لَقِيَكَ الشَّيْطَانُ سَالِكًا فَجًّا قَطُّ إِلاَّ سَلَكَ فَجًّا غَيْرَ فَجِّكَ",tr:"Iha ya Ibnal-Khattab, walladhi nafsi biyadih, ma laqiyakash-shaytanu salikan fajjan qattu illa salaka fajjan ghayra fajjik",en:"O son of al-Khattab, by the One in whose hand my soul is, Shaytan never meets you on a road without taking a different road from yours.",r:"B:3683"}],
+l:["Being strong is good when you use it to do what is right.","When we obey Allah firmly, Shaytan has a hard time with us.","A good leader is fair to everyone."],
+f:"Umar’s nickname al-Faruq means “the one who separates right from wrong”.",
+ask:"What can you do today so that Shaytan “takes a different road” from you?",
+so:[["Shaytan taking another road","B:3683"],["On Mount Uhud","B:3675"],["One of the ten promised Paradise","T:3747"],["The nickname al-Faruq is well known in the books of history and sira.",null]]},
+
+{id:"uthman",g:"caliph",n:"Uthman ibn Affan",ar:"عُثْمَانُ بْنُ عَفَّانَ",ra:"عنه",t:"The shy and generous one",ta:"ذو النورين",ten:1,
+w:"A very shy, very generous companion, and the third caliph.",
+s:["Uthman was famous for haya’, a gentle shyness that keeps a person from doing anything bad or rude. Aishah tells that once the Prophet ﷺ was sitting relaxed, and when Uthman came in, the Prophet ﷺ sat up and fixed his clothes. Later he said: “Shall I not be shy in front of a man whom even the angels are shy of?”",
+"Uthman was also very generous with his money. In Madinah the Prophet ﷺ said that whoever dug the well of Rumah would have Paradise, and Uthman dug it. When the Muslims needed to prepare an army in a very hard time, the Prophet ﷺ said that whoever equipped it would have Paradise, and Uthman equipped it. Uthman himself reminded people of this later.",
+"After Umar, Uthman became the third caliph."],
+k:[{ar:"أَلاَ أَسْتَحِي مِنْ رَجُلٍ تَسْتَحِي مِنْهُ الْمَلاَئِكَةُ",tr:"Ala astahi min rajulin tastahi minhul-mala'ikah",en:"Shall I not be shy in front of a man whom the angels are shy of?",r:"M:2401"},
+{ar:"مَنْ حَفَرَ رُومَةَ فَلَهُ الْجَنَّةُ",tr:"Man hafara Rumata fa-lahul-jannah",en:"Whoever digs (the well of) Rumah will have Paradise.",r:"B:2778",note:"Uthman reports these words of the Prophet ﷺ, then says: «فَحَفَرْتُهَا» (so I dug it)."}],
+l:["Haya’, good shyness, is a beautiful part of faith. Even angels love it.","Giving money to help people is one of the best ways to earn Paradise.","Help with what people need most, like water."],
+f:"Uthman is called Dhun-Nurayn, “the one with two lights”, because he married two daughters of the Prophet ﷺ, one after the other.",
+ask:"What is something people around you need that you could help with?",
+so:[["The angels’ shyness","M:2401"],["The well of Rumah and the army","B:2778"],["One of the ten promised Paradise","T:3747"],["The name Dhun-Nurayn and his marriage to Ruqayyah and then Umm Kulthum are from the books of sira and history.",null]]},
+
+{id:"ali",g:"caliph",n:"Ali ibn Abi Talib",ar:"عَلِيُّ بْنُ أَبِي طَالِبٍ",ra:"عنه",t:"The brave cousin",ta:"أبو الحسن",ten:1,
+w:"The Prophet’s ﷺ cousin, husband of Fatimah, and the fourth caliph.",
+s:["Ali was the cousin of the Prophet ﷺ, and he married the Prophet’s daughter Fatimah. Their sons were al-Hasan and al-Husayn.",
+"One evening, before a hard battle, the Prophet ﷺ said: “Tomorrow I will give the flag to a man through whose hands Allah will give victory.” Everyone spent the night hoping it would be them. In the morning the Prophet ﷺ asked for Ali, but Ali had sore eyes. The Prophet ﷺ put his blessed saliva on Ali’s eyes and made dua, and they were healed. Then he told Ali to go calmly and invite people to Islam first, because if Allah guides even one person through you, it is better for you than the best red camels.",
+"Another time the Prophet ﷺ told Ali: “Are you not happy to be to me like Harun was to Musa?” He also told him: “You are from me, and I am from you.” Ali became the fourth caliph."],
+k:[{ar:"أَمَا تَرْضَى أَنْ تَكُونَ مِنِّي بِمَنْزِلَةِ هَارُونَ مِنْ مُوسَى",tr:"Ama tarda an takuna minni bi-manzilati Haruna min Musa",en:"Are you not happy to be to me like Harun was to Musa?",r:"B:3706"},
+{ar:"لأُعْطِيَنَّ الرَّايَةَ غَدًا رَجُلاً يَفْتَحُ اللَّهُ عَلَى يَدَيْهِ",tr:"La-u'tiyannar-rayata ghadan rajulan yaftahullahu 'ala yadayh",en:"Tomorrow I will give the flag to a man through whose hands Allah will give victory.",r:"B:3701"},
+{ar:"أَنْتَ مِنِّي وَأَنَا مِنْكَ",tr:"Anta minni wa ana mink",en:"You are from me, and I am from you.",r:"B:2699"}],
+l:["Guiding one person to good is worth more than the most precious things in the world.","Be brave, but go calmly and invite people kindly first.","Family who love Allah together are a great blessing."],
+f:"Harun was the brother of Prophet Musa and helped him with his work. That is how close Ali was to the Prophet ﷺ.",
+ask:"Why do you think the Prophet ﷺ told Ali to invite people kindly first?",
+so:[["Harun and Musa","B:3706"],["The flag and Ali’s eyes","B:3701"],["“You are from me”","B:2699"],["One of the ten promised Paradise","T:3747"]]},
+
+{id:"khadijah",g:"women",n:"Khadijah bint Khuwaylid",ar:"خَدِيجَةُ بِنْتُ خُوَيْلِدٍ",ra:"عنها",t:"The first wife who comforted him",ta:"أم المؤمنين",
+w:"The Prophet’s ﷺ first wife, the mother of his children, and one of the first to believe.",
+s:["Khadijah was the Prophet’s ﷺ first wife. She was wise, kind and respected in Makkah.",
+"When the first revelation came to the Prophet ﷺ in the cave of Hira, he came home shaking and afraid. Khadijah comforted him and said: “No, by Allah, Allah will never let you down. You keep ties with your family, you carry the burdens of the weak, you help people who have nothing, you are generous to guests and you help people in trouble.”",
+"Allah loved her so much that one day Jibril came to the Prophet ﷺ and said: Khadijah is coming with a dish of food. When she comes, give her salam from her Lord and from me, and give her the good news of a house in Paradise made of hollow pearl, with no noise and no tiredness in it."],
+k:[{ar:"فَاقْرَأْ عَلَيْهَا السَّلاَمَ مِنْ رَبِّهَا وَمِنِّي، وَبَشِّرْهَا بِبَيْتٍ فِي الْجَنَّةِ مِنْ قَصَبٍ، لاَ صَخَبَ فِيهِ وَلاَ نَصَبَ",tr:"Faqra' 'alayhas-salama min Rabbiha wa minni, wa bashshirha bi-baytin fil-jannati min qasab, la sakhaba fihi wa la nasab",en:"Give her salam from her Lord and from me, and give her the good news of a house in Paradise of hollow pearl, with no noise and no tiredness in it.",r:"B:3820",note:"These are the words of Jibril to the Prophet ﷺ."},
+{ar:"كَلاَّ وَاللَّهِ مَا يُخْزِيكَ اللَّهُ أَبَدًا، إِنَّكَ لَتَصِلُ الرَّحِمَ، وَتَحْمِلُ الْكَلَّ",tr:"Kalla wallahi ma yukhzikallahu abada, innaka la-tasilur-rahima wa tahmilul-kall",en:"No, by Allah, Allah will never let you down. You keep ties with your family and you carry the burdens of the weak.",r:"B:3",x:1}],
+l:["When someone we love is scared, we comfort them with kind, true words.","Good character, like helping the weak, is something Allah protects.","Allah sees the good we do quietly at home."],
+f:"Allah Himself sent His salam to Khadijah through the angel Jibril.",
+ask:"Khadijah listed the Prophet’s ﷺ good habits. Which of those habits can you practise this week?",
+so:[["Jibril’s message and the house in Paradise","B:3820"],["Comforting the Prophet ﷺ after the first revelation","B:3"],["That she was the first person to believe is what most scholars of sira say.",null]]},
+
+{id:"aishah",g:"women",n:"Aishah bint Abi Bakr",ar:"عَائِشَةُ بِنْتُ أَبِي بَكْرٍ",ra:"عنها",t:"The great teacher",ta:"أم المؤمنين",
+w:"Daughter of Abu Bakr, wife of the Prophet ﷺ, and one of the greatest teachers of Islam.",
+s:["Aishah was the daughter of Abu Bakr and a wife of the Prophet ﷺ. She was very clever, asked many questions and remembered what she heard.",
+"After the Prophet ﷺ died, many companions came to her house to learn and to ask about the Prophet’s ﷺ life at home. Many of the hadiths we know about how he prayed, ate, slept and treated his family come from her.",
+"One day the Prophet ﷺ said to her: “O Aish, this is Jibril, he sends you salam.” She answered: “Wa ‘alayhis-salam wa rahmatullah. You see what I cannot see.”"],
+k:[{ar:"يَا عَائِشَ، هَذَا جِبْرِيلُ يُقْرِئُكِ السَّلاَمَ",tr:"Ya 'A'ish, hadha Jibrilu yuqri'ukis-salam",en:"O Aish, this is Jibril, he sends you salam.",r:"B:3768",x:1}],
+l:["Asking good questions is the way to learn.","What we learn, we should teach to others.","A home where people love Allah is a place of learning."],
+f:"Scholars counted more than two thousand hadiths narrated by Aishah.",
+ask:"The Prophet ﷺ called her “Aish” in a loving way. How do you show love to your family with your words?",
+so:[["Jibril’s salam","B:3768"],["The number of her hadiths is from the counts of hadith scholars, such as adh-Dhahabi.",null]]},
+
+{id:"fatimah",g:"women",n:"Fatimah bint Muhammad ﷺ",ar:"فَاطِمَةُ بِنْتُ مُحَمَّدٍ ﷺ",ra:"عنها",t:"Leader of the women of Paradise",ta:"الزهراء",
+w:"The Prophet’s ﷺ daughter, wife of Ali, and mother of al-Hasan and al-Husayn.",
+s:["Fatimah was the beloved daughter of the Prophet ﷺ. She worked hard at home, and her hands hurt from grinding grain with a heavy stone mill.",
+"She went to her father to ask for a servant to help her, but he was not home, so she told Aishah. That night the Prophet ﷺ came to Fatimah and Ali when they had already gone to bed. He sat between them and said: “Shall I not teach you something better than what you asked for?” When you go to bed, say Allahu akbar 34 times, Subhanallah 33 times and Alhamdulillah 33 times. That is better for you than a servant.",
+"The Prophet ﷺ also told her: “Are you not happy to be the leader of the women of Paradise, or of the believing women?”"],
+k:[{ar:"أَلاَ أُعَلِّمُكُمَا خَيْرًا مِمَّا سَأَلْتُمَانِي",tr:"Ala u'allimukuma khayran mimma sa'altumani",en:"Shall I not teach you both something better than what you asked me for?",r:"B:3705",x:1},
+{ar:"أَمَا تَرْضَيْنَ أَنْ تَكُونِي سَيِّدَةَ نِسَاءِ أَهْلِ الْجَنَّةِ ـ أَوْ نِسَاءِ الْمُؤْمِنِينَ",tr:"Ama tardayna an takuni sayyidata nisa'i ahlil-jannah, aw nisa'il-mu'minin",en:"Are you not happy to be the leader of the women of Paradise, or of the believing women?",r:"B:3624"}],
+l:["Dhikr gives us strength, even more than help from people.","It is fine to ask for help, and to trust that Allah may give something better.","Working hard for your family is worship."],
+f:"The bedtime dhikr of 33, 33 and 34 is still called “the tasbih of Fatimah”.",
+ask:"Can you say the tasbih of Fatimah tonight before you sleep? How many is it altogether?",
+so:[["The servant and the bedtime dhikr","B:3705"],["Leader of the women of Paradise","B:3624"]]},
+{id:"asma",g:"women",n:"Asma bint Abi Bakr",ar:"أَسْمَاءُ بِنْتُ أَبِي بَكْرٍ",ra:"عنها",t:"She of the two belts",ta:"ذات النطاقين",
+w:"Abu Bakr’s daughter, who helped the Prophet ﷺ on the Hijrah.",
+s:["Asma was the older sister of Aishah. When the Prophet ﷺ and her father Abu Bakr were getting ready to leave Makkah for Madinah, she prepared their food and their water skin.",
+"But there was a problem. She had nothing to tie the food bag and the water skin with. So she said to her father: “By Allah, I can’t find anything to tie it with except my belt.” Abu Bakr told her to cut it in two. She tied the water skin with one half and the food with the other.",
+"From that day she was called Dhat an-Nitaqayn, “she of the two belts”."],
+k:[{ar:"فَقُلْتُ لأَبِي بَكْرٍ وَاللَّهِ مَا أَجِدُ شَيْئًا أَرْبِطُ بِهِ إِلاَّ نِطَاقِي",tr:"Fa-qultu li-Abi Bakr: wallahi ma ajidu shay'an arbitu bihi illa nitaqi",en:"I said to Abu Bakr: By Allah, I can’t find anything to tie it with except my belt.",r:"B:2979",x:1}],
+l:["Use what you have to help. You don’t need something big.","Girls and boys can both serve Islam in brave and clever ways.","Keeping a secret to protect someone is a trust."],
+f:"Her nickname, “she of the two belts”, came from one quick, clever idea.",
+ask:"Asma solved a problem with her belt. Can you remember a time you solved a problem with something small?",
+so:[["The food and the two belts","B:2979"]]},
+
+{id:"umm-sulaym",g:"women",n:"Umm Sulaym",ar:"أُمُّ سُلَيْمٍ",ra:"عنها",t:"The mother who gave the best gift",ta:"أم أنس",
+w:"Mother of Anas ibn Malik, who brought her son to serve the Prophet ﷺ.",
+s:["Umm Sulaym was a woman of the Ansar in Madinah. She was the mother of Anas ibn Malik.",
+"She wanted the very best for her son, so she brought him to serve the Prophet ﷺ and learn from him every day. Then she asked the Prophet ﷺ: “O Messenger of Allah, Anas is your servant. Make dua for him.”",
+"The Prophet ﷺ said: “O Allah, give him much wealth and many children, and bless him in what You give him.” Anas lived a long life, and Allah answered that dua."],
+k:[{ar:"اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ",tr:"Allahumma akthir malahu wa waladah, wa barik lahu fima a'taytah",en:"O Allah, give him much wealth and many children, and bless him in what You give him.",r:"B:6334",note:"The Prophet’s ﷺ dua for Anas, when Umm Sulaym asked him."}],
+l:["Good parents look for good company and good teachers for their children.","Asking a righteous person to make dua for you is a good thing.","Barakah, Allah’s blessing, is better than just having a lot."],
+f:"Her husband was Abu Talhah, who gave his favourite garden for Allah.",
+ask:"Who do you ask to make dua for you? Who do you make dua for?",
+so:[["Her request and the Prophet’s ﷺ dua","B:6334"]]},
+
+{id:"umm-salamah",g:"women",n:"Umm Salamah",ar:"أُمُّ سَلَمَةَ",ra:"عنها",t:"The one who trusted Allah after loss",ta:"أم المؤمنين",
+w:"A wise companion who became a Mother of the Believers.",
+s:["Umm Salamah and her husband Abu Salamah were among the first to make Hijrah. When Abu Salamah died, she was very sad. She thought: who could be better than Abu Salamah?",
+"But she remembered what the Prophet ﷺ taught: when something sad happens, say this dua: “O Allah, reward me in my difficulty and give me something better than it.” So she said it.",
+"Allah answered in a way she never expected: the Prophet ﷺ himself asked to marry her, and she became a Mother of the Believers."],
+k:[{ar:"اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",tr:"Allahumma'-jurni fi musibati wa akhlif li khayran minha",en:"O Allah, reward me in my difficulty and give me something better than it.",r:"M:918a",x:1}],
+l:["When we lose something, we can still trust Allah.","Allah can replace what we lost with something better.","A short dua can change everything."],
+f:"Many Muslims still say Umm Salamah’s dua when something sad happens.",
+ask:"Can you learn Umm Salamah’s dua by heart? When would you say it?",
+so:[["Her dua and her marriage to the Prophet ﷺ","M:918a"]]},
+
+{id:"umm-ayman",g:"women",n:"Umm Ayman",ar:"أُمُّ أَيْمَنَ",ra:"عنها",t:"The Prophet’s ﷺ nanny",ta:"بركة",
+w:"The woman who looked after the Prophet ﷺ when he was a little boy.",
+s:["Umm Ayman looked after the Prophet ﷺ when he was a small child. He loved her and visited her all his life.",
+"After the Prophet ﷺ died, Abu Bakr said to Umar: let us go and visit Umm Ayman, as the Prophet ﷺ used to visit her. When they arrived, she cried. They said: what Allah has for His Messenger is better for him. She said: I know that. “But I am crying because the revelation from the sky has stopped.”",
+"Her words made Abu Bakr and Umar cry with her."],
+k:[{ar:"وَلَكِنْ أَبْكِي أَنَّ الْوَحْىَ قَدِ انْقَطَعَ مِنَ السَّمَاءِ",tr:"Wa lakin abki annal-wahya qadin-qata'a minas-sama'",en:"But I am crying because the revelation from the sky has stopped.",r:"M:2454",x:1}],
+l:["Visit and honour the elderly people who cared for you.","Keep the good habits of the people you love after they are gone.","The Quran is a gift from the sky. Love it."],
+f:"Her real name was Barakah, which means blessing.",
+ask:"Is there an older person in your family you could visit or call this week?",
+so:[["Abu Bakr and Umar visiting her","M:2454"],["That she cared for the Prophet ﷺ as a child, and that her name was Barakah, is from the books of sira, such as Ibn Sa‘d’s at-Tabaqat.",null]]},
+
+{id:"anas",g:"young",n:"Anas ibn Malik",ar:"أَنَسُ بْنُ مَالِكٍ",ra:"عنه",t:"The boy who served the Prophet ﷺ",ta:"خادم رسول الله ﷺ",
+w:"He served the Prophet ﷺ for ten years, starting as a young boy.",
+s:["Anas was a young boy when his mother, Umm Sulaym, brought him to serve the Prophet ﷺ. He ran errands, brought water and stayed close to him.",
+"Anas said: “I served the Prophet ﷺ for ten years, and he never once said ‘uff’ to me, and he never said ‘why did you do that?’ or ‘why didn’t you do that?’”",
+"Ten years, and not one angry word! Anas grew up to teach people everything he had seen, and many hadiths come from him."],
+k:[{ar:"خَدَمْتُ النَّبِيَّ ﷺ عَشْرَ سِنِينَ فَمَا قَالَ لِي أُفٍّ. وَلاَ لِمَ صَنَعْتَ وَلاَ أَلاَّ صَنَعْتَ",tr:"Khadamtun-Nabiyya 'ashra sinin, fa-ma qala li uff, wa la lima sana't, wa la alla sana't",en:"I served the Prophet ﷺ for ten years, and he never said ‘uff’ to me, nor ‘why did you do that?’ nor ‘why didn’t you do that?’",r:"B:6038",note:"On sunnah.com the text writes «صلى الله عليه وسلم» in full where this card shows ﷺ."}],
+l:["Be gentle with people who help you, even when they make mistakes.","Young people can be close to good scholars and learn a lot.","Patience is better than shouting."],
+f:"The Prophet ﷺ made dua for Anas, and he lived to be very old.",
+ask:"What would it be like if no one around you said ‘uff’ for ten years? Can you try for one day?",
+so:[["Ten years without ‘uff’","B:6038"],["The Prophet’s ﷺ dua for him","B:6334"]]},
+
+{id:"ibn-abbas",g:"young",n:"Abdullah ibn Abbas",ar:"عَبْدُ اللَّهِ بْنُ عَبَّاسٍ",ra:"عنهما",t:"The young scholar of the Quran",ta:"حبر الأمة",
+w:"The Prophet’s ﷺ young cousin, who became a great scholar of the Quran.",
+s:["Abdullah ibn Abbas was the Prophet’s ﷺ cousin and was still a boy during the Prophet’s ﷺ life. One day the Prophet ﷺ hugged him and made dua: “O Allah, teach him the Book.”",
+"Another day Ibn Abbas was behind the Prophet ﷺ, and the Prophet ﷺ said: “Young man, I will teach you some words: Take care of what Allah asks of you, and Allah will take care of you.”",
+"Allah answered the dua. Ibn Abbas grew up to be one of the greatest teachers of the meaning of the Quran, and people came from far away to learn from him."],
+k:[{ar:"اللَّهُمَّ عَلِّمْهُ الْكِتَابَ",tr:"Allahumma 'allimhul-kitab",en:"O Allah, teach him the Book.",r:"B:75",note:"Ibn Abbas says: «ضَمَّنِي رَسُولُ اللَّهِ ﷺ» (the Messenger of Allah ﷺ hugged me), and then the Prophet ﷺ said this dua."},
+{ar:"يَا غُلاَمُ إِنِّي أُعَلِّمُكَ كَلِمَاتٍ احْفَظِ اللَّهَ يَحْفَظْكَ",tr:"Ya ghulamu inni u'allimuka kalimat: ihfazillaha yahfazk",en:"Young man, I will teach you some words: take care of (what) Allah (asks), and Allah will take care of you.",r:"T:2516",x:1}],
+l:["Children can become great scholars.","Ask Allah for knowledge, and make dua for others to learn too.","When you keep Allah’s rules, Allah keeps you safe."],
+f:"Ibn Abbas is called Hibr al-Ummah, “the great scholar of the ummah”.",
+ask:"What does “take care of Allah” mean in your day: in prayer, in your words, with your parents?",
+so:[["The hug and the dua","B:75"],["“I will teach you some words”","T:2516"],["The title Hibr al-Ummah is how scholars of history describe him.",null]]},
+
+{id:"ibn-umar",g:"young",n:"Abdullah ibn Umar",ar:"عَبْدُ اللَّهِ بْنُ عُمَرَ",ra:"عنهما",t:"The shy boy who knew the answer",ta:"ابن الفاروق",
+w:"Son of Umar, who loved to follow the Prophet ﷺ in everything.",
+s:["Abdullah was the son of Umar ibn al-Khattab. Once, when he was young, he was sitting with the Prophet ﷺ and the older companions. The Prophet ﷺ asked: “There is a tree whose leaves do not fall, and it is like a Muslim. Which tree is it?”",
+"The grown-ups guessed many desert trees. Abdullah thought: it is the palm tree! But he was the youngest there, and he felt too shy to speak. Then the Prophet ﷺ said: “It is the palm tree.”",
+"When Abdullah was older, the Prophet ﷺ heard about a dream he had and said: “Abdullah is a very good man. If only he prayed at night.” After that, Abdullah slept only a little at night and spent the rest in prayer."],
+k:[{ar:"إِنَّ مِنَ الشَّجَرِ شَجَرَةً لاَ يَسْقُطُ وَرَقُهَا",tr:"Inna minash-shajari shajaratan la yasqutu waraquha",en:"There is a tree whose leaves do not fall.",r:"B:61",x:1,note:"The answer: «هِيَ النَّخْلَةُ» (it is the palm tree)."},
+{ar:"نِعْمَ الرَّجُلُ عَبْدُ اللَّهِ، لَوْ كَانَ يُصَلِّي مِنَ اللَّيْلِ",tr:"Ni'mar-rajulu 'Abdullah, law kana yusalli minal-layl",en:"Abdullah is a very good man. If only he prayed at night.",r:"B:1121"}],
+l:["A Muslim is like a palm tree: always useful, always giving.","When you hear good advice, act on it straight away.","Being shy is good, but it is fine to share what you know politely."],
+f:"The palm tree gives dates, shade, wood and leaves. Nothing of it is wasted, like a good Muslim.",
+ask:"In what ways can you be like a palm tree for the people around you?",
+so:[["The palm tree question","B:61"],["The night prayer","B:1121"]]},
+{id:"zayd-thabit",g:"young",n:"Zayd ibn Thabit",ar:"زَيْدُ بْنُ ثَابِتٍ",ra:"عنه",t:"The young man who gathered the Quran",ta:"كاتب الوحي",
+w:"A young writer of the revelation, who collected the Quran into one book.",
+s:["Zayd ibn Thabit was a young man from Madinah. He wrote down the Quran for the Prophet ﷺ when the revelation came.",
+"After the Prophet ﷺ died, Abu Bakr and Umar were worried that parts of the Quran could be lost, because some of those who knew it by heart had died. Abu Bakr called Zayd and said: “You are a wise young man and we trust you. You used to write the revelation for the Messenger of Allah ﷺ, so search for the Quran and gather it.”",
+"Zayd said it felt heavier than moving a mountain! But he did it with great care, collecting the Quran from what was written and from what people knew by heart."],
+k:[{ar:"إِنَّكَ رَجُلٌ شَابٌّ عَاقِلٌ لاَ نَتَّهِمُكَ",tr:"Innaka rajulun shabbun 'aqilun la nattahimuk",en:"You are a wise young man, and we have no doubt about you.",r:"B:4986",x:1,note:"Abu Bakr’s words to Zayd."}],
+l:["Young people can be trusted with very important work.","Do big jobs carefully, one step at a time.","Being honest makes people trust you."],
+f:"Zayd said that being asked to gather the Quran felt heavier than being asked to move a mountain.",
+ask:"Why did Abu Bakr choose a young man for this job? What made Zayd trustworthy?",
+so:[["Gathering the Quran","B:4986"]]},
+
+{id:"usamah",g:"young",n:"Usamah ibn Zayd",ar:"أُسَامَةُ بْنُ زَيْدٍ",ra:"عنهما",t:"The beloved son of the beloved",ta:"حب رسول الله ﷺ",
+w:"Son of Zayd ibn Harithah, loved by the Prophet ﷺ, and a young army leader.",
+s:["Usamah was the son of Zayd ibn Harithah. When he was a little boy, the Prophet ﷺ used to take him and his grandson al-Hasan together and say: “O Allah, love them both, for I love them both.”",
+"When Usamah was a young man, the Prophet ﷺ made him the leader of an army. Some people said he was too young. The Prophet ﷺ stood up and said they had said the same about his father Zayd, who was worthy of leading, and that Usamah was also one of the people he loved most."],
+k:[{ar:"اللَّهُمَّ أَحِبَّهُمَا فَإِنِّي أُحِبُّهُمَا",tr:"Allahumma ahibbahuma fa-inni uhibbuhuma",en:"O Allah, love them both, for I love them both.",r:"B:3735",x:1},
+{ar:"وَإِنَّ هَذَا لَمِنْ أَحَبِّ النَّاسِ إِلَىَّ بَعْدَهُ",tr:"Wa inna hadha la-min ahabbin-nasi ilayya ba'dah",en:"And this one (Usamah) is one of the people I love most after him (his father).",r:"B:4469",x:1}],
+l:["Age does not decide who can lead. Character and ability do.","Telling people you love them, and making dua for them, is from the Sunnah.","Don’t judge people by how young they look."],
+f:"Usamah and al-Hasan were young children together in the Prophet’s ﷺ arms.",
+ask:"Who would you like to make the dua “O Allah, love them” for?",
+so:[["The dua for Usamah and al-Hasan","B:3735"],["Leading the army","B:4469"]]},
+
+{id:"rabiah",g:"young",n:"Rabi‘ah ibn Ka‘b al-Aslami",ar:"رَبِيعَةُ بْنُ كَعْبٍ الأَسْلَمِيُّ",ra:"عنه",t:"The one who asked for the biggest wish",ta:"صاحب الوضوء",
+w:"A young helper who brought the Prophet ﷺ water at night.",
+s:["Rabi‘ah used to spend the night near the Prophet ﷺ and bring him water for wudu and whatever he needed.",
+"One night the Prophet ﷺ said to him: “Ask (for something).” Rabi‘ah could have asked for money or anything in this world. Instead he said: “I ask to be with you in Paradise.” The Prophet ﷺ asked: “Anything else?” He said: “Only that.”",
+"The Prophet ﷺ said: “Then help me with yourself by doing many sujud.”"],
+k:[{ar:"أَسْأَلُكَ مُرَافَقَتَكَ فِي الْجَنَّةِ",tr:"As'aluka murafaqataka fil-jannah",en:"I ask to be with you in Paradise.",r:"M:489",x:1},
+{ar:"فَأَعِنِّي عَلَى نَفْسِكَ بِكَثْرَةِ السُّجُودِ",tr:"Fa-a'inni 'ala nafsika bi-kathratis-sujud",en:"Then help me (to get you there) by doing many sujud.",r:"M:489",x:1}],
+l:["Wish for the biggest thing: Paradise.","Big goals need action. Prayer and sujud bring us closer.","Serving others is a way to be near good people."],
+f:"Rabi‘ah got one wish from the Prophet ﷺ and used it for the next life, not this one.",
+ask:"If you could ask for one thing, what would you choose? What can you do to work for it?",
+so:[["The wish and the sujud","M:489"]]},
+
+{id:"hasan-husayn",g:"young",n:"Al-Hasan and al-Husayn",ar:"الْحَسَنُ وَالْحُسَيْنُ",ra:"عنهما",t:"The Prophet’s ﷺ two sweet flowers",ta:"ريحانتا رسول الله ﷺ",
+w:"The Prophet’s ﷺ grandsons, the sons of Ali and Fatimah.",
+s:["Al-Hasan and al-Husayn were the sons of Ali and Fatimah, and the grandsons of the Prophet ﷺ. He loved them very much and said: “They are my two sweet-smelling flowers in this world.”",
+"About al-Hasan, the Prophet ﷺ said: “This son of mine is a leader, and perhaps Allah will make peace through him between two great groups of Muslims.” Years later, al-Hasan chose to give up leadership so that Muslims would stop fighting, and peace came, just as the Prophet ﷺ had said."],
+k:[{ar:"هُمَا رَيْحَانَتَاىَ مِنَ الدُّنْيَا",tr:"Huma rayhanataya minad-dunya",en:"They are my two sweet-smelling flowers in this world.",r:"B:3753",x:1},
+{ar:"إِنَّ ابْنِي هَذَا سَيِّدٌ، وَلَعَلَّ اللَّهَ أَنْ يُصْلِحَ بِهِ بَيْنَ فِئَتَيْنِ عَظِيمَتَيْنِ مِنَ الْمُسْلِمِينَ",tr:"Inna-bni hadha sayyid, wa la'allallaha an yuslih bihi bayna fi'atayni 'azimatayni minal-muslimin",en:"This son of mine is a leader, and perhaps Allah will make peace through him between two great groups of Muslims.",r:"B:2704",x:1}],
+l:["Grandparents’ love for grandchildren is from the Sunnah.","Making peace is more important than winning.","A true leader cares about people more than about power."],
+f:"A rayhanah is a sweet-smelling plant like basil. That is how the Prophet ﷺ described his grandsons.",
+ask:"Have you ever stopped an argument to make peace? How did it feel?",
+so:[["“My two sweet flowers”","B:3753"],["Al-Hasan the peacemaker","B:2704"]]},
+
+{id:"ibn-masud",g:"quran",n:"Abdullah ibn Mas‘ud",ar:"عَبْدُ اللَّهِ بْنُ مَسْعُودٍ",ra:"عنه",t:"The reciter who made the Prophet ﷺ cry",ta:"ابن أم عبد",
+w:"A great reciter and teacher of the Quran.",
+s:["Abdullah ibn Mas‘ud knew the Quran very well. One day the Prophet ﷺ said to him: “Recite to me.” Ibn Mas‘ud was surprised and said: “Should I recite to you, when it was revealed to you?” The Prophet ﷺ said he loved to hear it from someone else.",
+"So Ibn Mas‘ud recited Surat an-Nisa. When he reached the ayah about Allah bringing a witness from every nation, and bringing the Prophet ﷺ as a witness over them, the Prophet ﷺ said: “Enough.” Ibn Mas‘ud looked up, and the Prophet’s ﷺ eyes were full of tears."],
+k:[{ar:"اقْرَأْ عَلَىَّ",tr:"Iqra' 'alayy",en:"Recite to me.",r:"B:4582",x:1},
+{ar:"قُلْتُ آقْرَأُ عَلَيْكَ وَعَلَيْكَ أُنْزِلَ",tr:"Qultu: a-aqra'u 'alayka wa 'alayka unzil?",en:"I said: Should I recite to you, when it was revealed to you?",r:"B:4582",x:1}],
+l:["Listening to the Quran is worship too, not only reciting it.","Think about the meaning of what you recite.","Even teachers love to listen to their students."],
+f:"His nickname Ibn Umm ‘Abd means “son of the mother of ‘Abd”.",
+ask:"Which surah do you love to hear recited? What do you know about its meaning?",
+so:[["“Recite to me”","B:4582"]]},
+
+{id:"ubayy",g:"quran",n:"Ubayy ibn Ka‘b",ar:"أُبَيُّ بْنُ كَعْبٍ",ra:"عنه",t:"The one Allah named",ta:"سيد القراء",
+w:"A master reciter of the Quran from the Ansar.",
+s:["Ubayy ibn Ka‘b was one of the best reciters of the Quran. One day the Prophet ﷺ told him: “Allah has commanded me to recite the Quran to you.”",
+"Ubayy could hardly believe it. He asked: “Did Allah name me to you?” The Prophet ﷺ said yes. And Ubayy began to cry, because Allah, the Lord of everything, had mentioned him by name."],
+k:[{ar:"إِنَّ اللَّهَ أَمَرَنِي أَنْ أَقْرَأَ عَلَيْكَ الْقُرْآنَ",tr:"Innallaha amarani an aqra'a 'alaykal-Qur'an",en:"Allah has commanded me to recite the Quran to you.",r:"B:4960",x:1},
+{ar:"آللَّهُ سَمَّانِي لَكَ",tr:"Allahu sammani lak?",en:"Did Allah name me to you?",r:"B:4960",x:1}],
+l:["People of the Quran are honoured by Allah.","Being humble: Ubayy cried instead of showing off.","Allah knows each of us by name."],
+f:"Ubayy is often called Sayyid al-Qurra’, “the master of the reciters”.",
+ask:"How would you feel if you knew Allah had mentioned you by name?",
+so:[["Allah naming Ubayy","B:4960"],["The title Sayyid al-Qurra’ is from the books of history and sira.",null]]},
+
+{id:"muadh",g:"quran",n:"Mu‘adh ibn Jabal",ar:"مُعَاذُ بْنُ جَبَلٍ",ra:"عنه",t:"The teacher the Prophet ﷺ loved",ta:"أعلم الأمة بالحلال والحرام",
+w:"A young scholar whom the Prophet ﷺ sent to Yemen to teach.",
+s:["Mu‘adh was a young man from the Ansar who knew a lot about the religion. The Prophet ﷺ sent him to Yemen to teach the people Islam.",
+"One day the Prophet ﷺ took Mu‘adh’s hand and said: “O Mu‘adh, by Allah, I love you.” Then he gave him advice: never forget to say after every prayer: “O Allah, help me to remember You, to thank You and to worship You well.”"],
+k:[{ar:"يَا مُعَاذُ وَاللَّهِ إِنِّي لأُحِبُّكَ",tr:"Ya Mu'adh, wallahi inni la-uhibbuk",en:"O Mu‘adh, by Allah, I love you.",r:"AD:1522",x:1},
+{ar:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",tr:"Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatik",en:"O Allah, help me to remember You, to thank You and to worship You well.",r:"AD:1522",x:1}],
+l:["Tell the people you love that you love them.","Give advice with love.","After every prayer, ask Allah to help you worship Him well."],
+f:"Mu‘adh was sent to Yemen to teach people how to pray and give zakah.",
+ask:"Can you say Mu‘adh’s dua after your next prayer?",
+so:[["“I love you” and the dua","AD:1522"],["Sent to Yemen","B:1395"]]},
+
+{id:"abu-hurairah",g:"quran",n:"Abu Hurairah",ar:"أَبُو هُرَيْرَةَ",ra:"عنه",t:"The one who never forgot",ta:"حافظ الصحابة",
+w:"The companion who narrated more hadiths than anyone else.",
+s:["Abu Hurairah stayed close to the Prophet ﷺ all the time so he could hear everything he said. But he told the Prophet ﷺ: “I hear many things from you, and I forget them.”",
+"The Prophet ﷺ said: “Spread out your cloak.” Abu Hurairah spread it, and the Prophet ﷺ made a scooping movement with his hands into it, and said: wrap it around you. Abu Hurairah wrapped it around himself. He said: “After that, I never forgot anything.”"],
+k:[{ar:"ابْسُطْ رِدَاءَكَ",tr:"Ubsut rida'ak",en:"Spread out your cloak.",r:"B:119",x:1},
+{ar:"فَمَا نَسِيتُ شَيْئًا بَعْدَهُ",tr:"Fa-ma nasitu shay'an ba'dah",en:"After that, I never forgot anything.",r:"B:119",x:1}],
+l:["Stay close to good teachers.","It is fine to tell your teacher what you find hard.","Knowledge is a blessing from Allah. Ask Him for it."],
+f:"His name means “the father of the little cat”.",
+ask:"What helps you remember what you learn?",
+so:[["The cloak and his memory","B:119"],["That he narrated the most hadiths is from the counts of hadith scholars.",null]]},
+
+{id:"musab",g:"quran",n:"Mus‘ab ibn ‘Umayr",ar:"مُصْعَبُ بْنُ عُمَيْرٍ",ra:"عنه",t:"The first teacher of Madinah",ta:"أول سفير في الإسلام",
+w:"The first companion sent to Madinah to teach the Quran.",
+s:["Before the Prophet ﷺ moved to Madinah, the first companions to arrive there were Mus‘ab ibn ‘Umayr and Ibn Umm Maktum. They taught the people the Quran.",
+"Mus‘ab had grown up in Makkah with fine clothes and everything he wanted, but he left it all for Islam. When he died as a martyr at Uhud, the Muslims could only find one small cloak to wrap him in. When they covered his head, his feet showed, and when they covered his feet, his head showed. So the Prophet ﷺ told them to cover his head and put a plant called idhkhir over his feet."],
+k:[{ar:"أَوَّلُ مَنْ قَدِمَ عَلَيْنَا مُصْعَبُ بْنُ عُمَيْرٍ وَابْنُ أُمِّ مَكْتُومٍ، وَكَانَا يُقْرِئَانِ النَّاسَ",tr:"Awwalu man qadima 'alayna Mus'abu bnu 'Umayr wa-bnu Ummi Maktum, wa kana yuqri'anin-nas",en:"The first who came to us were Mus‘ab ibn ‘Umayr and Ibn Umm Maktum, and they taught the people the Quran.",r:"B:3925",x:1,note:"Al-Bara’ ibn ‘Azib, a companion from Madinah, is speaking."},
+{ar:"فَلَمْ نَجِدْ مَا نُكَفِّنُهُ إِلاَّ بُرْدَةً",tr:"Fa-lam najid ma nukaffinuhu illa burdah",en:"We could find nothing to wrap him in except one cloak.",r:"B:1276",x:1}],
+l:["Teaching the Quran is a job of great honour.","Islam is worth more than fine clothes and money.","One person can bring a whole city to Islam with patience."],
+f:"Mus‘ab and a blind companion, Ibn Umm Maktum, were the first teachers of Madinah.",
+ask:"Mus‘ab gave up nice things for Allah. What is one thing you could give up for Allah?",
+so:[["The first teachers in Madinah","B:3925"],["His one cloak at Uhud","B:1276"],["That he grew up rich and well dressed in Makkah is from the books of sira, such as Ibn Sa‘d’s at-Tabaqat.",null]]},
+
+{id:"abu-musa",g:"quran",n:"Abu Musa al-Ash‘ari",ar:"أَبُو مُوسَى الأَشْعَرِيُّ",ra:"عنه",t:"The beautiful voice",ta:"صاحب الصوت الحسن",
+w:"A companion from Yemen with a beautiful Quran voice.",
+s:["Abu Musa came from Yemen and loved the Quran. He recited it with a very beautiful voice.",
+"The Prophet ﷺ heard him reciting and told him: “O Abu Musa, you have been given one of the beautiful voices of the family of Dawud.” Prophet Dawud was famous for his lovely voice when praising Allah."],
+k:[{ar:"يَا أَبَا مُوسَى لَقَدْ أُوتِيتَ مِزْمَارًا مِنْ مَزَامِيرِ آلِ دَاوُدَ",tr:"Ya Aba Musa, laqad utita mizmaran min mazamiri ali Dawud",en:"O Abu Musa, you have been given one of the beautiful voices of the family of Dawud.",r:"B:5048"}],
+l:["Recite the Quran in the most beautiful voice you can.","Praise people for their good gifts.","Our talents are gifts from Allah to use for Him."],
+f:"The word mizmar here means a sweet, beautiful voice.",
+ask:"Who is your favourite Quran reciter? Can you copy their tajwid in one ayah?",
+so:[["His beautiful voice","B:5048"]]},
+
+{id:"ibn-umm-maktum",g:"quran",n:"Abdullah ibn Umm Maktum",ar:"عَبْدُ اللَّهِ ابْنُ أُمِّ مَكْتُومٍ",ra:"عنه",t:"The blind companion Allah honoured",ta:"مؤذن رسول الله ﷺ",
+w:"A blind companion who taught the Quran and called the adhan.",
+s:["Ibn Umm Maktum was blind, but that did not stop him. He was one of the first two teachers of the Quran in Madinah, with Mus‘ab ibn ‘Umayr.",
+"He also called the adhan in the Prophet’s ﷺ mosque. The Prophet ﷺ said: Bilal calls the adhan while it is still night, so keep eating and drinking (in Ramadan) until Ibn Umm Maktum calls the adhan. Because he was blind, he waited until someone told him: “It is morning! It is morning!”",
+"A whole surah, ‘Abasa, begins with a lesson about him. He once came to the Prophet ﷺ asking to learn, while the Prophet ﷺ was busy with an important leader of Quraysh. Allah taught that the sincere learner deserves full attention."],
+k:[{ar:"إِنَّ بِلاَلاً يُؤَذِّنُ بِلَيْلٍ، فَكُلُوا وَاشْرَبُوا حَتَّى يُنَادِيَ ابْنُ أُمِّ مَكْتُومٍ",tr:"Inna Bilalan yu'adhdhinu bi-layl, fa-kulu washrabu hatta yunadiya-bnu Ummi Maktum",en:"Bilal calls the adhan at night, so eat and drink until Ibn Umm Maktum calls the adhan.",r:"B:617",x:1},
+{ar:"وَكَانَ رَجُلاً أَعْمَى لاَ يُنَادِي حَتَّى يُقَالَ لَهُ أَصْبَحْتَ أَصْبَحْتَ",tr:"Wa kana rajulan a'ma, la yunadi hatta yuqala lahu asbahta asbaht",en:"He was a blind man who did not call the adhan until he was told: It is morning! It is morning!",r:"B:617",x:1}],
+l:["A disability does not stop a person from serving Allah.","Give your full attention to anyone who wants to learn.","Everyone in the community has a job to do."],
+f:"Surah ‘Abasa (80) starts with a lesson that came because of him.",
+ask:"How can we make sure everyone in our class or masjid feels welcome?",
+so:[["His adhan","B:617"],["Teaching the Quran in Madinah","B:3925"],["Surah ‘Abasa: narrated by Aishah in at-Tirmidhi, graded sahih","T:3331"]]},
+{id:"bilal",g:"brave",n:"Bilal ibn Rabah",ar:"بِلاَلُ بْنُ رَبَاحٍ",ra:"عنه",t:"The voice of the adhan",ta:"مؤذن رسول الله ﷺ",
+w:"The first mu’adhdhin of Islam, who stayed firm under pain.",
+s:["Bilal was one of the very first people in Makkah to show that he was Muslim. The idolaters of Makkah hurt him badly and left him in the burning sun to make him give up his faith. But Bilal kept saying: “Ahad, Ahad!” (One, One!), meaning Allah is One.",
+"Later, in Madinah, Bilal became the mu’adhdhin, the one who calls the adhan.",
+"One day the Prophet ﷺ asked him: “Tell me the deed you hope for most, because I heard the sound of your footsteps ahead of me in Paradise.” Bilal said: every time I make wudu, day or night, I pray with it as much as Allah lets me."],
+k:[{ar:"فَإِنِّي سَمِعْتُ دَفَّ نَعْلَيْكَ بَيْنَ يَدَىَّ فِي الْجَنَّةِ",tr:"Fa-inni sami'tu daffa na'layka bayna yadayya fil-jannah",en:"I heard the sound of your footsteps ahead of me in Paradise.",r:"B:1149",x:1},
+{ar:"أَحَدٌ أَحَدٌ",tr:"Ahad, Ahad",en:"One, One! (Allah is One.)",r:"IM:150",x:1,note:"What Bilal kept saying while he was being hurt for his faith. Sunan Ibn Majah, graded hasan."}],
+l:["Stay firm on the truth even when it is hard.","Small deeds done every day, like praying after wudu, are loved by Allah.","Allah honours people for their faith, not their colour or their money."],
+f:"After wudu, pray two rak‘ahs like Bilal. It is called the Sunnah of wudu.",
+ask:"What small good deed could you do every day, like Bilal?",
+so:[["His footsteps in Paradise","B:1149"],["“Ahad, Ahad”: Sunan Ibn Majah, graded hasan","IM:150"],["His adhan","B:617"],["That he was the first mu’adhdhin, chosen for his strong voice, is from the sira and Sunan Abi Dawud.",null]]},
+
+{id:"abu-ubaydah",g:"brave",n:"Abu ‘Ubaydah ibn al-Jarrah",ar:"أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ",ra:"عنه",t:"The trustworthy one of this ummah",ta:"أمين الأمة",ten:1,
+w:"A gentle, honest companion whom everyone could trust.",
+s:["Abu ‘Ubaydah was known for being honest, gentle and humble. The Prophet ﷺ gave him a title that no one else had.",
+"He said: “Every nation has a trustworthy person, and the trustworthy person of this ummah is Abu ‘Ubaydah ibn al-Jarrah.”"],
+k:[{ar:"إِنَّ لِكُلِّ أُمَّةٍ أَمِينًا، وَإِنَّ أَمِينَنَا أَيَّتُهَا الأُمَّةُ أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ",tr:"Inna li-kulli ummatin aminan, wa inna aminana ayyatuhal-ummatu Abu 'Ubaydata bnul-Jarrah",en:"Every nation has a trustworthy person, and our trustworthy person, O ummah, is Abu ‘Ubaydah ibn al-Jarrah.",r:"B:3744"}],
+l:["Being trustworthy is one of the most beautiful qualities.","Keep secrets, return what you borrow and keep your promises.","People remember you for your character."],
+f:"His title is Amin al-Ummah, “the trustworthy one of the ummah”.",
+ask:"What makes someone trustworthy? Are you someone your friends can trust?",
+so:[["“The trustworthy one of this ummah”","B:3744"],["One of the ten promised Paradise","T:3747"]]},
+
+{id:"saad",g:"brave",n:"Sa‘d ibn Abi Waqqas",ar:"سَعْدُ بْنُ أَبِي وَقَّاصٍ",ra:"عنه",t:"The archer of Islam",ta:"فارس الإسلام",ten:1,
+w:"A skilled archer whom the Prophet ﷺ honoured at Uhud.",
+s:["Sa‘d was one of the early Muslims and an excellent archer.",
+"At the battle of Uhud, he stood shooting arrows to protect the Prophet ﷺ. The Prophet ﷺ said to him: “Shoot, Sa‘d! May my father and mother be your ransom!” This was a very special way of honouring someone.",
+"Ali said: I never heard the Prophet ﷺ say “my father and mother” for anyone except Sa‘d."],
+k:[{ar:"مَا سَمِعْتُ النَّبِيَّ ﷺ جَمَعَ أَبَوَيْهِ لأَحَدٍ إِلاَّ لِسَعْدِ بْنِ مَالِكٍ",tr:"Ma sami'tun-Nabiyya jama'a abawayhi li-ahadin illa li-Sa'di bni Malik",en:"I never heard the Prophet ﷺ mention his father and mother together for anyone except Sa‘d ibn Malik.",r:"B:4059",x:1,note:"Ali’s words. Sa‘d ibn Malik is Sa‘d ibn Abi Waqqas; Abu Waqqas was Malik. On sunnah.com the text writes «صلى الله عليه وسلم» in full."},
+{ar:"يَا سَعْدُ ارْمِ، فِدَاكَ أَبِي وَأُمِّي",tr:"Ya Sa'du-rmi, fidaka abi wa ummi",en:"Shoot, Sa‘d! May my father and mother be your ransom!",r:"B:4059",x:1}],
+l:["Practise your skills, and use them to protect and help.","Stand firm with the people you love when things are hard.","Kind words of praise give people strength."],
+f:"His father Abu Waqqas was named Malik, so Ali calls him Sa‘d ibn Malik.",
+ask:"What skill would you like to get very good at, to help others?",
+so:[["“Shoot, Sa‘d”","B:4059"],["One of the ten promised Paradise","T:3747"]]},
+
+{id:"talhah",g:"brave",n:"Talhah ibn ‘Ubaydullah",ar:"طَلْحَةُ بْنُ عُبَيْدِ اللَّهِ",ra:"عنه",t:"The hand that shielded the Prophet ﷺ",ta:"طلحة الخير",ten:1,
+w:"A brave companion who protected the Prophet ﷺ with his own hand.",
+s:["At the battle of Uhud, the Prophet ﷺ was in great danger. Talhah put his own hand in front of him to protect him.",
+"His hand was hurt so badly that it stayed weak for the rest of his life. A man who saw it later said: “I saw the hand of Talhah with which he protected the Prophet ﷺ. It had become paralysed.”"],
+k:[{ar:"رَأَيْتُ يَدَ طَلْحَةَ الَّتِي وَقَى بِهَا النَّبِيَّ ﷺ قَدْ شَلَّتْ",tr:"Ra'aytu yada Talhatal-lati waqa bihan-Nabiyya qad shallat",en:"I saw Talhah’s hand with which he protected the Prophet ﷺ. It had become paralysed.",r:"B:3724",note:"Qays ibn Abi Hazim is speaking. On sunnah.com the text writes «صلى الله عليه وسلم» in full."}],
+l:["Love for the Prophet ﷺ means putting him first.","Real courage is protecting others.","A scar earned for a good cause is a badge of honour."],
+f:"Talhah is one of the ten companions the Prophet ﷺ named as people of Paradise.",
+ask:"How can we “protect” the Prophet’s ﷺ teachings today?",
+so:[["His hand at Uhud","B:3724"],["One of the ten promised Paradise","T:3747"]]},
+
+{id:"zubayr",g:"brave",n:"Az-Zubayr ibn al-‘Awwam",ar:"الزُّبَيْرُ بْنُ الْعَوَّامِ",ra:"عنه",t:"The Prophet’s ﷺ special helper",ta:"حواري رسول الله ﷺ",ten:1,
+w:"The Prophet’s ﷺ cousin and brave volunteer.",
+s:["During the Battle of the Trench, the Prophet ﷺ asked: who will go and bring me news of the enemy? Az-Zubayr said: “Me!” The Prophet ﷺ asked again, and again az-Zubayr volunteered.",
+"Then the Prophet ﷺ said: “Every prophet has a hawari (a special helper), and my hawari is az-Zubayr.”"],
+k:[{ar:"إِنَّ لِكُلِّ نَبِيٍّ حَوَارِيًّا، وَحَوَارِيَّ الزُّبَيْرُ",tr:"Inna li-kulli nabiyyin hawariyya, wa hawariyyaz-Zubayr",en:"Every prophet has a special helper, and my special helper is az-Zubayr.",r:"B:2846",x:1}],
+l:["Be the first to volunteer for good things.","Being a helper is an honour.","Don’t wait for others to step up."],
+f:"The disciples of Prophet ‘Isa are called al-Hawariyyun in the Quran, the same word.",
+ask:"When your teacher asks for a helper, are you quick to say “Me”?",
+so:[["“My hawari is az-Zubayr”","B:2846"],["One of the ten promised Paradise","T:3747"]]},
+
+{id:"jafar",g:"brave",n:"Ja‘far ibn Abi Talib",ar:"جَعْفَرُ بْنُ أَبِي طَالِبٍ",ra:"عنه",t:"The one with two wings",ta:"ذو الجناحين",
+w:"Ali’s brother, who looked like the Prophet ﷺ in face and manners.",
+s:["Ja‘far was Ali’s older brother and the Prophet’s ﷺ cousin. The Prophet ﷺ told him: “You look like me in your appearance and in your character.”",
+"Ja‘far led a group of Muslims who moved to Abyssinia (al-Habashah) to be safe, and he explained Islam to its king.",
+"Later he carried the flag at the battle of Mu’tah and died as a martyr. Abdullah ibn Umar used to greet Ja‘far’s son by saying: “Peace be on you, O son of the one with two wings.”"],
+k:[{ar:"أَشْبَهْتَ خَلْقِي وَخُلُقِي",tr:"Ashbahta khalqi wa khuluqi",en:"You look like me in appearance and in character.",r:"B:2699",x:1},
+{ar:"السَّلاَمُ عَلَيْكَ يَا ابْنَ ذِي الْجَنَاحَيْنِ",tr:"As-salamu 'alayka ya-bna dhil-janahayn",en:"Peace be on you, O son of the one with two wings.",r:"B:3709",x:1,note:"How Ibn Umar greeted Ja‘far’s son."}],
+l:["Good character makes you look like the people you love.","Explain Islam clearly and kindly, even to kings.","Courage means holding on to the truth until the end."],
+f:"Ja‘far is called Dhul-Janahayn, “the one with two wings”, because, as Ibn Hajar explains in Fath al-Bari, Allah gave him two wings in Paradise.",
+ask:"Who do you want to be like in character? What is one way you can be more like them?",
+so:[["“You look like me”","B:2699"],["“Son of the one with two wings”","B:3709"],["Carrying the flag at Mu’tah","B:4262"],["His speech to the king of Abyssinia is from the sira, reported by Umm Salamah in the Musnad of Imam Ahmad.",null]]},
+
+{id:"khalid",g:"brave",n:"Khalid ibn al-Walid",ar:"خَالِدُ بْنُ الْوَلِيدِ",ra:"عنه",t:"The sword of Allah",ta:"سيف الله المسلول",
+w:"A great army leader who became Muslim later and served Islam bravely.",
+s:["Khalid was a brilliant fighter. He was against Islam at first, but later he became Muslim.",
+"At the battle of Mu’tah, the Muslim leaders Zayd, Ja‘far and Abdullah ibn Rawahah were martyred one after the other. In Madinah, the Prophet ﷺ told the people what was happening, with tears in his eyes, and said: then the flag was taken by “a sword from the swords of Allah”, until Allah gave them victory. That was Khalid."],
+k:[{ar:"حَتَّى أَخَذَ الرَّايَةَ سَيْفٌ مِنْ سُيُوفِ اللَّهِ حَتَّى فَتَحَ اللَّهُ عَلَيْهِمْ",tr:"Hatta akhadhar-rayata sayfun min suyufillah, hatta fatahallahu 'alayhim",en:"Until the flag was taken by a sword from the swords of Allah, and Allah gave them victory.",r:"B:4262",x:1}],
+l:["It is never too late to come to Islam.","Use your talents for Allah.","Keep going when others fall. Don’t give up."],
+f:"His title, “the sword of Allah”, came from the Prophet ﷺ himself.",
+ask:"Khalid changed from an enemy to a hero of Islam. What does that teach us about people?",
+so:[["“A sword from the swords of Allah”","B:4262"]]},
+
+{id:"saad-muadh",g:"brave",n:"Sa‘d ibn Mu‘adh",ar:"سَعْدُ بْنُ مُعَاذٍ",ra:"عنه",t:"The one for whom the Throne shook",ta:"سيد الأوس",
+w:"A leader of the Ansar in Madinah who gave all his support to Islam.",
+s:["Sa‘d ibn Mu‘adh was a leader of the Aws, one of the two big tribes of Madinah. When he became Muslim, his people followed him.",
+"He stood by the Prophet ﷺ with all his strength and died a few years later from a wound in battle. The Prophet ﷺ said: “The Throne (of Allah) shook at the death of Sa‘d ibn Mu‘adh.”"],
+k:[{ar:"اهْتَزَّ الْعَرْشُ لِمَوْتِ سَعْدِ بْنِ مُعَاذٍ",tr:"Ihtazzal-'arshu li-mawti Sa'di bni Mu'adh",en:"The Throne shook at the death of Sa‘d ibn Mu‘adh.",r:"B:3803"}],
+l:["A leader’s choices affect many people.","A short life full of good is worth more than a long empty one.","Allah honours people who support the truth."],
+f:"Sa‘d was Muslim for only about six years, yet he earned this honour.",
+ask:"What do you think Sa‘d did that made him so loved by Allah?",
+so:[["The Throne shaking","B:3803"],["That his tribe followed him into Islam, and how long he was Muslim, are from the books of sira.",null]]},
+
+{id:"zayd-harithah",g:"brave",n:"Zayd ibn Harithah",ar:"زَيْدُ بْنُ حَارِثَةَ",ra:"عنه",t:"The only companion named in the Quran",ta:"حِبّ رسول الله ﷺ",
+w:"The Prophet’s ﷺ beloved freed servant, raised in his home.",
+s:["Zayd lived in the Prophet’s ﷺ home from when he was young, and the Prophet ﷺ loved him like a son. People even called him “Zayd ibn Muhammad”, until the Quran came telling people to call children by their real fathers’ names.",
+"The Prophet ﷺ told him: “You are our brother and our mawla.” Zayd is the only companion whose name is in the Quran (Surat al-Ahzab 33:37).",
+"Zayd was the first leader of the army at Mu’tah, and he died there as a martyr. His son was Usamah."],
+k:[{ar:"مَا كُنَّا نَدْعُوهُ إِلاَّ زَيْدَ ابْنَ مُحَمَّدٍ حَتَّى نَزَلَ الْقُرْآنُ",tr:"Ma kunna nad'uhu illa Zayda-bna Muhammad hatta nazalal-Qur'an",en:"We used to call him only Zayd ibn Muhammad, until the Quran came down.",r:"B:4782",x:1,note:"Abdullah ibn Umar is speaking."},
+{ar:"أَنْتَ أَخُونَا وَمَوْلاَنَا",tr:"Anta akhuna wa mawlana",en:"You are our brother and our mawla.",r:"B:2699",x:1}],
+l:["Love and care can make someone family.","Islam keeps family names true and clear.","Loyalty to good people is a blessing."],
+f:"Look for his name in Surat al-Ahzab, ayah 37: «فَلَمَّا قَضَىٰ زَيْدٌ».",
+ask:"Can you find Zayd’s name in the mushaf, in Surat al-Ahzab?",
+so:[["“Zayd ibn Muhammad”","B:4782"],["“Our brother and our mawla”","B:2699"],["His name in the Quran","Q:33/37"],["Leading at Mu’tah","B:4262"],["That he lived in the Prophet’s ﷺ home from a young age is from the books of sira.",null]]},
+{id:"abdurrahman",g:"give",n:"‘Abd ar-Rahman ibn ‘Awf",ar:"عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ",ra:"عنه",t:"The hard-working trader",ta:"التاجر الكريم",ten:1,
+w:"A companion who started with nothing in Madinah and became a generous trader.",
+s:["When ‘Abd ar-Rahman moved to Madinah, he had left everything behind. The Prophet ﷺ made him a brother of Sa‘d ibn ar-Rabi‘, a rich man of the Ansar.",
+"Sa‘d kindly offered to share half of everything he owned with him. ‘Abd ar-Rahman thanked him and said: “May Allah bless your family and your wealth. Show me the way to the market.”",
+"He went to the market, bought and sold, and soon earned enough to look after himself and to marry. He did not want to live on other people’s gifts."],
+k:[{ar:"بَارَكَ اللَّهُ لَكَ فِي أَهْلِكَ وَمَالِكَ، دُلُّونِي عَلَى السُّوقِ",tr:"Barakallahu laka fi ahlika wa malik, dulluni 'alas-suq",en:"May Allah bless your family and your wealth. Show me the way to the market.",r:"B:2049",x:1}],
+l:["Work hard and earn your own living.","Thank people kindly, even when you say no to their offer.","Brotherhood in Islam means sharing and caring."],
+f:"The Ansar of Madinah offered to share their homes and money with the Muhajirun, who had left everything in Makkah.",
+ask:"Why do you think ‘Abd ar-Rahman asked for the market instead of taking Sa‘d’s money?",
+so:[["The market","B:2049"],["One of the ten promised Paradise","T:3747"]]},
+
+{id:"abu-talhah",g:"give",n:"Abu Talhah al-Ansari",ar:"أَبُو طَلْحَةَ الأَنْصَارِيُّ",ra:"عنه",t:"He gave his favourite garden",ta:"صاحب بيرحاء",
+w:"A companion of Madinah who gave away the thing he loved most.",
+s:["Abu Talhah had more palm gardens than anyone else in Madinah. His favourite was a garden called Bayruha’, right in front of the Prophet’s ﷺ mosque. The Prophet ﷺ used to go in and drink its sweet water.",
+"Then Allah revealed: “You will never reach real goodness until you spend from what you love.” Abu Talhah went to the Prophet ﷺ and said: “The most beloved of my wealth to me is Bayruha’,” and he gave it for Allah.",
+"The Prophet ﷺ said: “Wow, that is a winning wealth!” and told him to share it among his relatives, so he did."],
+k:[{ar:"لَن تَنَالُواْ ٱلۡبِرَّ حَتَّىٰ تُنفِقُواْ مِمَّا تُحِبُّونَۚ",tr:"Lan tanalul-birra hatta tunfiqu mimma tuhibbun",en:"You will never reach real goodness until you spend from what you love.",r:"Q:3/92",q:1},
+{ar:"وَإِنَّ أَحَبَّ أَمْوَالِي إِلَىَّ بَيْرُحَاءَ",tr:"Wa inna ahabba amwali ilayya Bayruha'",en:"The most beloved of my wealth to me is Bayruha’.",r:"B:1461",x:1},
+{ar:"بَخْ، ذَلِكَ مَالٌ رَابِحٌ",tr:"Bakh! Dhalika malun rabih",en:"Wow! That is a winning wealth.",r:"B:1461",x:1}],
+l:["Giving what we love is real giving.","When you hear an ayah, act on it straight away.","Charity starts with your own family and relatives."],
+f:"Abu Talhah was the husband of Umm Sulaym, so Anas ibn Malik grew up in his home.",
+ask:"What is something you love that you could share with someone?",
+so:[["The ayah","Q:3/92"],["The garden of Bayruha’","B:1461"],["That he was married to Umm Sulaym is from the sira and many hadiths.",null]]},
+
+{id:"abu-ayyub",g:"give",n:"Abu Ayyub al-Ansari",ar:"أَبُو أَيُّوبَ الأَنْصَارِيُّ",ra:"عنه",t:"The Prophet’s ﷺ host in Madinah",ta:"مضيف رسول الله ﷺ",
+w:"The companion whose house the Prophet ﷺ stayed in when he reached Madinah.",
+s:["When the Prophet ﷺ arrived in Madinah, he stayed in the house of Abu Ayyub. The house had two floors: the Prophet ﷺ stayed downstairs and Abu Ayyub upstairs.",
+"But Abu Ayyub felt uneasy walking above the Prophet ﷺ, out of respect, so they swapped and the Prophet ﷺ moved upstairs.",
+"Abu Ayyub used to cook for the Prophet ﷺ. Once the Prophet ﷺ didn’t eat a dish that had garlic in it. Abu Ayyub asked: is it haram? He said: no, I just don’t like its smell. Abu Ayyub said: “Then I dislike what you dislike.”"],
+k:[{ar:"فَنَزَلَ النَّبِيُّ ﷺ فِي السُّفْلِ وَأَبُو أَيُّوبَ فِي الْعُلْوِ",tr:"Fa-nazalan-Nabiyyu fis-sufli wa Abu Ayyuba fil-'ulw",en:"The Prophet ﷺ stayed downstairs and Abu Ayyub upstairs.",r:"M:2053c",x:1,note:"On sunnah.com the text writes «صلى الله عليه وسلم» in full."},
+{ar:"فَإِنِّي أَكْرَهُ مَا كَرِهْتَ",tr:"Fa-inni akrahu ma karihta",en:"Then I dislike what you dislike.",r:"M:2053a",x:1}],
+l:["Welcome guests and serve them well.","Respect shows in small things, even where you walk.","Loving someone means loving what they love."],
+f:"The Prophet’s ﷺ camel stopped near Abu Ayyub’s house, and that is how he became his host. (From the sira.)",
+ask:"How do you welcome guests at your home?",
+so:[["Downstairs and upstairs","M:2053c"],["“I dislike what you dislike”","M:2053a"],["The story of the camel choosing the house is from the books of sira.",null]]},
+
+{id:"jabir",g:"give",n:"Jabir ibn ‘Abdillah",ar:"جَابِرُ بْنُ عَبْدِ اللَّهِ",ra:"عنهما",t:"The host of the blessed meal",ta:"صاحب طعام الخندق",
+w:"A young companion of Madinah who saw a miracle in his own home.",
+s:["While the Muslims were digging the Trench around Madinah, they were very hungry. Jabir saw that the Prophet ﷺ was hungry too, with a stone tied to his stomach.",
+"Jabir rushed home. His wife had a little barley and a small goat, so they cooked a meal and Jabir quietly invited the Prophet ﷺ. But the Prophet ﷺ invited all the workers!",
+"Jabir was worried, but the Prophet ﷺ served the food himself, and Allah blessed it. Everyone ate “until they were full, and some was still left over.”"],
+k:[{ar:"حَتَّى شَبِعُوا وَبَقِيَ بَقِيَّةٌ",tr:"Hatta shabi'u wa baqiya baqiyyah",en:"Until they were all full, and some was still left over.",r:"B:4101",x:1}],
+l:["Share your food, even if it is a little.","Allah puts barakah in what is shared.","The Prophet ﷺ was hungry with his companions, not above them."],
+f:"This is one of the miracles of the Prophet ﷺ: a small meal fed a whole army.",
+ask:"Have you ever shared something small and seen it make many people happy?",
+so:[["The meal at the Trench","B:4101"]]},
+
+{id:"abu-dharr",g:"give",n:"Abu Dharr al-Ghifari",ar:"أَبُو ذَرٍّ الْغِفَارِيُّ",ra:"عنه",t:"The one who searched for the truth",ta:"الصادق الزاهد",
+w:"A companion from the tribe of Ghifar who travelled to Makkah to find the Prophet ﷺ.",
+s:["Abu Dharr heard that a man in Makkah said he was a messenger of Allah. He travelled there himself to find out. He did not know anyone, and the people of Makkah hurt him when they found out what he was looking for.",
+"He hid near the Ka‘bah for about thirty days with nothing to eat or drink except Zamzam water. Later the Prophet ﷺ said about Zamzam: “It is blessed. It is food that fills.”",
+"Abu Dharr became Muslim, went back to his people and called them to Islam. Half of his tribe became Muslim straight away, and the rest later."],
+k:[{ar:"إِنَّهَا مُبَارَكَةٌ إِنَّهَا طَعَامُ طُعْمٍ",tr:"Innaha mubarakah, innaha ta'amu tu'm",en:"It (Zamzam) is blessed. It is food that fills.",r:"M:2473a",x:1},
+{ar:"وَلَقَدْ لَبِثْتُ يَا ابْنَ أَخِي ثَلاَثِينَ بَيْنَ لَيْلَةٍ وَيَوْمٍ مَا كَانَ لِي طَعَامٌ إِلاَّ مَاءُ زَمْزَمَ",tr:"Wa laqad labithtu ya-bna akhi thalathina bayna laylatin wa yawm, ma kana li ta'amun illa ma'u Zamzam",en:"I stayed thirty days and nights, my nephew, and I had no food except Zamzam water.",r:"M:2473a",x:1}],
+l:["Search for the truth yourself, and don’t give up.","Zamzam is a blessed water.","When you find something good, share it with your people."],
+f:"Zamzam is the well that Allah gave to Hajar and Isma‘il.",
+ask:"Abu Dharr told his whole tribe about Islam. Who could you share something good with?",
+so:[["His journey and Zamzam","M:2473a"]]},
+
+{id:"salman",g:"give",n:"Salman al-Farisi",ar:"سَلْمَانُ الْفَارِسِيُّ",ra:"عنه",t:"The Persian who reached the truth",ta:"سلمان الخير",
+w:"A companion from Persia who travelled far to find the true religion.",
+s:["Salman came from Persia (Iran today), far from Arabia. He travelled from teacher to teacher looking for the true religion, until he found the Prophet ﷺ in Madinah.",
+"One day, when Surat al-Jumu‘ah was revealed, the companions asked the Prophet ﷺ about the people the ayah mentions who would come later. Salman was sitting with them. The Prophet ﷺ put his hand on Salman and said: “If faith were at the Pleiades (stars), men from these people would reach it.”"],
+k:[{ar:"لَوْ كَانَ الإِيمَانُ عِنْدَ الثُّرَيَّا لَنَالَهُ رِجَالٌ ـ أَوْ رَجُلٌ ـ مِنْ هَؤُلاَءِ",tr:"Law kanal-imanu 'indath-thurayya la-nalahu rijalun, aw rajulun, min ha'ula'",en:"If faith were at the Pleiades, men (or a man) from these people would reach it.",r:"B:4897",x:1}],
+l:["Islam is for every people and every land.","Seeking the truth is worth a long journey.","Islam honours people for their faith, not their country."],
+f:"Ath-Thurayya, the Pleiades, is a group of stars, very far away. It means: even if faith were very hard to reach.",
+ask:"Muslims come from every country. How many countries are the children in your class from?",
+so:[["Faith at the Pleiades","B:4897"],["His long journey to find the truth is reported in the Musnad of Imam Ahmad, and many scholars judge it hasan. It is told here only in short.",null]]},
+
+{id:"kab",g:"give",n:"Ka‘b ibn Malik",ar:"كَعْبُ بْنُ مَالِكٍ",ra:"عنه",t:"The one saved by telling the truth",ta:"صاحب التوبة",
+w:"A companion who told the truth about his mistake, and Allah forgave him.",
+s:["Ka‘b ibn Malik stayed behind from the journey to Tabuk without a good reason. When the Prophet ﷺ came back, many people gave him excuses that weren’t true.",
+"Ka‘b could have made up an excuse too. But he told the truth: “I had no excuse.” It was very hard for him for a while, but then Allah revealed ayat in the Quran forgiving him and two others.",
+"Ka‘b said: “Allah saved me only because I told the truth.” And he promised to always speak the truth for the rest of his life."],
+k:[{ar:"إِنَّ اللَّهَ إِنَّمَا نَجَّانِي بِالصِّدْقِ",tr:"Innallaha innama najjani bis-sidq",en:"Allah saved me only because I told the truth.",r:"B:4418",x:1}],
+l:["Tell the truth, even when it is hard.","Making an excuse that isn’t true doesn’t fix a mistake.","Allah forgives the one who is honest and sorry."],
+f:"The ayat about Ka‘b and his two friends are in Surat at-Tawbah (9:118).",
+ask:"Have you ever told the truth when it was hard? What happened?",
+so:[["His story and his words","B:4418"]]}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem("sahaba-v1")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("sahaba-v1",JSON.stringify(store))}catch(e){}};
+let topic="all",scale=store.s||1;document.documentElement.style.setProperty("--s",scale);
+const GRADE={"T:3747":["Sahih (Darussalam)","s"],"T:2516":["Hasan (Darussalam)","h"],"T:3331":["Sahih (Darussalam)","s"],"AD:1522":["Sahih (al-Albani)","s"],"IM:150":["Hasan (Darussalam)","h"]};
+const BK={B:["Sahih al-Bukhari","bukhari"],M:["Sahih Muslim","muslim"],T:["Jami‘ at-Tirmidhi","tirmidhi"],AD:["Sunan Abi Dawud","abudawud"],IM:["Sunan Ibn Majah","ibnmajah"]};
+const SURA={3:"Al ‘Imran",9:"at-Tawbah",33:"al-Ahzab"};
+function refInfo(r){const[c,v]=r.split(":");
+  if(c==="Q"){const[s,a]=v.split("/");return{label:"Quran, Surat "+(SURA[s]||s)+" "+s+":"+a,url:"https://quran.com/"+s+"/"+a,grade:["From the Quran","q"]}}
+  const b=BK[c];const g=GRADE[r]||(c==="B"||c==="M"?["Sahih","s"]:["",""]);
+  return{label:b[0]+" "+v,url:"https://sunnah.com/"+b[1]+":"+v,grade:g}}
+const refA=r=>{const f=refInfo(r);return`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label)}</a>`};
+const ARX=/[\u0600-\u06FF\uFDFA][\u0600-\u06FF\u064B-\u0670\u06D6-\u06ED\uFDFA\s]*[\u0600-\u06FF\uFDFA]|[\u0600-\u06FF]/g;
+const rich=s=>esc(s).replace(ARX,a=>/^\s*ﷺ\s*$/.test(a)?a:`<span class="ar-in" lang="ar">${a}</span>`);
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0670ـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/[‘’'`]/g,"").replace(/[-‐]/g," ");
+const hay=d=>norm([d.n,d.ar,d.t,d.ta,d.w,G[d.g][0]].join(" "));
+const match=d=>{const q=norm($("q").value.trim());return !q||hay(d).includes(q)};
+const inTopic=d=>topic==="all"||(topic==="ten"?d.ten:d.g===topic);
+const tenB=d=>d.ten?`<span class="badge ten">Promised Paradise</span>`:"";
+function card(d,i){return`<article class="card" id="c-${i+1}" data-open="#s-${i+1}">
+  <div class="top"><span>${esc(G[d.g][0])}</span>${tenB(d)}</div>
+  <div class="nar" lang="ar">${esc(d.ar)}<small>${esc("رضي الله "+d.ra)}</small></div>
+  <h3>${esc(d.n)}</h3><p class="ttl">${esc(d.t)}</p><p class="who">${rich(d.w)}</p>
+  <div class="meta"><a class="more" href="#s-${i+1}">Read the story →</a></div></article>`}
+function render(){
+  const list=S.filter(match);
+  const cnt=k=>list.filter(d=>k==="ten"?d.ten:d.g===k).length;
+  $("chips").innerHTML=`<button class="chip" data-t="all" aria-pressed="${topic==="all"}">All <i>${list.length}</i></button>`+
+    Object.keys(G).map(k=>`<button class="chip" data-t="${k}" aria-pressed="${topic===k}">${esc(G[k][0])} <i>${cnt(k)}</i></button>`).join("")+
+    `<button class="chip" data-t="ten" aria-pressed="${topic==="ten"}">The ten promised Paradise <i>${cnt("ten")}</i></button>`;
+  let html="";
+  const groups=topic==="ten"?[["ten",["The ten promised Paradise","العشرة المبشرون بالجنة"]]]:Object.entries(G).filter(([k])=>topic==="all"||topic===k);
+  for(const[k,gl]of groups){
+    const items=S.map((d,i)=>[d,i]).filter(([d])=>(k==="ten"?d.ten:d.g===k)&&match(d));
+    if(!items.length)continue;
+    html+=`<section class="group"><h2>${esc(gl[0])} <span class="gar">${esc(gl[1])}</span></h2><div class="grid">${items.map(([d,i])=>card(d,i)).join("")}</div></section>`;
+  }
+  $("list").innerHTML=html||`<p class="empty">No companion matches that search.</p>`;
+}
+function today(){
+  const d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);let k=day%S.length;
+  const fill=()=>{const x=S[k];$("today").innerHTML=`<small>Companion of the day</small><button id="next">Another</button>
+    <div class="ar" style="text-align:center">${esc(x.ar)}</div><p class="en" style="text-align:center"><b>${esc(x.n)}</b>: ${esc(x.t)}</p><p class="src" style="text-align:center">${rich(x.w)}</p><div style="text-align:center"><a class="more" href="#s-${k+1}">Read the story →</a></div>`;
+    $("next").onclick=()=>{k=(k+1)%S.length;fill()}};
+  fill();
+}
+$("counts").innerHTML=`<div><b>${S.length}</b><span>companions</span></div><div><b>${S.filter(d=>d.g==="women").length}</b><span>women companions</span></div><div><b>${Object.keys(G).length}</b><span>groups</span></div>`;
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;topic=b.dataset.t;render()});
+$("q").addEventListener("input",render);
+const setTr=on=>{$("tTr").setAttribute("aria-pressed",on);document.body.classList.toggle("notr",!on);store.tr=on;save()};
+$("tTr").onclick=()=>setTr($("tTr").getAttribute("aria-pressed")!=="true");
+const setS=v=>{scale=Math.min(1.8,Math.max(.8,Math.round(v*10)/10));document.documentElement.style.setProperty("--s",scale);store.s=scale;save()};
+$("sUp").onclick=()=>setS(scale+.1);$("sDown").onclick=()=>setS(scale-.1);
+$("list").addEventListener("click",e=>{if(e.target.closest("a,button"))return;const cd=e.target.closest(".card");if(cd){location.hash=cd.dataset.open;route()}});
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('#page a[href^="#"],a.more[href^="#"]');if(!a)return;e.preventDefault();e.stopPropagation();if(a.getAttribute("aria-disabled")==="true")return;location.hash=a.getAttribute("href");route()},true);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("reading")){const b=document.querySelector(".pback");if(b)b.click()}});
+addEventListener("hashchange",route);
+addEventListener("claude:export",e=>e.detail.setRows("#list",S.map(d=>({Name:d.n,Arabic:d.ar,Title:d.t,Group:G[d.g][0],"Promised Paradise":d.ten?"Yes":"",Who:d.w,Story:d.s.join(" "),"Key text":d.k.map(x=>x.ar+" ("+refInfo(x.r).label+")").join(" | "),Lessons:d.l.join(" | "),Sources:d.so.map(([t,r])=>t+(r?" ("+refInfo(r).label+")":" (sira)")).join(" | ")}))));
+const keyBox=x=>{const f=refInfo(x.r);return`<div class="key"><div class="kar${x.q?" q":""}" lang="ar">${esc(x.ar)}</div><p class="tr">${esc(x.tr)}</p><p class="ken">${esc(x.en)}</p>${x.note?`<p class="knote">${rich(x.note)}</p>`:""}
+  <div class="ksrc"><span class="grade ${f.grade[1]}">${esc(f.grade[0])}</span><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label)}</a>${x.x?`<span class="ex">Part of a longer hadith</span>`:""}</div></div>`};
+let reading=null;
+function showPage(n){
+  const d=S[n-1],pv=S[n-2],nx=S[n];reading=n;
+  $("page").innerHTML=`<div class="pbar"><a class="pback" href="#all">← All companions</a><span class="pnum">${n} of ${S.length}</span>
+    <span class="pnav"><a href="#s-${n-1}" aria-label="Previous" ${pv?"":'aria-disabled="true"'}>‹</a><a href="#s-${n+1}" aria-label="Next" ${nx?"":'aria-disabled="true"'}>›</a></span></div>
+  <article>
+    <div class="ptop"><span class="ptopic">${esc(G[d.g][0])} · <span class="ar-in" lang="ar">${esc(G[d.g][1])}</span></span>${tenB(d)}</div>
+    <h1 tabindex="-1">${esc(d.n)}</h1>
+    <div class="parab"><div class="nm" lang="ar">${esc(d.ar)}<span class="ra">${esc("رضي الله "+d.ra)}</span></div><p class="nta" lang="ar">${esc(d.ta)}</p><p class="nt">${esc(d.t)}</p><p class="pen">${rich(d.w)}</p></div>
+    <h2>The story</h2><div class="story">${d.s.map(p=>`<p>${rich(p)}</p>`).join("")}</div>
+    <h2>${d.k.some(x=>x.q)?"From the Quran and the Sunnah":"From the Sunnah"}</h2><div class="keys">${d.k.map(keyBox).join("")}</div>
+    <h2>What we learn</h2><ol class="ls">${d.l.map(t=>`<li><span>${rich(t)}</span></li>`).join("")}</ol>
+    <div class="sch"><h2>Did you know?</h2><p>${rich(d.f)}</p></div>
+    <div class="try"><h2>Think and talk</h2><p>${rich(d.ask)}</p></div>
+    <h2>Where this comes from</h2><ul class="srcs">${d.so.map(([t,r])=>`<li>${r?`<span>${rich(t)}:</span> ${refA(r)}`:`<span class="pill sira">From the sira</span><span>${rich(t)}</span>`}</li>`).join("")}</ul>
+    <p class="fine" style="margin-top:22px">These stories are retold in simple words for children. The ayat and hadith are quoted from their sources, without the chain of narrators. Details marked “From the sira” come from the books of the Prophet’s ﷺ life and history, not from the Quran or the two Sahihs.</p>
+    <div class="pfoot">${pv?`<a href="#s-${n-1}"><small>← Previous</small><b>${esc(pv.n)}</b></a>`:""}${nx?`<a class="nx" href="#s-${n+1}"><small>Next →</small><b>${esc(nx.n)}</b></a>`:""}</div>
+  </article>`;
+  document.body.classList.add("reading");$("page").hidden=false;scrollTo(0,0);
+  const hh=$("page").querySelector("h1");if(hh)hh.focus({preventScroll:true});
+}
+function route(){
+  const m=location.hash.match(/^#s-(\d+)$/);
+  if(m&&S[m[1]-1]){if(reading===+m[1])return;showPage(+m[1]);return}
+  const back=reading;reading=null;
+  document.body.classList.remove("reading");$("page").hidden=true;$("page").innerHTML="";
+  render();
+  if(back){const el=$("c-"+back);if(el){el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}}
+}
+if(store.tr===false)setTr(false);
+today();route();
+}
+</script>
+<script src="../app.js"></script>
+</body>
+</html>
