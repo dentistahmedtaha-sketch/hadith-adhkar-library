@@ -525,9 +525,12 @@ today();route();
     L.items.forEach(function (x) {
       if (start === null) { if (x.rule) return; start = x.top; }
       if (x.bot - start > maxH && cur.length) {
-        // keep a small label (like "33 times") with the line that follows it
-        var last = cur[cur.length - 1], carry = [];
-        if (last.b && last.b.ls && cur.length > 1) carry.push(cur.pop());
+        // break between blocks, not inside one: move the start of this block (and a small label like
+        // "33 times" just before it) to the next picture, unless that would leave this one empty
+        var j = cur.length;
+        while (j > 0 && cur[j - 1].b === x.b) j--;
+        if (j > 0 && cur[j - 1].b && cur[j - 1].b.ls) j--;
+        var carry = j > 0 ? cur.splice(j) : [];
         pages.push(cur); cur = carry;
         if (x.rule && !carry.length) { start = null; return; }
         start = carry.length ? carry[0].top : x.top;
