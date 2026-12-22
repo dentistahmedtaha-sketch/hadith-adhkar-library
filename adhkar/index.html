@@ -711,7 +711,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
   if (!onSite && window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { dl = d; if (ov && made[size]) show(); }, function () {});
   function link() {
     var h = hashKind(); if (!h) return SITE;
-    return (onSite ? location.href.split("#")[0] : SITE + LIB[h.k]) + "#" + h.k + "-" + h.n;
+    return (onSite ? location.origin + location.pathname : SITE + LIB[h.k]) + "#" + h.k + "-" + h.n;
   }
   function fullText() { return cur.text + "\n\nطَلّ · Tall: A Little Drop of Faith.\nPrepared by Dr. Ahmed Taha\n" + link(); }
   function msg(t) { if (ov) ov.querySelector(".tshare-msg").textContent = t || ""; }
