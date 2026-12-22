@@ -781,9 +781,12 @@ today();route();
   var ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="' + DROP + '"/></svg>';
   var ov = null, cur = null, made = {}, making = {}, urls = [], size = "pt", lastFocus = null;
 
+  // On the site the browser's own share menu and downloads work. Inside a Claude artifact the frame blocks both,
+  // so there a picture is saved through Claude's "downloads" capability, when the page has it.
+  var onSite = /^https?:$/.test(location.protocol) && location.hostname.indexOf("github.io") > 0, dl = null;
+  if (!onSite && window.claude && window.claude.use) window.claude.use("downloads").then(function (d) { dl = d; if (ov && made[size]) show(); }, function () {});
   function link() {
     var h = hashKind(); if (!h) return SITE;
-    var onSite = /^https?:$/.test(location.protocol) && location.hostname.indexOf("github.io") > 0;
     return (onSite ? location.href.split("#")[0] : SITE + LIB[h.k]) + "#" + h.k + "-" + h.n;
   }
   function fullText() { return cur.text + "\n\nطَلّ · Tall: A Little Drop of Faith.\nPrepared by Dr. Ahmed Taha\n" + link(); }
@@ -833,12 +836,25 @@ today();route();
     ov.querySelector(".tshare-cap").textContent = n > 1 ? "This text is long, so it comes as " + n + " pictures, to keep every word readable. Swipe to see them all." : "";
     setBusy(false);
     var sh = ov.querySelector('[data-act="share"]');
-    sh.hidden = !canShareFiles(files());
+    sh.hidden = !onSite || !canShareFiles(files());
+    ov.querySelector('[data-act="save"]').hidden = !onSite && !dl;
     ov.querySelector('[data-act="copyimg"]').hidden = !(n === 1 && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
-    msg(sh.hidden ? "To send the picture, save it first, then add it in WhatsApp or Instagram. You can also long-press or right-click it." : "");
+    msg(!sh.hidden ? "" : (onSite || dl) ? "To send the picture, save it first, then add it in WhatsApp or Instagram. You can also long-press or right-click it." :
+      "To keep the picture, long-press or right-click it and save it.");
   }
   function save() {
     var fl = files(); if (!fl.length) return;
+    if (!onSite) { // one confirmation at a time
+      if (!dl) return;
+      var i = 0, next = function () {
+        if (i >= fl.length) { msg(fl.length > 1 ? "Saved " + fl.length + " pictures." : "Saved."); return; }
+        var f = fl[i++];
+        dl.save({ filename: f.name || "tall.png", data: f }).then(next, function (e) {
+          msg(e && e.code === "declined" ? "Not saved." : "Saving isn't possible here. Long-press or right-click the picture to save it.");
+        });
+      };
+      next(); return;
+    }
     fl.forEach(function (f, i) {
       setTimeout(function () {
         var a = document.createElement("a"), u = URL.createObjectURL(f);
@@ -894,6 +910,7 @@ today();route();
       '<p class="tshare-msg" aria-live="polite"></p></div>';
     ov.addEventListener("click", function (e) { if (e.target === ov) close(); else act(e); });
     ["touchstart", "touchmove", "touchend", "wheel"].forEach(function (t) { ov.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+    if (!onSite) ov.querySelector('[data-act="text"]').hidden = true; // the frame blocks the share menu; Copy text does the job
     document.body.appendChild(ov); document.documentElement.style.overflow = "hidden";
     ov.querySelector(".tshare-x").focus();
     render();
