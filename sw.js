@@ -1,5 +1,5 @@
 // Offline support for the Hadith & Adhkar Library.
-const VERSION = 'maktaba-v4';
+const VERSION = 'maktaba-v5';
 const CORE = [
   './', 'index.html', 'app.js', 'manifest.webmanifest',
   'hadith/', 'hadith/index.html', 'adhkar/', 'adhkar/index.html',
