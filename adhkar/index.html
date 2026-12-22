@@ -427,7 +427,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
   var C = { bg: "#F8F6EE", card: "#EDF1E6", ink: "#1E3A2E", soft: "rgba(30,58,46,.74)", line: "rgba(30,58,46,.13)",
     acc: "#2F6B4F", sky: "#4F7F99", sage: "#8FB08A" };
   var DROP = "M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z";
-  var AR = "Amiri", ARQ = "'Amiri Quran', Amiri", SER = "'Cormorant Garamond', Amiri, Georgia, serif", SANS = "'Source Sans 3', system-ui, sans-serif";
+  var AR = "Amiri", ARQ = "'Amiri Quran', Amiri", SER = "'Cormorant Garamond', Amiri, Georgia, serif", SANS = "'Source Sans 3', Amiri, system-ui, sans-serif";
   var SIZES = { sq: [1080, 1080], st: [1080, 1920] };
 
   function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
@@ -489,8 +489,8 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
       var key = art.querySelector(".key");
       if (key) {
         var kar = key.querySelector(".kar"), ken = txt(key.querySelector(".ken")), ks = txt(key.querySelector(".ksrc a"));
-        B.push({ rule: 1, gap: 28, opt: 2, grp: "k" });
-        if (kar) B.push({ f: kar.classList.contains("q") ? ARQ : AR, w: 400, sz: 44, lh: 1.85, c: C.ink, t: kar.textContent.replace(/\s+/g, " ").trim(), rtl: 1, gap: 18, opt: 2, grp: "k" });
+        B.push({ rule: 1, gap: 34, opt: 2, grp: "k" });
+        if (kar) B.push({ f: kar.classList.contains("q") ? ARQ : AR, w: 400, sz: 44, lh: 1.85, c: C.ink, t: kar.textContent.replace(/\s+/g, " ").trim(), rtl: 1, gap: 26, opt: 2, grp: "k" });
         if (ken) B.push({ f: SER, w: 600, it: 1, sz: 32, lh: 1.25, c: C.soft, t: ken, gap: 8, opt: 2, grp: "k" });
         if (ks) B.push({ f: SANS, w: 600, sz: 24, lh: 1.3, c: C.acc, t: ks, gap: 12, opt: 2, grp: "k" });
       }
@@ -516,7 +516,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
     var out = [], y = 0;
     blocks.forEach(function (b, i) {
       if (b.rule) { y += b.gap * s; out.push({ rule: 1, y: y }); return; }
-      ctx.font = font(b, s);
+      ctx.font = font(b, s); ctx.direction = b.rtl ? "rtl" : "ltr";
       if ("letterSpacing" in ctx) ctx.letterSpacing = b.ls ? b.ls + "px" : "0px";
       var lines = wrap(ctx, b.t, maxW), lh = b.sz * s * b.lh;
       if (lines.length > 1) { // even out the lines so the last one isn't a single word
@@ -525,7 +525,11 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
         lines = wrap(ctx, b.t, hi);
       }
       y += (i ? b.gap * s : 0);
-      lines.forEach(function (l) { out.push({ b: b, t: l, y: y + lh / 2 }); y += lh; });
+      lines.forEach(function (l) { // make room for tall marks (tashkeel, shadda) above and below the line
+        var m = ctx.measureText(l), up = Math.max(lh / 2, (m.actualBoundingBoxAscent || 0) + b.sz * s * 0.06),
+          dn = Math.max(lh / 2, (m.actualBoundingBoxDescent || 0) + b.sz * s * 0.06);
+        out.push({ b: b, t: l, y: y + up }); y += up + dn;
+      });
     });
     return { items: out, h: y };
   }
@@ -579,11 +583,11 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
   function draw(it, sz) {
     var W = SIZES[sz][0], H = SIZES[sz][1], story = sz === "st";
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    var ctx = cv.getContext("2d");
+    var ctx = cv.getContext("2d"); ctx.textBaseline = "middle"; ctx.textAlign = "center";
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.globalAlpha = 0.34; ctx.drawImage(pattern(W, H), 0, 0); ctx.restore();
 
-    var M = 64, footH = story ? 460 : 196, padX = 64, padY = story ? 72 : 58;
+    var M = 64, footH = story ? 460 : 196, padX = 64, padY = story ? 76 : 64;
     var areaY = story ? 330 : 156, areaH = H - areaY - footH, cardX = M, cardW = W - 2 * M, maxW = cardW - 2 * padX;
     var F = fit(ctx, it.blocks, maxW, areaH - 2 * padY, story ? 1.5 : 1.3);
     // A story card hugs its text and sits in the middle; a square card fills its space.
