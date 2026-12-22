@@ -596,6 +596,11 @@ today();route();
       ctx.font = font(b, s);
       if ("letterSpacing" in ctx) ctx.letterSpacing = b.ls ? b.ls + "px" : "0px";
       var lines = wrap(ctx, b.t, maxW), lh = b.sz * s * b.lh;
+      if (lines.length > 1) { // even out the lines so the last one isn't a single word
+        var lo = maxW * 0.4, hi = maxW, n = lines.length;
+        for (var k = 0; k < 10; k++) { var m = (lo + hi) / 2; if (wrap(ctx, b.t, m).length > n) lo = m; else hi = m; }
+        lines = wrap(ctx, b.t, hi);
+      }
       y += (i ? b.gap * s : 0);
       lines.forEach(function (l) { out.push({ b: b, t: l, y: y + lh / 2 }); y += lh; });
     });
@@ -655,12 +660,16 @@ today();route();
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.globalAlpha = 0.34; ctx.drawImage(pattern(W, H), 0, 0); ctx.restore();
 
-    var M = 64, headY = story ? 300 : 104, cardY = story ? 360 : 156, footH = story ? 420 : 196;
-    var cardH = H - cardY - footH, cardX = M, cardW = W - 2 * M;
+    var M = 64, footH = story ? 460 : 196, padX = 64, padY = story ? 72 : 58;
+    var areaY = story ? 330 : 156, areaH = H - areaY - footH, cardX = M, cardW = W - 2 * M, maxW = cardW - 2 * padX;
+    var F = fit(ctx, it.blocks, maxW, areaH - 2 * padY, story ? 1.5 : 1.3);
+    // A story card hugs its text and sits in the middle; a square card fills its space.
+    var cardH = story ? Math.max(F.L.h + 2 * padY, 760) : areaH, cardY = story ? areaY + (areaH - cardH) / 2 : areaY;
+    var headY = cardY - 52, maxH = cardH - 2 * padY;
 
     // header label
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "ltr";
-    ctx.font = "600 25px " + SANS; if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
+    ctx.font = "600 " + (story ? 28 : 25) + "px " + SANS; if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
     ctx.fillStyle = C.sky; ctx.fillText(it.top.toUpperCase(), W / 2, headY, W - 2 * M);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
@@ -671,9 +680,6 @@ today();route();
     ctx.beginPath(); ctx.arc(W / 2, cardY, 26, 0, 7); ctx.fillStyle = C.bg; ctx.fill();
     dropAt(ctx, W / 2, cardY, 30, C.sage);
 
-    // content, fitted to the card
-    var padX = 64, padY = story ? 80 : 58, maxW = cardW - 2 * padX, maxH = cardH - 2 * padY;
-    var F = fit(ctx, it.blocks, maxW, maxH, story ? 1.25 : 1);
     var y0 = cardY + padY + (maxH - F.L.h) / 2;
     F.L.items.forEach(function (l) {
       if (l.rule) { var ry = y0 + l.y; ctx.strokeStyle = "rgba(143,176,138,.7)"; ctx.lineWidth = 2;
@@ -686,20 +692,20 @@ today();route();
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
     // footer: brand mark (left) and byline (right)
-    var fy = H - footH / 2 - (story ? 70 : 0), fx = M + 8;
-    ctx.direction = "ltr"; ctx.textAlign = "left";
-    dropAt(ctx, fx + 15, fy - 14, 34, C.sky);
-    ctx.font = "700 60px " + AR; ctx.fillStyle = C.ink; ctx.direction = "rtl"; ctx.textAlign = "left";
-    var nx = fx + 42, nw = ctx.measureText("طَلّ").width; ctx.fillText("طَلّ", nx, fy - 12);
+    var z = story ? 1.3 : 1, fy = story ? H - 300 : H - footH / 2, fx = M + 8;
+    ctx.direction = "ltr"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    dropAt(ctx, fx + 15 * z, fy - 14 * z, 34 * z, C.sky);
+    ctx.font = "700 " + 60 * z + "px " + AR; ctx.fillStyle = C.ink; ctx.direction = "rtl";
+    var nx = fx + 42 * z, nw = ctx.measureText("طَلّ").width; ctx.fillText("طَلّ", nx, fy - 12 * z);
     ctx.direction = "ltr";
-    ctx.font = "italic 600 30px " + SER; ctx.fillStyle = C.soft; ctx.fillText("Tall", nx + nw + 14, fy - 6);
-    ctx.font = "italic 600 26px " + SER; ctx.fillStyle = C.acc; ctx.fillText("A Little Drop of Faith.", fx, fy + 40);
+    ctx.font = "italic 600 " + 30 * z + "px " + SER; ctx.fillStyle = C.soft; ctx.fillText("Tall", nx + nw + 14 * z, fy - 6 * z);
+    ctx.font = "italic 600 " + 26 * z + "px " + SER; ctx.fillStyle = C.acc; ctx.fillText("A Little Drop of Faith.", fx, fy + 40 * z);
 
     var by = "Prepared by: Dr. Ahmed Taha";
-    ctx.font = "600 24px " + SANS; var bw = ctx.measureText(by).width, pw = bw + 72, ph = 52, px = W - M - 8 - pw, py = fy + 2 - ph / 2;
+    ctx.font = "600 " + 24 * z + "px " + SANS; var bw = ctx.measureText(by).width, pw = bw + 72 * z, ph = 52 * z, px = W - M - 8 - pw, py = fy + 2 * z - ph / 2;
     rr(ctx, px, py, pw, ph, ph / 2); ctx.strokeStyle = "rgba(143,176,138,.9)"; ctx.lineWidth = 2; ctx.stroke();
-    dropAt(ctx, px + 28, py + ph / 2, 20, C.sage);
-    ctx.fillStyle = C.ink; ctx.textBaseline = "middle"; ctx.fillText(by, px + 46, py + ph / 2 + 1);
+    dropAt(ctx, px + 28 * z, py + ph / 2, 20 * z, C.sage);
+    ctx.fillStyle = C.ink; ctx.fillText(by, px + 46 * z, py + ph / 2 + 1);
     return cv;
   }
 
