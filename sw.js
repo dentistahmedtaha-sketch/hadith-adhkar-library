@@ -1,5 +1,5 @@
 // Offline support for TALL (طَلّ), the teaching library.
-const VERSION = 'maktaba-v16';
+const VERSION = 'maktaba-v17';
 const CORE = [
   './', 'index.html', 'app.js', 'manifest.webmanifest',
   'hadith/', 'hadith/index.html', 'adhkar/', 'adhkar/index.html', 'sahaba/', 'sahaba/index.html', 'asma/', 'asma/index.html',
@@ -54,7 +54,7 @@ self.addEventListener('fetch', e => {
   // Everything else on this site: saved copy first.
   if (url.origin === self.location.origin) {
     // Pages fetched without navigating (rare) also check the server first.
-    if (req.destination === 'document' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+    if (req.destination === 'document' || req.destination === 'script' || url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('/')) {
       e.respondWith(fetch(req, { cache: 'no-cache' }).catch(() => caches.match(req)));
       return;
     }
