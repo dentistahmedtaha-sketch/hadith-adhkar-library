@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily adhkar and duas · طَلّ</title>
+<!-- tall-og:start -->
+<meta name="description" content="Short words of remembrance for every moment of the day, from the Quran and authentic hadith, each with its source and a short explanation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="طَلّ · Tall">
+<meta property="og:title" content="Daily adhkar and duas · طَلّ">
+<meta property="og:description" content="Short words of remembrance for every moment of the day, from the Quran and authentic hadith, each with its source and a short explanation.">
+<meta property="og:url" content="https://dentistahmedtaha-sketch.github.io/hadith-adhkar-library/adhkar/">
+<meta property="og:image" content="https://dentistahmedtaha-sketch.github.io/hadith-adhkar-library/og/og-adhkar.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Daily adhkar and duas · طَلّ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daily adhkar and duas · طَلّ">
+<meta name="twitter:description" content="Short words of remembrance for every moment of the day, from the Quran and authentic hadith, each with its source and a short explanation.">
+<meta name="twitter:image" content="https://dentistahmedtaha-sketch.github.io/hadith-adhkar-library/og/og-adhkar.png">
+<!-- tall-og:end -->
 <meta name="claude:search" content="A small library of short daily adhkar and duas for learners who don't speak Arabic. Each card shows the Arabic with full vowel marks, an easy transliteration, a simple English meaning, when to say it, and its source in the Quran or an authentic hadith. Grouped by moments of the day, with search and a practice mode that hides the meaning for memorization. Each card opens its own page with a short explanation, lessons and key words. Warm cream pages with terracotta, teal and gold, and a faint field of eight-pointed zellige stars.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -396,6 +413,366 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
   'Source':x.src.map(s=>s[0]+(s[2]?' ('+s[2]+')':'')).join(', '),'Link':x.src.map(s=>s[1]).join(' ')}))));
 }
 </script>
-<script src="../app.js?v=18"></script>
+<script src="../app.js?v=19"></script>
+<!-- tall-share:start -->
+<script>
+/* طَلّ share card: a "Share as image" button on every item page. Styling and sharing only; reads the page, changes no content. */
+(function () {
+  "use strict";
+  if (window.__tallShare) return; window.__tallShare = 1;
+
+  var SITE = "https://dentistahmedtaha-sketch.github.io/hadith-adhkar-library/";
+  var LIB = { h: "hadith/", d: "adhkar/", s: "sahaba/", n: "asma/" };
+  var KIND = { h: "Hadith", d: "Dhikr & dua", s: "Companions of the Prophet", n: "The Names of Allah" };
+  var C = { bg: "#F8F6EE", card: "#EDF1E6", ink: "#1E3A2E", soft: "rgba(30,58,46,.74)", line: "rgba(30,58,46,.13)",
+    acc: "#2F6B4F", sky: "#4F7F99", sage: "#8FB08A" };
+  var DROP = "M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z";
+  var AR = "Amiri", ARQ = "'Amiri Quran', Amiri", SER = "'Cormorant Garamond', Amiri, Georgia, serif", SANS = "'Source Sans 3', system-ui, sans-serif";
+  var SIZES = { sq: [1080, 1080], st: [1080, 1920] };
+
+  function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function own(el) { // the element's own text, without child elements (for "Topic · <span>Arabic</span>")
+    if (!el) return ""; var s = "";
+    for (var i = 0; i < el.childNodes.length; i++) if (el.childNodes[i].nodeType === 3) s += el.childNodes[i].textContent;
+    return s.replace(/\s+/g, " ").replace(/\s*·\s*$/, "").trim();
+  }
+  function hashKind() { var m = location.hash.match(/^#([hdsn])-(\d+)$/); return m ? { k: m[1], n: +m[2] } : null; }
+
+  // ---------- read the open page ----------
+  function readItem(h, art) {
+    var P = art.querySelector(".parab"); if (!P) return null;
+    var it = { k: h.k, n: h.n, top: KIND[h.k], blocks: [], title: "" };
+    var topic = own(art.querySelector(".ptopic"));
+    var B = it.blocks;
+    if (h.k === "h" || h.k === "d") {
+      if (h.k === "h") it.top = "Hadith" + (topic ? " · " + topic : "");
+      else it.top = txt(art.querySelector("h1")) || KIND.d;
+      var pls = P.querySelectorAll(".pl"), first = "";
+      for (var i = 0; i < pls.length; i++) {
+        var a = pls[i].querySelector(".ar"); if (!a) continue;
+        var lab = txt(pls[i].querySelector("small")), q = a.classList.contains("q"), at = a.textContent.replace(/\s+/g, " ").trim();
+        if (!first) first = at;
+        if (lab) B.push({ f: SANS, w: 600, sz: 22, lh: 1.3, c: C.sky, t: lab.toUpperCase(), ls: 2, gap: i ? 20 : 0 });
+        B.push({ f: q ? ARQ : AR, w: 400, sz: q ? 56 : 60, lh: q ? 1.95 : 1.8, c: C.ink, t: at, rtl: 1, gap: lab ? 2 : (i ? 18 : 0), main: 1 });
+        var ltr = txt(pls[i].querySelector(".tr"));
+        if (ltr) B.push({ f: SANS, w: 400, it: 1, sz: 27, lh: 1.35, c: C.sky, t: ltr, gap: 4, opt: 3 });
+      }
+      var tr = txt(P.querySelector(":scope > p.tr"));
+      if (tr) B.push({ f: SANS, w: 400, it: 1, sz: 28, lh: 1.35, c: C.sky, t: tr, gap: 14, opt: 3 });
+      var en = txt(P.querySelector(".pen"));
+      if (en) B.push({ f: SER, w: 600, sz: 40, lh: 1.28, c: C.ink, t: en, gap: 26 });
+      var refs = [].map.call(art.querySelectorAll(".psrc a"), txt).filter(Boolean).join(" · ");
+      if (art.querySelector(".ptop .ex")) refs += refs ? " (part of a longer hadith)" : "";
+      var by = "";
+      [].forEach.call(art.querySelectorAll(".psrc span"), function (s) { var t = txt(s); if (/^Narrated by /.test(t)) by = t; });
+      if (!refs) refs = txt(art.querySelector(".psrc .grade"));
+      B.push({ rule: 1, gap: 30 });
+      if (refs) B.push({ f: SANS, w: 600, sz: 26, lh: 1.3, c: C.acc, t: refs, gap: 22 });
+      if (by) B.push({ f: SANS, w: 400, sz: 23, lh: 1.3, c: C.soft, t: by, gap: 6, opt: 1 });
+      it.title = (en.length > 150 ? en.slice(0, 147).replace(/\s+\S*$/, "") + "…" : en) + (refs ? " (" + refs.split(" (")[0] + ")" : "");
+      it.file = (h.k === "h" ? "hadith-" : "dhikr-") + h.n;
+    } else {
+      var nm = P.querySelector(".nm"), ra = nm && nm.querySelector(".ra");
+      var nameAr = own(nm) || txt(nm), enName = h.k === "s" ? txt(art.querySelector("h1")) : txt(P.querySelector(".ntr"));
+      it.top = KIND[h.k] + (topic ? " · " + topic : "");
+      B.push({ f: AR, w: 700, sz: h.k === "n" ? 130 : 96, lh: 1.45, c: C.ink, t: nameAr, rtl: 1, main: 1 });
+      if (ra) B.push({ f: AR, w: 400, sz: 34, lh: 1.4, c: C.acc, t: txt(ra), rtl: 1, gap: 0 });
+      if (h.k === "s") {
+        if (enName) B.push({ f: SER, w: 600, sz: 52, lh: 1.15, c: C.ink, t: enName, gap: 10 });
+        var ta = txt(P.querySelector(".nta")); if (ta) B.push({ f: AR, w: 400, sz: 38, lh: 1.5, c: C.acc, t: ta, rtl: 1, gap: 8 });
+        var nt = txt(P.querySelector(".nt")); if (nt) B.push({ f: SANS, w: 600, sz: 27, lh: 1.3, c: C.sky, t: nt, gap: 4 });
+      } else {
+        if (enName) B.push({ f: SER, w: 600, it: 1, sz: 46, lh: 1.15, c: C.sky, t: enName, gap: 4 });
+        var mn = txt(P.querySelector(".nt")); if (mn) B.push({ f: SANS, w: 600, sz: 32, lh: 1.3, c: C.acc, t: mn, gap: 8 });
+      }
+      var pen = txt(P.querySelector(".pen")); if (pen) B.push({ f: SER, w: 600, sz: 36, lh: 1.28, c: C.ink, t: pen, gap: 24, opt: 1 });
+      var key = art.querySelector(".key");
+      if (key) {
+        var kar = key.querySelector(".kar"), ken = txt(key.querySelector(".ken")), ks = txt(key.querySelector(".ksrc a"));
+        B.push({ rule: 1, gap: 28, opt: 2, grp: "k" });
+        if (kar) B.push({ f: kar.classList.contains("q") ? ARQ : AR, w: 400, sz: 44, lh: 1.85, c: C.ink, t: kar.textContent.replace(/\s+/g, " ").trim(), rtl: 1, gap: 18, opt: 2, grp: "k" });
+        if (ken) B.push({ f: SER, w: 600, it: 1, sz: 32, lh: 1.25, c: C.soft, t: ken, gap: 8, opt: 2, grp: "k" });
+        if (ks) B.push({ f: SANS, w: 600, sz: 24, lh: 1.3, c: C.acc, t: ks, gap: 12, opt: 2, grp: "k" });
+      }
+      var sub = txt(P.querySelector(".nt"));
+      it.title = enName + (sub ? " · " + sub : "");
+      it.file = (h.k === "s" ? "companion-" : "name-") + h.n;
+    }
+    return it;
+  }
+
+  // ---------- drawing ----------
+  function font(b, s) { return (b.it ? "italic " : "") + b.w + " " + Math.round(b.sz * s) + "px " + b.f; }
+  function wrap(ctx, text, maxW) {
+    var words = text.split(" "), lines = [], cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var t = cur ? cur + " " + words[i] : words[i];
+      if (cur && ctx.measureText(t).width > maxW) { lines.push(cur); cur = words[i]; } else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function layout(ctx, blocks, s, maxW) {
+    var out = [], y = 0;
+    blocks.forEach(function (b, i) {
+      if (b.rule) { y += b.gap * s; out.push({ rule: 1, y: y }); return; }
+      ctx.font = font(b, s);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = b.ls ? b.ls + "px" : "0px";
+      var lines = wrap(ctx, b.t, maxW), lh = b.sz * s * b.lh;
+      y += (i ? b.gap * s : 0);
+      lines.forEach(function (l) { out.push({ b: b, t: l, y: y + lh / 2 }); y += lh; });
+    });
+    return { items: out, h: y };
+  }
+  function fit(ctx, blocks, maxW, maxH, smax) {
+    var list = blocks.slice(), MIN = 0.34;
+    for (;;) {
+      var best = null, lo = MIN, hi = smax, T = layout(ctx, list, smax, maxW);
+      if (T.h <= maxH) best = { s: smax, L: T };
+      else if ((T = layout(ctx, list, MIN, maxW)).h <= maxH) {
+        best = { s: MIN, L: T };
+        for (var k = 0; k < 14; k++) { var m = (lo + hi) / 2; T = layout(ctx, list, m, maxW); if (T.h <= maxH) { lo = m; best = { s: m, L: T }; } else hi = m; }
+      }
+      var hasOpt = list.some(function (b) { return b.opt; });
+      // Rather drop an optional line (transliteration, narrator, the quote) than shrink the main text too far.
+      if (best && (best.s >= 0.62 || !hasOpt)) return best;
+      if (!hasOpt) return { s: MIN, L: layout(ctx, list, MIN, maxW) };
+      list = drop(list);
+    }
+  }
+  function drop(list) {
+    var top = Math.max.apply(null, list.map(function (b) { return b.opt || 0; }));
+    return list.filter(function (b) { return (b.opt || 0) !== top; });
+  }
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+  function dropAt(ctx, cx, cy, size, fill, stroke) { // drop centred on (cx, cy), size = height
+    var p = new Path2D(DROP), k = size / 16;
+    ctx.save(); ctx.translate(cx - 8 * k, cy - 8.2 * k); ctx.scale(k, k);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(p); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.1; ctx.stroke(p); }
+    ctx.restore();
+  }
+  function pattern(W, H) {
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d"), t = 100;
+    for (var gy = 0; gy < H; gy += t) for (var gx = 0; gx < W; gx += t) {
+      dropAt(x, gx + t * 0.25, gy + t * 0.28, t * 0.17, null, C.sage);
+      dropAt(x, gx + t * 0.72, gy + t * 0.7, t * 0.12, null, C.sage);
+      x.beginPath(); x.arc(gx + t * 0.78, gy + t * 0.22, t * 0.025, 0, 7); x.strokeStyle = C.sage; x.stroke();
+    }
+    x.globalCompositeOperation = "destination-in";
+    var g = x.createRadialGradient(W, 0, 0, W, 0, Math.max(W, H) * 0.78);
+    g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    return c;
+  }
+
+  function draw(it, sz) {
+    var W = SIZES[sz][0], H = SIZES[sz][1], story = sz === "st";
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = 0.34; ctx.drawImage(pattern(W, H), 0, 0); ctx.restore();
+
+    var M = 64, headY = story ? 300 : 104, cardY = story ? 360 : 156, footH = story ? 420 : 196;
+    var cardH = H - cardY - footH, cardX = M, cardW = W - 2 * M;
+
+    // header label
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "ltr";
+    ctx.font = "600 25px " + SANS; if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
+    ctx.fillStyle = C.sky; ctx.fillText(it.top.toUpperCase(), W / 2, headY, W - 2 * M);
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+
+    // card
+    ctx.save(); ctx.shadowColor = "rgba(30,58,46,.16)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
+    rr(ctx, cardX, cardY, cardW, cardH, 40); ctx.fillStyle = C.card; ctx.fill(); ctx.restore();
+    rr(ctx, cardX, cardY, cardW, cardH, 40); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(W / 2, cardY, 26, 0, 7); ctx.fillStyle = C.bg; ctx.fill();
+    dropAt(ctx, W / 2, cardY, 30, C.sage);
+
+    // content, fitted to the card
+    var padX = 64, padY = story ? 80 : 58, maxW = cardW - 2 * padX, maxH = cardH - 2 * padY;
+    var F = fit(ctx, it.blocks, maxW, maxH, story ? 1.25 : 1);
+    var y0 = cardY + padY + (maxH - F.L.h) / 2;
+    F.L.items.forEach(function (l) {
+      if (l.rule) { var ry = y0 + l.y; ctx.strokeStyle = "rgba(143,176,138,.7)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 150, ry); ctx.lineTo(W / 2 - 22, ry); ctx.moveTo(W / 2 + 22, ry); ctx.lineTo(W / 2 + 150, ry); ctx.stroke();
+        dropAt(ctx, W / 2, ry, 18, C.sage); return; }
+      ctx.font = font(l.b, F.s); ctx.fillStyle = l.b.c; ctx.direction = l.b.rtl ? "rtl" : "ltr";
+      if ("letterSpacing" in ctx) ctx.letterSpacing = l.b.ls ? l.b.ls + "px" : "0px";
+      ctx.fillText(l.t, W / 2, y0 + l.y);
+    });
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+
+    // footer: brand mark (left) and byline (right)
+    var fy = H - footH / 2 - (story ? 70 : 0), fx = M + 8;
+    ctx.direction = "ltr"; ctx.textAlign = "left";
+    dropAt(ctx, fx + 15, fy - 14, 34, C.sky);
+    ctx.font = "700 60px " + AR; ctx.fillStyle = C.ink; ctx.direction = "rtl"; ctx.textAlign = "left";
+    var nx = fx + 42, nw = ctx.measureText("طَلّ").width; ctx.fillText("طَلّ", nx, fy - 12);
+    ctx.direction = "ltr";
+    ctx.font = "italic 600 30px " + SER; ctx.fillStyle = C.soft; ctx.fillText("Tall", nx + nw + 14, fy - 6);
+    ctx.font = "italic 600 26px " + SER; ctx.fillStyle = C.acc; ctx.fillText("A Little Drop of Faith.", fx, fy + 40);
+
+    var by = "Prepared by: Dr. Ahmed Taha";
+    ctx.font = "600 24px " + SANS; var bw = ctx.measureText(by).width, pw = bw + 72, ph = 52, px = W - M - 8 - pw, py = fy + 2 - ph / 2;
+    rr(ctx, px, py, pw, ph, ph / 2); ctx.strokeStyle = "rgba(143,176,138,.9)"; ctx.lineWidth = 2; ctx.stroke();
+    dropAt(ctx, px + 28, py + ph / 2, 20, C.sage);
+    ctx.fillStyle = C.ink; ctx.textBaseline = "middle"; ctx.fillText(by, px + 46, py + ph / 2 + 1);
+    return cv;
+  }
+
+  function fontsReady() {
+    var f = document.fonts; if (!f || !f.load) return Promise.resolve();
+    var ar = "بِسْمِ اللَّهِ طَلّ ﷺ";
+    return Promise.all([
+      f.load("400 60px Amiri", ar), f.load("700 60px Amiri", ar), f.load("400 56px 'Amiri Quran'", ar),
+      f.load("600 40px 'Cormorant Garamond'", "Aa"), f.load("italic 600 30px 'Cormorant Garamond'", "Aa"),
+      f.load("400 26px 'Source Sans 3'", "Aa"), f.load("600 26px 'Source Sans 3'", "Aa"), f.load("italic 400 26px 'Source Sans 3'", "Aa")
+    ]).catch(function () {}).then(function () { return f.ready; });
+  }
+  function toBlob(cv) {
+    return new Promise(function (res) {
+      if (cv.toBlob) cv.toBlob(function (b) { res(b); }, "image/png");
+      else { var d = atob(cv.toDataURL("image/png").split(",")[1]), a = new Uint8Array(d.length); for (var i = 0; i < d.length; i++) a[i] = d.charCodeAt(i); res(new Blob([a], { type: "image/png" })); }
+    });
+  }
+
+  // ---------- the dialog ----------
+  var css = document.createElement("style");
+  css.textContent =
+    ".tshare-row{display:flex;justify-content:center;margin:18px 0 0}" +
+    ".tshare-btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px 0 16px;border-radius:999px;border:0;cursor:pointer;" +
+    "background:light-dark(#2F6B4F,#9ED1AE);color:light-dark(#F8F6EE,#121C18);font:600 16px/1 'Source Sans 3',system-ui,sans-serif;box-shadow:0 8px 20px -12px #1E3A2E80}" +
+    ".tshare-btn:hover{background:light-dark(#1E3A2E,#B9E2C4)}.tshare-btn:focus-visible{outline:3px solid #9CC6DB;outline-offset:2px}.tshare-btn svg{width:18px;height:18px}" +
+    ".tshare-ov{position:fixed;inset:0;z-index:100;background:rgba(18,28,24,.55);display:grid;place-items:center;padding:16px;overscroll-behavior:contain}" +
+    ".tshare-box{background:light-dark(#F8F6EE,#121C18);color:light-dark(#1E3A2E,#E6EEE6);border-radius:24px;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;" +
+    "padding:16px 18px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);font:16px/1.45 'Source Sans 3',system-ui,sans-serif}" +
+    ".tshare-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}.tshare-head b{font:600 24px/1.1 'Cormorant Garamond',Georgia,serif;flex:1}" +
+    ".tshare-x{width:44px;height:44px;border-radius:999px;border:0;background:light-dark(#EDF1E6,#1C2924);color:inherit;font-size:24px;line-height:1;cursor:pointer}" +
+    ".tshare-sz{display:flex;gap:8px;margin:0 0 12px}.tshare-sz button{flex:1;min-height:42px;border-radius:999px;cursor:pointer;font:600 15px/1 'Source Sans 3',system-ui,sans-serif;" +
+    "border:1px solid light-dark(#1E3A2E33,#E6EEE633);background:transparent;color:inherit}" +
+    ".tshare-sz button[aria-pressed=true]{background:light-dark(#2F6B4F,#9ED1AE);color:light-dark(#F8F6EE,#121C18);border-color:transparent}" +
+    ".tshare-pv{display:grid;place-items:center;background:light-dark(#EDF1E6,#1C2924);border-radius:16px;padding:10px;min-height:200px}" +
+    ".tshare-pv img{display:block;max-width:100%;max-height:min(56dvh,520px);border-radius:8px;box-shadow:0 8px 24px -12px rgba(0,0,0,.4)}" +
+    ".tshare-pv .wait{font-size:15px;opacity:.7}" +
+    ".tshare-act{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.tshare-act button{flex:1 1 120px;min-height:46px;border-radius:999px;cursor:pointer;" +
+    "font:600 15px/1 'Source Sans 3',system-ui,sans-serif;border:1px solid light-dark(#1E3A2E33,#E6EEE633);background:light-dark(#EDF1E6,#1C2924);color:inherit}" +
+    ".tshare-act button.pri{background:light-dark(#2F6B4F,#9ED1AE);color:light-dark(#F8F6EE,#121C18);border-color:transparent}" +
+    ".tshare-act button:focus-visible,.tshare-sz button:focus-visible,.tshare-x:focus-visible{outline:3px solid #9CC6DB;outline-offset:2px}" +
+    ".tshare-msg{margin:10px 2px 0;font-size:14px;opacity:.8;min-height:1em}" +
+    "@media print{.tshare-row{display:none}}";
+  document.head.appendChild(css);
+
+  var ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="' + DROP + '"/></svg>';
+  var ov = null, cur = null, blobs = {}, size = "sq", lastFocus = null;
+
+  function canShareFiles(f) { try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [f] })); } catch (e) { return false; } }
+  function link() {
+    var h = hashKind(); if (!h) return SITE;
+    var onSite = /^https?:$/.test(location.protocol) && location.hostname.indexOf("github.io") > 0;
+    return onSite ? location.href.split("#")[0] + "#" + h.k + "-" + h.n : SITE + LIB[h.k] + "#" + h.k + "-" + h.n;
+  }
+  function msg(t) { if (ov) ov.querySelector(".tshare-msg").textContent = t || ""; }
+  function fileOf(b) { var n = "tall-" + cur.file + (size === "st" ? "-story" : "") + ".png"; try { return new File([b], n, { type: "image/png" }); } catch (e) { b.name = n; return b; } }
+
+  function render() {
+    var pv = ov.querySelector(".tshare-pv"), want = size;
+    ov.querySelectorAll(".tshare-sz button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.sz === size); });
+    if (blobs[size]) { show(); return; }
+    pv.innerHTML = '<span class="wait">Making the picture…</span>';
+    fontsReady().then(function () { return toBlob(draw(cur, want)); }).then(function (b) {
+      blobs[want] = b; if (size === want) show();
+    }).catch(function () { pv.innerHTML = '<span class="wait">Sorry, the picture could not be made on this device.</span>'; });
+  }
+  function show() {
+    var pv = ov.querySelector(".tshare-pv"), b = blobs[size], u = URL.createObjectURL(b);
+    pv.innerHTML = ""; var img = new Image(); img.src = u; img.alt = "Share picture: " + (cur.title || cur.top); pv.appendChild(img);
+    var f = fileOf(b), sh = ov.querySelector('[data-act="share"]');
+    sh.hidden = !canShareFiles(f);
+    ov.querySelector('[data-act="copy"]').hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+    msg(sh.hidden ? "Save the picture, then send it on WhatsApp or post it on Instagram. You can also long-press or right-click it." : "");
+  }
+  function save() {
+    var b = blobs[size]; if (!b) return;
+    var a = document.createElement("a"), u = URL.createObjectURL(b);
+    a.href = u; a.download = fileOf(b).name || "tall.png"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
+    msg("If nothing downloaded, long-press or right-click the picture and choose Save.");
+  }
+  function act(e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.classList.contains("tshare-x")) { close(); return; }
+    if (b.dataset.sz) { size = b.dataset.sz; render(); return; }
+    var a = b.dataset.act, bl = blobs[size]; if (!a || !bl) return;
+    if (a === "share") {
+      var f = fileOf(bl);
+      navigator.share({ files: [f], title: cur.title || "طَلّ", text: (cur.title ? cur.title + "\n" : "") + link() }).then(function () { msg(""); })
+        .catch(function (err) { if (err && err.name === "AbortError") return; save(); });
+    } else if (a === "save") save();
+    else if (a === "copy") {
+      navigator.clipboard.write([new ClipboardItem({ "image/png": bl })]).then(function () { msg("Picture copied. Paste it into WhatsApp or anywhere."); },
+        function () { msg("Copying isn't allowed here. Use Save image instead."); });
+    }
+  }
+  function key(e) {
+    if (!ov) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
+    if (e.key === "Tab") {
+      var f = [].filter.call(ov.querySelectorAll("button"), function (b) { return !b.hidden; });
+      if (!f.length) return; var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  }
+  function open() {
+    var h = hashKind(), page = document.getElementById("page"), art = page && page.querySelector("article");
+    if (!h || !art) return;
+    cur = readItem(h, art); if (!cur) return;
+    blobs = {}; size = "sq"; lastFocus = document.activeElement;
+    ov = document.createElement("div"); ov.className = "tshare-ov";
+    ov.innerHTML = '<div class="tshare-box" role="dialog" aria-modal="true" aria-label="Share as a picture">' +
+      '<div class="tshare-head"><b>Share as a picture</b><button class="tshare-x" type="button" aria-label="Close">×</button></div>' +
+      '<div class="tshare-sz" role="group" aria-label="Picture size"><button type="button" data-sz="sq" aria-pressed="true">Square · posts &amp; WhatsApp</button><button type="button" data-sz="st" aria-pressed="false">Story</button></div>' +
+      '<div class="tshare-pv"></div>' +
+      '<div class="tshare-act"><button type="button" class="pri" data-act="share" hidden>Share</button><button type="button" data-act="save">Save image</button><button type="button" data-act="copy" hidden>Copy image</button></div>' +
+      '<p class="tshare-msg" aria-live="polite"></p></div>';
+    ov.addEventListener("click", function (e) { if (e.target === ov) close(); else act(e); });
+    ["touchstart", "touchmove", "touchend", "wheel"].forEach(function (t) { ov.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+    document.body.appendChild(ov); document.documentElement.style.overflow = "hidden";
+    ov.querySelector(".tshare-x").focus();
+    render();
+  }
+  function close() {
+    if (!ov) return; ov.remove(); ov = null; document.documentElement.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  addEventListener("keydown", key, true);
+  addEventListener("hashchange", close);
+
+  // ---------- the button under each item ----------
+  function addButton() {
+    var page = document.getElementById("page"); if (!page) return;
+    var art = page.querySelector("article"), P = art && art.querySelector(".parab");
+    if (!P || !hashKind() || art.querySelector(".tshare-row")) return;
+    var row = document.createElement("div"); row.className = "tshare-row";
+    row.innerHTML = '<button type="button" class="tshare-btn">' + ICON + 'Share as a picture</button>';
+    row.firstChild.addEventListener("click", open);
+    var after = art.querySelector(".psrc") && (hashKind().k === "h" || hashKind().k === "d") ? art.querySelector(".psrc") : P;
+    after.insertAdjacentElement("afterend", row);
+  }
+  function start() {
+    var page = document.getElementById("page"); if (!page) return;
+    new MutationObserver(addButton).observe(page, { childList: true });
+    addButton();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+</script>
+<!-- tall-share:end -->
 </body>
 </html>
