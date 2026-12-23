@@ -939,7 +939,8 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
       },
       // each library card's title becomes the Arabic name already printed on that card
       scoped: [[".card h2", { "Short hadith": "أحاديث قصيرة", "Adhkar & duas": "أذكار وأدعية", "Companions": "مكتبة الصحابة", "Names of Allah": "أسماء الله الحسنى" }]],
-      css: "html[data-tall-lang=ar] .card p.ar{display:none}html[data-tall-lang=ar] h1.brand-ar{text-align:start}html[data-tall-lang=ar] .translit{unicode-bidi:normal}"
+      css: "html[data-tall-lang=ar] .card p.ar{display:none}html[data-tall-lang=ar] h1.brand-ar{text-align:start}" +
+        "html[data-tall-lang=ar] .translit,html[data-tall-lang=ar] .tagline{text-align:right}html[data-tall-lang=ar] .card .star{left:auto;right:24px}"
     },
     hadith: {
       words: {
@@ -1128,7 +1129,10 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
     ".tall-lang-btn.corner{position:absolute;top:14px;inset-inline-end:16px}" +
     ".pbar .tall-lang-btn{min-height:36px;padding:0 12px;font-size:14px}.pbar .tall-lang-btn[lang=ar]{font-size:16px}.pbar .pback+.tall-lang-btn{margin-inline-start:auto}" +
     "@media print{.tall-lang-btn{display:none}}" +
-    "html[data-tall-lang=ar] body *:not(svg,svg *,.pfoot,.pfoot *){unicode-bidi:plaintext}" +
+    // every line of text takes its direction from its own first letter, so English stays left to right and Arabic right to left;
+    // boxes that only hold other boxes keep the page direction
+    "html[data-tall-lang=ar] body :where(*:not(svg,svg *,.pfoot,.pfoot *,div,main,header,footer,section,article,nav,aside,form,ul,ol)," +
+    ".en,.tr,.note,.when,.src,.ar,.kar,.far,.nm,.nar,.empty,.hint,.har){unicode-bidi:plaintext}" +
     "html[data-tall-lang=ar] :is(h1,h2)[data-tall-tr]{font-family:Amiri,serif!important;letter-spacing:0}" +
     "html[data-tall-lang=ar] .today button{right:auto;left:14px}" +
     "html[data-tall-lang=ar] .copy{margin-left:0;margin-right:auto}" +
