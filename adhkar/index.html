@@ -870,5 +870,322 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',I.map(x=>({
 
 </script>
 <!-- tall-share:end -->
+<!-- tall-lang:start -->
+<script>
+/* طَلّ interface language: a small "العربية / English" button. It changes only the page's own words (buttons, labels,
+   headings, intros, notes) and the page direction. It never touches the hadith, ayat, adhkar, names, stories, translations,
+   explanations, sources or grades: those stay exactly as written. Source: /mnt/project-files/tall-brand/lang/lang.js */
+(function () {
+  "use strict";
+  if (window.__tallLang) return;
+  var PAGE = "adhkar", KEY = "tall-lang", root = document.documentElement;
+
+  // ---------- the interface words ----------
+  var COMMON = {
+    "Prepared by:": "إعداد:", "Dr. Ahmed Taha": "د. أحمد طه",
+    "Transliteration": "الكتابة الصوتية", "Another": "غيره", "All": "الكل",
+    "Explanation →": "الشرح ←", "Read the explanation →": "اقرأ الشرح ←",
+    "Copy": "نسخ", "Copied": "تم النسخ", "Can't copy here": "لا يمكن النسخ هنا", "Copy failed": "تعذّر النسخ",
+    "‹": "›", "›": "‹", "← Previous": "→ السابق", "Next →": "التالي ←",
+    "What it means": "المعنى", "Lessons": "الفوائد", "Words to know": "كلمات مهمة", "From the scholars": "من أقوال العلماء",
+    "Try this": "جرّب هذا", "The full hadith": "الحديث كاملًا",
+    "The card above shows a short part of this hadith. Full text from": "تعرض البطاقة في الأعلى جزءًا قصيرًا من هذا الحديث. النص الكامل من",
+    ", without the chain of narrators.": "، بدون سند الرواة.",
+    "This explanation is a short summary for students of the meaning given by the scholars of hadith and tafsir. Where a point comes from one scholar's book, the page names it. For rulings, ask your teacher.":
+      "هذا الشرح ملخّص قصير للطلاب لما ذكره علماء الحديث والتفسير في معناه. وإذا كانت نقطة مأخوذة من كتاب عالم بعينه، تذكر الصفحة اسمه. وفي الأحكام اسأل معلّمك.",
+    "Nothing matches that search.": "لا توجد نتائج لهذا البحث.",
+    "Think and talk": "فكّر وناقش",
+    "From the Quran and the Sunnah": "من القرآن والسنة",
+    // Home button (site) and share sheet
+    "Home": "الرئيسية", "Share": "مشاركة", "Portrait": "طولية", "Square": "مربعة", "Story": "ستوري",
+    "Picture": "الصورة", "Share picture": "مشاركة الصورة", "Save picture": "حفظ الصورة", "Copy picture": "نسخ الصورة",
+    "Text and link": "النص والرابط", "Share as text": "مشاركة كنص", "Copy text": "نسخ النص", "Copy link": "نسخ الرابط",
+    "Making the picture…": "جارٍ تجهيز الصورة…",
+    "Sorry, the picture could not be made on this device. You can still share or copy the text.": "عذرًا، تعذّر تجهيز الصورة على هذا الجهاز. ما زال بإمكانك مشاركة النص أو نسخه.",
+    "To send the picture, save it first, then add it in WhatsApp or Instagram. You can also long-press or right-click it.": "لإرسال الصورة احفظها أولًا، ثم أضفها في واتساب أو إنستغرام. ويمكنك أيضًا الضغط عليها مطوّلًا أو النقر عليها بالزر الأيمن.",
+    "To keep the picture, long-press or right-click it and save it.": "للاحتفاظ بالصورة اضغط عليها مطوّلًا أو انقر عليها بالزر الأيمن واحفظها.",
+    "Saved.": "تم الحفظ.", "Not saved.": "لم يتم الحفظ.",
+    "Saving isn't possible here. Long-press or right-click the picture to save it.": "الحفظ غير متاح هنا. اضغط على الصورة مطوّلًا أو انقر عليها بالزر الأيمن لحفظها.",
+    "If nothing downloaded, long-press or right-click the picture and choose Save.": "إذا لم يُحمَّل شيء، اضغط على الصورة مطوّلًا أو انقر عليها بالزر الأيمن واختر الحفظ.",
+    "Sharing the picture didn't work here, so I'm saving it instead.": "لم تنجح مشاركة الصورة هنا، لذلك ستُحفظ بدلًا من ذلك.",
+    "Picture copied. Paste it into WhatsApp or anywhere.": "تم نسخ الصورة. الصقها في واتساب أو في أي مكان.",
+    "Copying pictures isn't allowed here. Use Save picture instead.": "نسخ الصور غير مسموح هنا. استخدم «حفظ الصورة» بدلًا من ذلك.",
+    "Sharing isn't available here, so the text was copied instead.": "المشاركة غير متاحة هنا، لذلك نُسخ النص بدلًا منها.",
+    "Sharing isn't available here.": "المشاركة غير متاحة هنا.",
+    "This browser can't open a share menu, so the text was copied. Paste it anywhere.": "هذا المتصفح لا يفتح قائمة المشاركة، لذلك نُسخ النص. الصقه في أي مكان.",
+    "Couldn't copy here.": "تعذّر النسخ هنا.", "Text copied, with its source and link.": "تم نسخ النص مع مصدره ورابطه.",
+    // attributes
+    "@Search": "بحث", "@Arabic text size": "حجم الخط العربي", "@Smaller Arabic": "تصغير الخط العربي", "@Larger Arabic": "تكبير الخط العربي",
+    "@Previous": "السابق", "@Next": "التالي", "@Back to the library home": "الرجوع إلى الصفحة الرئيسية",
+    "@Share": "مشاركة", "@Close": "إغلاق", "@Picture size": "مقاس الصورة"
+  };
+  var PAGES = {
+    home: {
+      words: {
+        "Short, authentic texts and stories for students of Arabic and Islamic studies, each with its Arabic, transliteration, meaning and source.":
+          "نصوص وقصص قصيرة وصحيحة لطلاب اللغة العربية والدراسات الإسلامية، ومع كل نص أصله العربي وكتابته الصوتية ومعناه ومصدره.",
+        "From Sahih al-Bukhari and Sahih Muslim, with search and categories.": "من صحيح البخاري وصحيح مسلم، مع البحث والتصنيفات.",
+        "Open the hadith library →": "افتح مكتبة الأحاديث ←",
+        "For the moments of the day, from the Quran and the Sunnah, each with its grading and source.": "لأوقات اليوم، من القرآن والسنة، ومع كل ذكر درجته ومصدره.",
+        "Open adhkar and duas →": "افتح الأذكار والأدعية ←",
+        "Short true stories of the Sahaba for young learners, each with its ayah or hadith and source.": "قصص قصيرة وحقيقية عن الصحابة للمتعلمين الصغار، ومع كل قصة آيتها أو حديثها ومصدره.",
+        "Open the companions library →": "افتح مكتبة الصحابة ←",
+        "The beautiful names of Allah from the Quran and the Sunnah, each with its meaning, source and an example from daily life.": "أسماء الله الحسنى من القرآن والسنة، ومع كل اسم معناه ومصدره ومثال من الحياة اليومية.",
+        "Open the names library →": "افتح مكتبة الأسماء ←",
+        "Install on this computer": "ثبّته على هذا الجهاز",
+        "Works offline once opened. To add it to your desktop: Chrome or Edge, use “Install app” in the address bar. Safari on a Mac, use File → Add to Dock.":
+          "يعمل بدون إنترنت بعد أول فتح. لإضافته إلى سطح المكتب: في Chrome أو Edge استخدم “Install app” في شريط العنوان، وفي Safari على الماك اختر File → Add to Dock.",
+        "Sources are linked on every card: sunnah.com and quran.com.": "روابط المصادر موجودة على كل بطاقة: sunnah.com و quran.com."
+      },
+      // each library card's title becomes the Arabic name already printed on that card
+      scoped: [[".card h2", { "Short hadith": "أحاديث قصيرة", "Adhkar & duas": "أذكار وأدعية", "Companions": "مكتبة الصحابة", "Names of Allah": "أسماء الله الحسنى" }]],
+      css: "html[data-tall-lang=ar] .card p.ar{display:none}html[data-tall-lang=ar] h1.brand-ar{text-align:start}html[data-tall-lang=ar] .translit{unicode-bidi:normal}"
+    },
+    hadith: {
+      words: {
+        "Short sayings of the Prophet ﷺ from Sahih al-Bukhari and Sahih Muslim. The adhkar and duas now live in their own library. Each one is checked against its source, with the number so you can look it up. Tap any card to read its explanation.":
+          "أحاديث قصيرة من كلام النبي ﷺ من صحيح البخاري وصحيح مسلم. أما الأذكار والأدعية فلها الآن مكتبة خاصة بها. كل حديث مراجَع على مصدره، ومعه رقمه لتبحث عنه بنفسك. اضغط على أي بطاقة لتقرأ شرحها.",
+        "hadiths": "حديثًا", "books: Bukhari and Muslim": "كتابان: البخاري ومسلم", "Hadith of the day": "حديث اليوم",
+        "Practice: hide meaning": "تدريب: إخفاء المعنى",
+        "← All hadith": "→ كل الأحاديث", "← All adhkar and duas": "→ كل الأذكار والأدعية",
+        "How these were checked.": "كيف رُوجعت هذه النصوص.",
+        "Every Arabic text on this page was read on its source page at sunnah.com (Sahih al-Bukhari and Sahih Muslim) or quran.com on 18 and 22 December 2026, and the number shown is the number on that page. Nothing was added from other collections. Where al-Bukhari and Muslim use slightly different words, the card says whose wording it shows.":
+          "كل نص عربي في هذه الصفحة قُرئ في صفحة مصدره على sunnah.com (صحيح البخاري وصحيح مسلم) أو quran.com يومي 18 و22 ديسمبر 2026، والرقم المكتوب هو الرقم الموجود في تلك الصفحة. ولم يُضَف شيء من كتب أخرى. وحيث تختلف ألفاظ البخاري ومسلم قليلًا، تذكر البطاقة لفظَ مَن تعرضه.",
+        "Explanations.": "الشروح.",
+        "Tap any card to open its own page with a short explanation, the lessons in it and key words. These summarise the meaning given in the classical commentaries, such as Fath al-Bari by Ibn Hajar and al-Nawawi's commentary on Sahih Muslim. Where a point comes from a named scholar's book, the page says so.":
+          "اضغط على أي بطاقة لتفتح صفحتها الخاصة، وفيها شرح قصير وفوائده وكلمات مهمة. وهذه الشروح تلخّص المعنى الذي ذكرته كتب الشروح المعروفة، مثل فتح الباري لابن حجر وشرح النووي على صحيح مسلم. وإذا كانت نقطة مأخوذة من كتاب عالم بعينه، تذكر الصفحة ذلك.",
+        "Labels.": "العلامات.",
+        "\"Bukhari & Muslim\" means the hadith is in both books. \"Part of a longer hadith\" means the card shows one short line of it. The English meanings are simple explanations for learners, not word-for-word translations.":
+          "علامة \"Bukhari & Muslim\" تعني أن الحديث في الكتابين. وعلامة \"Part of a longer hadith\" تعني أن البطاقة تعرض سطرًا قصيرًا منه. والمعاني الإنجليزية شرح مبسّط للمتعلمين، وليست ترجمة حرفية.",
+        "@Search in English, Arabic or transliteration": "ابحث بالإنجليزية أو العربية أو الكتابة الصوتية"
+      },
+      title: ["Short hadith", "مكتبة الأحاديث القصيرة", ".ar-title"],
+      rules: [[/^Hadith (\d+)$/, "الحديث $1", "#page h1"]]
+    },
+    adhkar: {
+      words: {
+        "Short words of remembrance for every moment of the day. Each one comes from the Quran or an authentic hadith, with its source on the card. Tap a card to read its explanation.":
+          "كلمات قصيرة من الذكر لكل وقت من اليوم. كل ذكر منها من القرآن أو من حديث صحيح، ومصدره مكتوب على البطاقة. اضغط على بطاقة لتقرأ شرحها.",
+        "cards": "بطاقة", "moments": "وقتًا", "Quran, Bukhari and Muslim first": "القرآن والبخاري ومسلم أولًا",
+        "Practice mode": "وضع التدريب",
+        "Practice mode: read the Arabic, say the meaning, then tap the card to check.": "وضع التدريب: اقرأ النص العربي، وقل معناه، ثم اضغط على البطاقة لتتأكد.",
+        "← All adhkar": "→ كل الأذكار",
+        "How these were checked: every Arabic text was read on its source page (sunnah.com for hadith, quran.com for the Quran) in December 2026. Items from Sahih al-Bukhari and Sahih Muslim need no grading. Items from other books show their grade and who graded it.":
+          "كيف رُوجعت هذه النصوص: كل نص عربي قُرئ في صفحة مصدره (sunnah.com للأحاديث، و quran.com للقرآن) في ديسمبر 2026. وما كان من صحيح البخاري وصحيح مسلم لا يحتاج إلى ذكر درجته. وما كان من كتب أخرى تُذكر درجته ومن حكم عليه.",
+        "Each card opens its own page with a short explanation, lessons and key words. These summarise the meaning given in the classical commentaries, such as Fath al-Bari by Ibn Hajar and al-Nawawi's commentary on Sahih Muslim. Where a point comes from a named scholar's book, the page says so.":
+          "كل بطاقة تفتح صفحتها الخاصة، وفيها شرح قصير وفوائد وكلمات مهمة. وهذه الشروح تلخّص المعنى الذي ذكرته كتب الشروح المعروفة، مثل فتح الباري لابن حجر وشرح النووي على صحيح مسلم. وإذا كانت نقطة مأخوذة من كتاب عالم بعينه، تذكر الصفحة ذلك.",
+        "For Quran verses that open after another word in the verse (like \"wa qul\"), the card starts at the dua itself, so the first letter is read without the doubled sound it has mid-verse.":
+          "في الآيات التي يأتي فيها الدعاء بعد كلمة أخرى من الآية (مثل \"wa qul\")، تبدأ البطاقة من الدعاء نفسه، فيُقرأ أول حرف بدون التشديد الذي يكون له في وسط الآية.",
+        "@Search: sleep, food, rain, forgiveness": "ابحث بالإنجليزية: sleep، food، rain، forgiveness", "@Search adhkar": "ابحث في الأذكار"
+      },
+      title: ["Daily adhkar and duas", "أَذْكَارٌ وَأَدْعِيَةٌ قَصِيرَةٌ", ".har"]
+    },
+    sahaba: {
+      words: {
+        "Short true stories of the men and women who lived with the Prophet ﷺ, for young learners. Each page has the story, the ayah or hadith about them with its source, what we learn, and a question to talk about. Tap any card to read.":
+          "قصص قصيرة وحقيقية عن الرجال والنساء الذين عاشوا مع النبي ﷺ، للمتعلمين الصغار. في كل صفحة القصة، والآية أو الحديث الوارد فيهم مع مصدره، وما نتعلمه، وسؤال للنقاش. اضغط على أي بطاقة لتقرأ.",
+        "companions": "صحابيًا", "women companions": "صحابيات", "groups": "مجموعات", "Companion of the day": "صحابي اليوم",
+        "Read the story →": "اقرأ القصة ←", "The ten promised Paradise": "العشرة المبشرون بالجنة",
+        "No companion matches that search.": "لا يوجد صحابي يطابق هذا البحث.", "← All companions": "→ كل الصحابة",
+        "The story": "القصة", "From the Sunnah": "من السنة", "What we learn": "ماذا نتعلم", "Did you know?": "هل تعلم؟",
+        "Where this comes from": "مصادر هذه الصفحة",
+        "These stories are retold in simple words for children. The ayat and hadith are quoted from their sources, without the chain of narrators. Details marked “From the sira” come from the books of the Prophet’s ﷺ life and history, not from the Quran or the two Sahihs.":
+          "هذه القصص مَحكيّة بكلمات بسيطة للأطفال. والآيات والأحاديث منقولة من مصادرها بدون سند الرواة. والتفاصيل التي عليها علامة “From the sira” مأخوذة من كتب السيرة النبوية والتاريخ، لا من القرآن ولا من الصحيحين.",
+        "How this was checked.": "كيف رُوجع هذا.",
+        "Every Arabic ayah and hadith on these pages was read on its own page at quran.com or sunnah.com on 22 December 2026, and the number shown is the number on that page. Almost all of them are from the Quran, Sahih al-Bukhari and Sahih Muslim. Five come from other books and each shows its grade: Jami‘ at-Tirmidhi 3747 (sahih), 2516 (hasan) and 3331 (sahih), Sunan Abi Dawud 1522 (sahih, al-Albani) and Sunan Ibn Majah 150 (hasan).":
+          "كل آية وحديث بالعربية في هذه الصفحات قُرئ في صفحته على quran.com أو sunnah.com يوم 22 ديسمبر 2026، والرقم المكتوب هو الرقم الموجود في تلك الصفحة. وكلها تقريبًا من القرآن وصحيح البخاري وصحيح مسلم. وخمسة منها من كتب أخرى، ومع كل واحد درجته: جامع الترمذي 3747 (صحيح)، و2516 (حسن)، و3331 (صحيح)، وسنن أبي داود 1522 (صحيح، الألباني)، وسنن ابن ماجه 150 (حسن).",
+        "The stories.": "القصص.",
+        "Each story retells what those texts say, in simple English for children, and lists its sources at the end of the page. A few small details, such as a nickname or a person’s background, come from the books of sira and history, like Ibn Sa‘d’s at-Tabaqat, and are marked “From the sira” so you can tell them apart. No weak or made-up stories were used.":
+          "كل قصة تحكي ما تقوله تلك النصوص بإنجليزية بسيطة للأطفال، وتذكر مصادرها في آخر الصفحة. وبعض التفاصيل الصغيرة، مثل اللقب أو أصل الشخص، مأخوذة من كتب السيرة والتاريخ، مثل الطبقات لابن سعد، وعليها علامة “From the sira” لتميّزها. ولم تُستخدم أي قصة ضعيفة أو مكذوبة.",
+        "Labels.": "العلامات.",
+        "“Promised Paradise” marks the ten companions named together in the hadith of ‘Abd ar-Rahman ibn ‘Awf (at-Tirmidhi 3747). Nine of the ten have pages here; the tenth, Sa‘id ibn Zayd, does not have one yet. “Part of a longer hadith” means the box shows one line of it. The English is a simple meaning for learners, not a word-for-word translation.":
+          "علامة “Promised Paradise” تدل على العشرة الذين ذُكروا معًا في حديث عبد الرحمن بن عوف (الترمذي 3747). تسعة من العشرة لهم صفحات هنا، أما العاشر، سعيد بن زيد، فليست له صفحة بعد. وعلامة “Part of a longer hadith” تعني أن المربع يعرض سطرًا واحدًا منه. والإنجليزية معنى مبسّط للمتعلمين، وليست ترجمة حرفية.",
+        "@Search a name in English or Arabic": "ابحث عن اسم بالإنجليزية أو العربية"
+      },
+      title: ["Companions of the Prophet ﷺ", "مكتبة الصحابة رضي الله عنهم", ".ar-title"],
+      // the heading of this group already shows both languages; only the filter button changes
+      only: { "The ten promised Paradise": ".chips" }
+    },
+    asma: {
+      words: {
+        "Getting to know Allah through His names. Each page has the name, what it means, the ayah or hadith it comes from, an example from your own day, and a question to talk about. Tap any card to read.":
+          "نتعرّف على الله من خلال أسمائه. في كل صفحة الاسم، ومعناه، والآية أو الحديث الذي جاء فيه، ومثال من يومك، وسؤال للنقاش. اضغط على أي بطاقة لتقرأ.",
+        "names": "اسمًا", "from the Quran": "من القرآن", "groups": "مجموعات", "Name of the day": "اسم اليوم",
+        "Learn this name →": "تعرّف على هذا الاسم ←", "Where do these names come from?": "من أين جاءت هذه الأسماء؟",
+        "Every name here is in the Quran or a sahih hadith.": "كل اسم هنا وارد في القرآن أو في حديث صحيح.",
+        "Read about the names →": "اقرأ عن الأسماء ←", "From the Sunnah": "من السنة", "No name matches that search.": "لا يوجد اسم يطابق هذا البحث.",
+        "← All names": "→ كل الأسماء", "From the Quran": "من القرآن", "In my day": "في يومي", "What I can do": "ما الذي أستطيع فعله",
+        "Names in the same ayah or hadith": "أسماء في الآية أو الحديث نفسه", "About the names": "عن الأسماء", "Start →": "ابدأ ←",
+        "How this was checked.": "كيف رُوجع هذا.",
+        "Every Arabic ayah and hadith on these pages was read on its own page at quran.com or sunnah.com on 22 December 2026, and the number shown is the number on that page. Most ayat are shown in part, around the name, and are marked “Part of the ayah”. The English under each one is a simple meaning for learners, not a word-for-word translation.":
+          "كل آية وحديث بالعربية في هذه الصفحات قُرئ في صفحته على quran.com أو sunnah.com يوم 22 ديسمبر 2026، والرقم المكتوب هو الرقم الموجود في تلك الصفحة. ومعظم الآيات معروضة في جزء منها حول الاسم، وعليها علامة “Part of the ayah”. والإنجليزية تحت كل منها معنى مبسّط للمتعلمين، وليست ترجمة حرفية.",
+        "Which names.": "أي الأسماء.",
+        "70 names come from the Quran and 6 from Sahih al-Bukhari or Sahih Muslim (marked “From the Sunnah”). One extra du‘a is from Jami‘ at-Tirmidhi 3513 and shows its grade. The well-known sung list of 99 names was not used as a source; the page “About the names” explains why.":
+          "70 اسمًا من القرآن و6 من صحيح البخاري أو صحيح مسلم (وعليها علامة “From the Sunnah”). ودعاء إضافي واحد من جامع الترمذي 3513، ومعه درجته. ولم تُعتمد القائمة المشهورة المُنشَدة للأسماء التسعة والتسعين مصدرًا، وصفحة “عن الأسماء” تشرح السبب.",
+        "The explanations.": "الشروح.",
+        "The meanings and examples are written in simple English for children, following what the scholars of tafsir say about each name. They have not been checked line by line against a book of explanation, so please read them before class.":
+          "المعاني والأمثلة مكتوبة بإنجليزية بسيطة للأطفال، على ما قاله علماء التفسير في كل اسم. ولم تُراجَع سطرًا بسطر على كتاب شرح، فيُرجى قراءتها قبل الحصة.",
+        "@Search a name or meaning, in English or Arabic": "ابحث عن اسم أو معنى، بالإنجليزية أو العربية"
+      },
+      title: ["The Beautiful Names of Allah", "أسماء الله الحسنى", ".ar-title"],
+      // the "From the Quran" / "From the Sunnah" words are also source labels on the cards: only the headings and the filter change
+      only: { "From the Quran": "#page h2", "From the Sunnah": "#page h2, .chips" }
+    }
+  };
+  // Group names: each library already has an Arabic name for every group; the filter buttons use it.
+  var GROUPS = {"Waking and sleeping": "النَّوْمُ وَالِاسْتِيقَاظُ", "Eating": "الطَّعَامُ", "Home, mosque, greeting": "الْبَيْتُ وَالْمَسْجِدُ", "Bathroom and clothes": "الْخَلَاءُ وَاللِّبَاسُ", "Travel and going out": "السَّفَرُ", "Adhan and prayer": "الْأَذَانُ وَالصَّلَاةُ", "Morning and evening": "الصَّبَاحُ وَالْمَسَاءُ", "Any time": "فِي كُلِّ وَقْتٍ", "Moments in life": "مَوَاقِفُ", "Worry and hard times": "الْهَمُّ وَالْكَرْبُ", "Seeking Allah's protection": "الِاسْتِعَاذَةُ", "Short duas": "أَدْعِيَةٌ قَصِيرَةٌ"};
+  // Strings with a number or a link in them: [pattern, Arabic, where (optional)]
+  var RULES = [
+    [/^(\d+) of (\d+)$/, "$1 من $2", ".pnum"],
+    [/^Read more in: (.+)$/, "للاستزادة: $1", ".rm"],
+    [/^Saved (\d+) pictures\.$/, "تم حفظ $1 صور."],
+    [/^Saving (\d+) pictures\. If nothing downloaded, long-press or right-click the picture and choose Save\.$/, "جارٍ حفظ $1 صور. إذا لم يُحمَّل شيء، اضغط على الصورة مطوّلًا أو انقر عليها بالزر الأيمن واختر الحفظ."],
+    [/^This text is long, so it comes as (\d+) pictures, to keep every word readable\. Swipe to see them all\.$/, "هذا النص طويل، لذلك يأتي في $1 صور حتى تبقى كل كلمة واضحة. اسحب لترى الصور كلها."],
+    [/^Link copied\. It opens this exact page: (\S+)$/, "تم نسخ الرابط. يفتح هذه الصفحة نفسها: $1"],
+    [/^Couldn't copy here\. The link is: (\S+)$/, "تعذّر النسخ هنا. الرابط هو: $1"]
+  ];
+  var P = PAGES[PAGE] || { words: {} }, W = {}, k;
+  for (k in COMMON) W[k] = COMMON[k];
+  for (k in P.words) W[k] = P.words[k];
+  if (P.rules) RULES = P.rules.concat(RULES);
+  var SCOPED = (P.scoped || []).slice();
+  if (P.title) { var tm = {}; tm[P.title[0]] = P.title[1]; SCOPED.push(["#top h1, header h1", tm]); }
+  SCOPED.push([".chips, #chips, .card .top", GROUPS]);
+  if (PAGE === "asma") RULES.push([/^(\d+) · (.+)$/, function (m) { return GROUPS[m[2]] ? m[1] + " · " + GROUPS[m[2]] : null; }, ".card .top"]);
+
+  // Never translate inside these: the texts themselves, their sources and grades, and the brand.
+  var SKIP = "script,style,textarea,svg,[lang=ar]:not([data-tall-tr]),.tall-lang-btn,.tallmark,.translit,.tagline,.brand-ar," +
+    ".ar,.tr,.en,.note,.when,.n,.cnt,.src,.pen,.pm,.ls,.words,.word,.sch p,.try p,.full .far,.full .fen,.full .ffx,.pnote,.parab," +
+    ".psrc,.ksrc,.key,.meta span,.meta a:not(.more),.badge,.ex,.grade,.ptopic,.story,.srcs,.who,.ttl,h3,.nar,.nm,.nt,.ntr,.nta,.rel," +
+    ".pfoot b,.ln,.line,.foot .src,.today .ar,.today .en,.today .src";
+
+  function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+  function lookup(key, el, attr) {
+    if (!key) return null;
+    if (!attr) {
+      for (var i = 0; i < SCOPED.length; i++) if (SCOPED[i][1][key] && el.closest(SCOPED[i][0])) return SCOPED[i][1][key];
+      if (P.only && P.only[key]) return el.closest(P.only[key]) ? W[key] : null;
+    }
+    var t = W[(attr ? "@" : "") + key];
+    if (t != null) return t;
+    if (attr) return null;
+    for (var j = 0; j < RULES.length; j++) {
+      var r = RULES[j]; if (r[2] && !el.closest(r[2])) continue;
+      var m = key.match(r[0]); if (!m) continue;
+      var out = typeof r[1] === "function" ? r[1](m) : key.replace(r[0], r[1]);
+      if (out != null) return out;
+    }
+    return null;
+  }
+
+  var lang = "en", texts = new Map(), attrs = [], marked = new Set();
+  try { if (localStorage.getItem(KEY) === "ar") lang = "ar"; } catch (e) {}
+
+  function mark(el) { if (!el.hasAttribute("lang")) { el.setAttribute("lang", "ar"); el.setAttribute("data-tall-tr", ""); marked.add(el); } }
+  function doText(n) {
+    var p = n.parentElement; if (!p || p.closest(SKIP)) return;
+    var v = n.nodeValue, got = texts.get(n);
+    if (got && got[1] === v) return;
+    var t = lookup(norm(v), p, false); if (t == null) return;
+    var nv = v.match(/^\s*/)[0] + t + v.match(/\s*$/)[0];
+    texts.set(n, [v, nv]); n.nodeValue = nv; mark(p);
+  }
+  var ATTRS = ["placeholder", "aria-label", "title"];
+  function doAttrs(el) {
+    if (el.closest("[lang=ar]:not([data-tall-tr]),.tall-lang-btn")) return;
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i], v = el.getAttribute(a); if (!v) continue;
+      var t = lookup(norm(v), el, true); if (t == null) continue;
+      attrs.push([el, a, v, t]); el.setAttribute(a, t);
+    }
+  }
+  function apply(node) {
+    if (lang !== "ar" || !node) return;
+    if (node.nodeType === 3) { doText(node); return; }
+    if (node.nodeType !== 1) return;
+    if (node.matches && node.matches("[placeholder],[aria-label],[title]")) doAttrs(node);
+    var els = node.querySelectorAll ? node.querySelectorAll("[placeholder],[aria-label],[title]") : [];
+    for (var i = 0; i < els.length; i++) doAttrs(els[i]);
+    var w = document.createTreeWalker(node, 4), n;
+    while ((n = w.nextNode())) doText(n);
+  }
+  function restore() {
+    texts.forEach(function (x, n) { if (n.nodeValue === x[1]) n.nodeValue = x[0]; });
+    texts.clear();
+    attrs.forEach(function (x) { if (x[0].getAttribute(x[1]) === x[3]) x[0].setAttribute(x[1], x[2]); });
+    attrs = [];
+    marked.forEach(function (el) { el.removeAttribute("lang"); el.removeAttribute("data-tall-tr"); });
+    marked.clear();
+  }
+
+  // ---------- the look in Arabic: right to left, each paragraph keeps its own direction ----------
+  var css = document.createElement("style");
+  css.textContent =
+    ".tall-lang-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer;" +
+    "border:1px solid light-dark(#8FB08AAA,#8FB08A88);background:light-dark(#F8F6EEE6,#121C18E6);color:light-dark(#1E3A2E,#E6EEE6);font:600 15px/1 'Source Sans 3',system-ui,sans-serif;z-index:6;white-space:nowrap}" +
+    ".tall-lang-btn[lang=ar]{font:700 17px/1 Amiri,serif;padding-bottom:3px}" +
+    ".tall-lang-btn:hover{background:light-dark(#EDF1E6,#1C2924)}.tall-lang-btn:focus-visible{outline:3px solid #9CC6DB;outline-offset:2px}" +
+    ".tall-lang-btn.corner{position:absolute;top:14px;inset-inline-end:16px}" +
+    ".pbar .tall-lang-btn{min-height:36px;padding:0 12px;font-size:14px}.pbar .tall-lang-btn[lang=ar]{font-size:16px}.pbar .pback+.tall-lang-btn{margin-inline-start:auto}" +
+    "@media print{.tall-lang-btn{display:none}}" +
+    "html[data-tall-lang=ar] body *:not(svg,svg *,.pfoot,.pfoot *){unicode-bidi:plaintext}" +
+    "html[data-tall-lang=ar] :is(h1,h2)[data-tall-tr]{font-family:Amiri,serif!important;letter-spacing:0}" +
+    "html[data-tall-lang=ar] .today button{right:auto;left:14px}" +
+    "html[data-tall-lang=ar] .copy{margin-left:0;margin-right:auto}" +
+    "html[data-tall-lang=ar] .chip i{margin-left:0;margin-right:4px}" +
+    "html[data-tall-lang=ar] .size button+button{border-left:0;border-right:1px solid var(--line)}" +
+    (P.title && P.title[2] ? "html[data-tall-lang=ar] " + P.title[2] + "{display:none}" : "") + (P.css || "");
+  (document.head || root).appendChild(css);
+
+  // ---------- the button ----------
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "tall-lang-btn";
+  function label() {
+    if (lang === "ar") { btn.textContent = "English"; btn.setAttribute("lang", "en"); btn.setAttribute("aria-label", "Show the page in English"); btn.title = "English"; }
+    else { btn.textContent = "العربية"; btn.setAttribute("lang", "ar"); btn.setAttribute("aria-label", "عرض الصفحة بالعربية"); btn.title = "العربية"; }
+  }
+  function place() {
+    var page = document.getElementById("page"), bar = page && !page.hidden && page.querySelector(".pbar");
+    if (bar) {
+      if (btn.parentNode !== bar) { btn.classList.remove("corner"); bar.insertBefore(btn, bar.querySelector(".pnav")); }
+      return;
+    }
+    var host = document.querySelector("header#top, header.band, body > main");
+    if (host && btn.parentNode !== host) {
+      if (getComputedStyle(host).position === "static") host.style.position = "relative";
+      btn.classList.add("corner"); host.appendChild(btn);
+    }
+  }
+  function set(l) {
+    lang = l; try { localStorage.setItem(KEY, l); } catch (e) {}
+    root.setAttribute("data-tall-lang", l);
+    if (l === "ar") { root.setAttribute("dir", "rtl"); apply(document.body); } else { root.removeAttribute("dir"); restore(); }
+    label();
+  }
+  btn.addEventListener("click", function () { set(lang === "ar" ? "en" : "ar"); btn.focus(); });
+
+  var busy = false;
+  var mo = new MutationObserver(function (muts) {
+    if (busy) return; busy = true;
+    try {
+      place();
+      if (lang === "ar") for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.type === "characterData") { doText(m.target); continue; }
+        for (var j = 0; j < m.addedNodes.length; j++) apply(m.addedNodes[j]);
+      }
+    } finally { busy = false; }
+  });
+  window.__tallLang = { get: function () { return lang; }, set: set };
+  function start() {
+    label(); place(); set(lang);
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (lang === "ar") { root.setAttribute("data-tall-lang", "ar"); root.setAttribute("dir", "rtl"); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+</script>
+<!-- tall-lang:end -->
 </body>
 </html>

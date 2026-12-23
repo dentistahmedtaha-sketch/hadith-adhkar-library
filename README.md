@@ -37,6 +37,10 @@ The site needs to be live on GitHub Pages first (the address looks like `https:/
 
 After the first visit it works offline. When the files here change, it picks up the new version the next time it opens online.
 
+## Language button
+
+Every page has a small **العربية / English** button (top corner, and in the top bar of an item page). It switches only the page's own words (buttons, labels, headings, intros, notes) and turns the page right to left. The hadith, ayat, adhkar, names, stories, translations, explanations, sources and grades are never changed. The choice is remembered. The script is the block between `<!-- tall-lang:start -->` and `<!-- tall-lang:end -->` in each page.
+
 ## What's in the repo
 
 | Path | What it is |
