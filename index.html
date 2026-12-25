@@ -124,7 +124,7 @@ h1.brand-ar{font-family:Amiri,serif!important;font-weight:700;font-size:clamp(64
   </div>
 </main>
 <footer>Sources are linked on every card: sunnah.com and quran.com.</footer>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 <!-- tall-lang:start -->
 <script>
 /* طَلّ interface language: a small "العربية / English" button. It changes only the page's own words (buttons, labels,
@@ -420,6 +420,8 @@ h1.brand-ar{font-family:Amiri,serif!important;font-weight:700;font-size:clamp(64
     root.setAttribute("data-tall-lang", l);
     if (l === "ar") { root.setAttribute("dir", "rtl"); apply(document.body); } else { root.removeAttribute("dir"); restore(); }
     label();
+    try { window.dispatchEvent(new CustomEvent("tall:lang", { detail: l })); } catch (e) {}
+    if (l === "ar") apply(document.body); // the page may have redrawn its content for the new language
   }
   btn.addEventListener("click", function () { set(lang === "ar" ? "en" : "ar"); btn.focus(); });
 

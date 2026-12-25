@@ -1,7 +1,7 @@
 // Offline support for طَلّ (Tall), the teaching library.
-const VERSION = 'maktaba-v31';
+const VERSION = 'maktaba-v32';
 const CORE = [
-  './', 'index.html', 'app.js?v=19', 'manifest.webmanifest',
+  './', 'index.html', 'app.js?v=20', 'manifest.webmanifest',
   'hadith/', 'hadith/index.html', 'adhkar/', 'adhkar/index.html', 'sahaba/', 'sahaba/index.html', 'asma/', 'asma/index.html',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png',
   'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-48.png'

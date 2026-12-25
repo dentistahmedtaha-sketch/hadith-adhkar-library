@@ -39,7 +39,7 @@ After the first visit it works offline. When the files here change, it picks up 
 
 ## Language button
 
-Every page has a small **العربية / English** button (top corner, and in the top bar of an item page). It switches only the page's own words (buttons, labels, headings, intros, notes) and turns the page right to left. The hadith, ayat, adhkar, names, stories, translations, explanations, sources and grades are never changed. The choice is remembered. The script is the block between `<!-- tall-lang:start -->` and `<!-- tall-lang:end -->` in each page.
+Every page has a small **العربية / English** button (top corner, and in the top bar of an item page). In Arabic it turns the page right to left and shows the whole library in Arabic: the page's own words, and the content too. The hadith, ayat and adhkar always appear in their original Arabic wording from the source, never translated back. Titles, notes, explanations, the companions' stories, the meanings of the names, sources and grades have their own Arabic versions, written from the English and marked «في انتظار مراجعة د. أحمد طه» until Dr. Ahmed Taha has reviewed them. In English everything stays exactly as before. Share pictures follow the chosen language. The choice is remembered. The interface script is the block between `<!-- tall-lang:start -->` and `<!-- tall-lang:end -->` in each page; the Arabic content sits in each library's own script (`XA`, `DA`, `SA`, `AA`).
 
 ## What's in the repo
 
