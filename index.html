@@ -76,10 +76,113 @@ h1{font-weight:600}h2,h3{font-weight:600}
 .tallmark svg{width:16px;height:16px;flex:none}
 h1.brand-ar{font-family:Amiri,serif!important;font-weight:700;font-size:clamp(64px,10vw,96px);line-height:1.5;letter-spacing:0;margin:6px 0 0;text-align:left;color:var(--ink)}
 .translit{margin:-6px 0 12px 4px;font:italic 500 clamp(18px,2.4vw,22px)/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:var(--soft)}
+
+/* طَلّ alive: sky by time of day, the dew drop, the day card, a colour and icon for each library */
+:root{--c-h:light-dark(#2F6B4F,#9ED1AE);--c-d:light-dark(#3E6E89,#9CC6DB);--c-s:light-dark(#52713A,#BBD39C);--c-a:light-dark(#86662A,#E3C88E)}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity 2s;
+ --s1:light-dark(#D6EAF2,#1C3A45);--s2:light-dark(#EEF3E2,#1B3227);
+ background:radial-gradient(120% 75% at 88% -12%,var(--s1),transparent 62%),radial-gradient(90% 60% at 4% -8%,var(--s2),transparent 60%)}
+html[data-sky=dawn] .sky{--s1:light-dark(#F5D9C6,#4A3330);--s2:light-dark(#D4E6EE,#1E3442)}
+html[data-sky=dusk] .sky{--s1:light-dark(#F0DDB4,#4A3A22);--s2:light-dark(#EBD3CB,#3A2A2C)}
+html[data-sky=night] .sky{--s1:light-dark(#CFD8EB,#10263A);--s2:light-dark(#DDE4EE,#151E33)}
+.sky::after{content:"";position:absolute;inset:0 0 auto 0;height:70vh;opacity:0;transition:opacity 2s;
+ background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 28% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 47% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 63% 12%,#fff,transparent),radial-gradient(1.6px 1.6px at 78% 30%,#fff,transparent),radial-gradient(1.1px 1.1px at 90% 10%,#fff,transparent),radial-gradient(1.3px 1.3px at 36% 34%,#fff,transparent),radial-gradient(1.2px 1.2px at 6% 40%,#fff,transparent)}
+@media (prefers-color-scheme:dark){html[data-sky=night] .sky::after{opacity:.5}}
+@media (prefers-color-scheme:dark) and (prefers-reduced-motion:no-preference){html[data-sky=night] .sky::after{animation:tall-tw 6s ease-in-out infinite alternate}}
+@keyframes tall-tw{from{opacity:.25}to{opacity:.6}}
+
+.scene{position:absolute;top:64px;inset-inline-end:6px;width:clamp(140px,32vw,236px);aspect-ratio:200/230;padding:0;border:0;background:none;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;z-index:1;color:inherit}
+.scene:focus-visible{outline:3px solid #9CC6DB;outline-offset:4px;border-radius:24px}
+.scene svg{width:100%;height:100%;display:block;overflow:visible}
+html[dir=rtl] .scene svg{transform:scaleX(-1)}
+.scene .leaf{fill:light-dark(#8FB08A,#5F8A63)}.scene .vein{fill:none;stroke:light-dark(#F8F6EE,#1C2924);stroke-width:1.4;opacity:.55;stroke-linecap:round}
+.scene .drop{fill:light-dark(#9CC6DB,#7FB3CC)}.scene .shine{fill:#fff;opacity:.75}
+.scene .pool{fill:none;stroke:light-dark(#4F7F99,#9CC6DB);stroke-width:1.3;opacity:.28}
+.scene .rp{fill:none;stroke:light-dark(#4F7F99,#9CC6DB);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.scene .dd{transform-box:fill-box;transform-origin:50% 0}
+.scene .fall{transform-box:view-box}
+@media (prefers-reduced-motion:no-preference){
+ .scene .dd{animation:tall-grow 7s cubic-bezier(.4,0,.2,1) infinite}
+ .scene .fall{animation:tall-fall 7s cubic-bezier(.55,0,.85,.35) infinite}
+ .scene .r1{animation:tall-rp 7s ease-out infinite}.scene .r2{animation:tall-rp2 7s ease-out infinite}
+ .scene .tap{animation:tall-tap 1.4s ease-out forwards}
+ .scene:active .leaf-g{transform:rotate(-2deg)}
+ .scene .leaf-g{transform-box:view-box;transform-origin:196px 6px;transition:transform .4s}
+}
+@keyframes tall-grow{0%{transform:scale(.15);opacity:0}8%{opacity:1}56%{transform:scale(1)}64%{transform:scale(.94,1.1)}70%{transform:scale(.92,1.14);opacity:1}70.5%,100%{transform:scale(.92,1.14);opacity:0}}
+@keyframes tall-fall{0%,64%{transform:none}70%{transform:translateY(86px)}100%{transform:translateY(86px)}}
+@keyframes tall-rp{0%,69%{opacity:0;transform:scale(.15)}71%{opacity:.75}95%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes tall-rp2{0%,72%{opacity:0;transform:scale(.1)}75%{opacity:.55}100%{opacity:0;transform:scale(1.25)}}
+@keyframes tall-tap{0%{opacity:.8;transform:scale(.1)}100%{opacity:0;transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.scene .rp.r1{opacity:.35;transform:scale(.9)}}
+
+.day{position:relative;margin:44px 0 6px;padding:30px 24px 24px;border-radius:24px;border:1px solid var(--line);
+ background:var(--card);box-shadow:0 1px 0 light-dark(#1E3A2E0d,#0000),0 10px 28px -18px light-dark(#1E3A2E40,#00000080);--k:var(--c-h)}
+.day[data-k=d]{--k:var(--c-d)}
+.day::before{content:"";position:absolute;top:-13px;left:50%;width:26px;height:26px;margin-left:-13px;background:var(--k);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z'/%3E%3C/svg%3E") center/contain no-repeat;transition:background .3s}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:18px}
+.ddate{font-size:15px;color:var(--soft)}
+.ddate[lang=ar]{font:17px/1.4 Amiri,serif}
+.dtabs{display:inline-flex;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.dtabs button{font:600 15px/1 'Source Sans 3',system-ui,sans-serif;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--soft);cursor:pointer;transition:background .25s,color .25s}
+.dtabs button[lang=ar]{font:700 17px/1 Amiri,serif;padding-bottom:3px}
+.dtabs button[aria-selected=true]{background:var(--k);color:light-dark(#F8F6EE,#121C18)}
+.dtabs button:focus-visible{outline:3px solid #9CC6DB;outline-offset:2px}
+.dbody{text-align:center;transition:opacity .25s}
+.dbody.fade{opacity:0}
+.dbody .when{display:inline-block;margin:0 0 6px;font-weight:600;color:var(--k);font-size:16px}
+.dbody .when[lang=ar]{font:700 19px/1.5 Amiri,serif}
+.dbody .ln small{display:block;font-size:14px;color:var(--soft);margin-top:8px}
+.dbody .ln small[lang=ar]{font:16px/1.5 Amiri,serif}
+.dbody .ar{font-size:clamp(26px,4.2vw,36px);line-height:1.85;color:var(--ink);margin:4px auto 6px;max-width:30em;text-align:center}
+.dbody .tr{font-style:italic;color:var(--soft);font-size:16px;margin:0 auto 4px;max-width:40em}
+.dbody .en{margin:10px auto 8px;max-width:36em;font-size:18px}
+.dbody .src{font-size:14px;color:var(--soft);margin-top:10px}
+.dbody .src[lang=ar]{font:16px/1.6 Amiri,serif}
+.dmore{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;color:var(--k);text-decoration:none}
+.dmore[lang=ar]{font:700 18px/1 Amiri,serif}
+.dmore:hover{text-decoration:underline}
+
+.card{--c:var(--c-h);padding-top:36px;
+ background:radial-gradient(130% 90% at 100% 0,light-dark(color-mix(in srgb,var(--c) 13%,transparent),color-mix(in srgb,var(--c) 10%,transparent)),transparent 58%),var(--card)}
+.card[data-l=adhkar]{--c:var(--c-d)}.card[data-l=sahaba]{--c:var(--c-s)}.card[data-l=asma]{--c:var(--c-a)}
+.card:hover,.card:focus-visible{border-color:var(--c)}
+.card .ico{position:absolute;top:-20px;left:22px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+ background:var(--c);color:light-dark(#F8F6EE,#121C18);box-shadow:0 6px 16px -8px light-dark(#1E3A2E99,#000);transition:transform .3s}
+.card .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .ico{transform:translateY(-3px) rotate(-6deg)}
+.card .ar,.card .go{color:var(--c)}
+.grid{row-gap:34px;margin-top:44px}
+html[data-tall-lang=ar] .card .ico{left:auto;right:22px}
+html[data-tall-lang=ar] .card{background:radial-gradient(130% 90% at 0 0,light-dark(color-mix(in srgb,var(--c) 13%,transparent),color-mix(in srgb,var(--c) 10%,transparent)),transparent 58%),var(--card)}
+@media (prefers-reduced-motion:reduce){.card .ico,.dbody,.dtabs button{transition:none}.card:hover .ico{transform:none}}
+@media print{.sky,.scene{display:none}}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
 <main>
+  <button class="scene" id="scene" type="button" aria-label="A drop of dew. Tap it.">
+    <svg viewBox="0 0 200 230" aria-hidden="true">
+      <ellipse class="pool" cx="98" cy="206" rx="70" ry="9"/>
+      <ellipse class="pool" cx="98" cy="206" rx="40" ry="5"/>
+      <ellipse class="rp r1" cx="98" cy="206" rx="56" ry="8"/>
+      <ellipse class="rp r2" cx="98" cy="206" rx="34" ry="5"/>
+      <g id="taps"></g>
+      <g class="leaf-g">
+        <path class="leaf" d="M198 4C176 8 140 22 118 44c-14 14-20 30-21 48 16-4 32-12 46-26 22-22 38-44 55-62z"/>
+        <path class="vein" d="M190 12C160 34 130 60 100 89"/>
+        <path class="vein" d="M150 38c-2 8-1 15 2 21M132 54c-4 4-6 10-5 17"/>
+      </g>
+      <g class="fall"><g class="dd">
+        <path class="drop" d="M98 88c0 0-10 12-10 20a10 10 0 0 0 20 0c0-8-10-20-10-20z"/>
+        <ellipse class="shine" cx="94.5" cy="106" rx="2.2" ry="3.6" transform="rotate(20 94.5 106)"/>
+      </g></g>
+    </svg>
+  </button>
   <img class="mark" src="icons/icon-192.png" alt="" width="56" height="56">
   <h1 class="ar brand-ar" lang="ar">طَلّ</h1>
   <p class="translit">Tall</p>
@@ -87,30 +190,35 @@ h1.brand-ar{font-family:Amiri,serif!important;font-weight:700;font-size:clamp(64
   <p class="lead">Short, authentic texts and stories for students of Arabic and Islamic studies, each with its Arabic, transliteration, meaning and source.</p>
 <p class="byline" style="display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;padding:6px 16px 6px 12px;border-radius:999px;border:1px solid #8FB08A99;font:15px/1.3 'Source Sans 3',system-ui,sans-serif;color:inherit"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><g fill="#8FB08A"><path d="M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z"/></g></svg><span>Prepared by: <b>Dr. Ahmed Taha</b></span></p>
 
+  <section class="day" id="day" hidden aria-labelledby="dayh"><h2 id="dayh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Of the day</h2>
+    <div class="dhead"><span class="ddate" id="ddate"></span><div class="dtabs" role="tablist" id="dtabs"></div></div>
+    <div class="dbody" id="dbody"></div>
+  </section>
+
   <div class="grid">
-    <a class="card" href="hadith/">
-      <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><g fill="#8FB08A"><path d="M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z"/></g></svg>
+    <a class="card" data-l="hadith" href="hadith/">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.6C9.8 5 6.8 4.4 3.4 4.8v13.4c3.4-.4 6.4.2 8.6 1.8 2.2-1.6 5.2-2.2 8.6-1.8V4.8C17.2 4.4 14.2 5 12 6.6z"/><path d="M12 6.6V20"/><path d="M6 8.6c1.4-.1 2.7.1 3.8.6M6 11.6c1.4-.1 2.7.1 3.8.6M14.2 9.2c1.1-.5 2.4-.7 3.8-.6M14.2 12.2c1.1-.5 2.4-.7 3.8-.6"/></svg></span>
       <h2>Short hadith</h2>
       <p class="ar" lang="ar">أحاديث قصيرة</p>
       <p>From Sahih al-Bukhari and Sahih Muslim, with search and categories.</p>
       <span class="go">Open the hadith library →</span>
     </a>
-    <a class="card" href="adhkar/">
-      <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><g fill="#8FB08A"><path d="M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z"/></g></svg>
+    <a class="card" data-l="adhkar" href="adhkar/">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="3.6" r="1.25"/><circle cx="16.6" cy="5.1" r="1.25"/><circle cx="18.6" cy="9.4" r="1.25"/><circle cx="17" cy="13.7" r="1.25"/><circle cx="7" cy="13.7" r="1.25"/><circle cx="5.4" cy="9.4" r="1.25"/><circle cx="7.4" cy="5.1" r="1.25"/><path d="M8.6 15.4c1 .7 2.2 1 3.4 1s2.4-.3 3.4-1"/><path d="M12 16.4v2.4"/><path d="M12 18.8l-2 2.6M12 18.8v3M12 18.8l2 2.6"/></svg></span>
       <h2>Adhkar &amp; duas</h2>
       <p class="ar" lang="ar">أذكار وأدعية</p>
       <p>For the moments of the day, from the Quran and the Sunnah, each with its grading and source.</p>
       <span class="go">Open adhkar and duas →</span>
     </a>
-    <a class="card" href="sahaba/">
-      <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><g fill="#8FB08A"><path d="M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z"/></g></svg>
+    <a class="card" data-l="sahaba" href="sahaba/">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.4 21.2c.5-3.6.4-7.6-.6-11.4"/><path d="M11.8 9.8C10.4 6.8 7.2 5.6 3.6 6.6c3 .2 5.4 1.4 8.2 3.2z"/><path d="M11.8 9.8c.6-3.4 3.4-5.6 7.2-5.2-2.8.9-4.9 2.6-7.2 5.2z"/><path d="M11.8 9.8c2.8-1.4 6.2-.6 8.4 2.2-2.8-1-5.4-1.4-8.4-2.2z"/><path d="M11.8 9.8c-2.6-.6-5.6.6-7.4 3.4 2.6-1.4 5-2.2 7.4-3.4z"/><path d="M8.4 21.2h8"/></svg></span>
       <h2>Companions</h2>
       <p class="ar" lang="ar">مكتبة الصحابة</p>
       <p>Short true stories of the Sahaba for young learners, each with its ayah or hadith and source.</p>
       <span class="go">Open the companions library →</span>
     </a>
-    <a class="card" href="asma/">
-      <svg class="star" viewBox="0 0 16 16" aria-hidden="true"><g fill="#8FB08A"><path d="M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z"/></g></svg>
+    <a class="card" data-l="asma" href="asma/">
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.4v2.2"/><path d="M9.2 6.4c.6-1.2 1.6-1.8 2.8-1.8s2.2.6 2.8 1.8z"/><path d="M8.4 6.4h7.2l1.4 3.2-1.4 8.4H8.4L7 9.6z"/><path d="M8 18h8l-1 2.2H9z"/><path d="M12 10.2c0 0-1.8 2.1-1.8 3.3a1.8 1.8 0 0 0 3.6 0c0-1.2-1.8-3.3-1.8-3.3z"/></svg></span>
       <h2>Names of Allah</h2>
       <p class="ar" lang="ar">أسماء الله الحسنى</p>
       <p>The beautiful names of Allah from the Quran and the Sunnah, each with its meaning, source and an example from daily life.</p>
@@ -124,7 +232,69 @@ h1.brand-ar{font-family:Amiri,serif!important;font-weight:700;font-size:clamp(64
   </div>
 </main>
 <footer>Sources are linked on every card: sunnah.com and quran.com.</footer>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
+<script>
+/* طَلّ alive, home page only: the sky follows the time of day, the dew drop answers a tap, and the day card.
+   The day card shows one hadith and one dhikr exactly as their libraries show them (today.json is built from
+   the two library pages by build/extract_day.js; nothing in it is written by hand). */
+{
+const root=document.documentElement, $=id=>document.getElementById(id);
+const LIBX="";  /* the preview copy sets this to "index.html" */
+const isAr=()=>root.getAttribute("data-tall-lang")==="ar";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---- sky ----
+function sky(){const h=new Date().getHours()+new Date().getMinutes()/60;
+  root.setAttribute("data-sky",h>=4.5&&h<7?"dawn":h>=7&&h<16?"day":h>=16&&h<19?"dusk":"night")}
+sky();setInterval(sky,5*60e3);
+
+// ---- dew drop: a tap sends a ripple across the water ----
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("scene").addEventListener("click",()=>{
+  if(still)return;
+  const g=$("taps"),e=document.createElementNS("http://www.w3.org/2000/svg","ellipse");
+  e.setAttribute("class","rp tap");e.setAttribute("cx","98");e.setAttribute("cy","206");e.setAttribute("rx","60");e.setAttribute("ry","8.5");
+  e.addEventListener("animationend",()=>e.remove());g.appendChild(e);
+  if(g.children.length>4)g.firstChild.remove();
+});
+
+// ---- the day card ----
+let data=null,kind="h";
+try{if(localStorage.getItem("tall-day")==="d")kind="d"}catch(e){}
+const dayNo=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};  // same count as the hadith library's own "Hadith of the day"
+let shownDay=dayNo();
+const W={en:{h:"Hadith of the day",d:"Dhikr of the day",more:"Read the explanation →",tabs:"Today's hadith or dhikr"},
+         ar:{h:"حديث اليوم",d:"ذكر اليوم",more:"اقرأ الشرح ←",tabs:"حديث اليوم أو ذكر اليوم"}};
+function draw(fade){
+  if(!data)return;
+  const A=isAr(),L=A?"ar":"en",w=W[L],la=A?' lang="ar"':' lang="en"',day=dayNo();shownDay=day;
+  $("day").dataset.k=kind;
+  $("dayh").textContent=w[kind];
+  $("ddate").textContent=new Date().toLocaleDateString(A?"ar-EG-u-nu-latn":"en-GB",{weekday:"long",day:"numeric",month:"long"});
+  $("ddate").setAttribute("lang",A?"ar":"en");
+  const tabs=$("dtabs");tabs.setAttribute("aria-label",w.tabs);
+  tabs.innerHTML=["h","d"].map(k=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===kind}"${la}>${esc(w[k])}</button>`).join("");
+  let html;
+  if(kind==="h"){const i=day%data.hadith.length,x=data.hadith[i];
+    html=`<div class="ar" lang="ar">${esc(x.ar)}</div>${A?"":`<p class="en">${esc(x.en)}</p>`}<div class="src"${la}>${esc(x.src[L])}</div>`+
+      `<a class="dmore" href="hadith/${LIBX}#h-${i+1}"${la}>${esc(w.more)}</a>`;
+  }else{const i=day%data.adhkar.length,x=data.adhkar[i];
+    html=`<div class="when"${la}>${esc(x.w[L])}</div>`+x.l.map(l=>`<div class="ln">${l.lab[L]?`<small${la}>${esc(l.lab[L])}</small>`:""}<div class="ar" lang="ar">${x.q?"﴿ ":""}${esc(l.ar)}${x.q?" ﴾":""}</div>${A?"":`<div class="tr">${esc(l.tr)}</div>`}</div>`).join("")+
+      `${A?"":`<p class="en">${esc(x.en)}</p>`}<div class="src"${la}>${esc(x.src[L])}</div><a class="dmore" href="adhkar/${LIBX}#d-${i+1}"${la}>${esc(w.more)}</a>`;
+  }
+  const b=$("dbody");
+  if(fade&&!still){b.classList.add("fade");setTimeout(()=>{b.innerHTML=html;b.classList.remove("fade")},200)}else b.innerHTML=html;
+  $("day").hidden=false;
+}
+$("dtabs").addEventListener("click",e=>{const t=e.target.closest("button[data-k]");if(!t||t.dataset.k===kind)return;
+  kind=t.dataset.k;try{localStorage.setItem("tall-day",kind)}catch(err){}draw(true)});
+$("dtabs").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;kind=kind==="h"?"d":"h";
+  try{localStorage.setItem("tall-day",kind)}catch(err){}draw(true);setTimeout(()=>{const b=$("dtabs").querySelector('[aria-selected="true"]');if(b)b.focus()},220)});
+fetch("today.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.hadith&&d.adhkar){data=d;draw()}}).catch(()=>{});
+addEventListener("tall:lang",()=>draw());
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){sky();if(dayNo()!==shownDay)draw(true)}});
+}
+</script>
 <!-- tall-lang:start -->
 <script>
 /* طَلّ interface language: a small "العربية / English" button. It changes only the page's own words (buttons, labels,

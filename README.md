@@ -41,6 +41,14 @@ After the first visit it works offline. When the files here change, it picks up 
 
 Every page has a small **العربية / English** button (top corner, and in the top bar of an item page). In Arabic it turns the page right to left and shows the whole library in Arabic: the page's own words, and the content too. The hadith, ayat and adhkar always appear in their original Arabic wording from the source, never translated back. Titles, notes, explanations, the companions' stories, the meanings of the names, sources and grades have their own Arabic versions, written from the English and marked «في انتظار مراجعة د. أحمد طه» until Dr. Ahmed Taha has reviewed them. In English everything stays exactly as before. Share pictures follow the chosen language. The choice is remembered. The interface script is the block between `<!-- tall-lang:start -->` and `<!-- tall-lang:end -->` in each page; the Arabic content sits in each library's own script (`XA`, `DA`, `SA`, `AA`).
 
+## Design: colours, motion and the day card
+
+Each library has its own colour and icon: hadith deep green (a book), adhkar sky blue (prayer beads), companions olive (a palm tree), names of Allah gold (a lantern). The home page cards, each library's pages and its share pictures all use them. `app.js` holds the colours (`THEME`) and icons (`ICON`); only colours and decoration change, never the text.
+
+The home page has a dew drop that falls from a leaf (tap it for a ripple), a sky that follows the visitor's time of day, and a "Hadith of the day / Dhikr of the day" card. Cards come in softly as you scroll, and a reading page's parts appear one after another. All motion stops when the device asks for reduced motion.
+
+The day card reads `today.json`, which is built from the two library pages so every text is exactly what the library shows. After changing hadith or adhkar content, rebuild it with `node extract_day.js . today.json` (the script is kept with the project's working files) and raise `VERSION` in `sw.js`.
+
 ## What's in the repo
 
 | Path | What it is |
@@ -52,7 +60,8 @@ Every page has a small **العربية / English** button (top corner, and in t
 | `asma/index.html` | The names of Allah library |
 | `manifest.webmanifest` | App name, colors and icons for installing |
 | `sw.js` | Service worker that keeps the pages and fonts for offline use |
-| `app.js` | Registers the service worker, shows the install button, adds a Home button to the libraries |
+| `app.js` | Registers the service worker, shows the install button, adds a Home button, and gives each library its colour, icon and motion |
+| `today.json` | The hadith and dhikr for the home page's day card, built from the library pages |
 | `icons/` | App icons: the 8-pointed zellige star in terracotta, cream and gold |
 
 ## Turning on GitHub Pages

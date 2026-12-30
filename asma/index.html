@@ -412,7 +412,7 @@ today();route();
 addEventListener("tall:lang",()=>{if(window.__tallFill)window.__tallFill();const y=scrollY;if(reading==="about"){showAbout(1);scrollTo(0,y)}else if(reading){showPage(reading,1);scrollTo(0,y)}else render()});
 }
 </script>
-<script src="../app.js?v=21"></script>
+<script src="../app.js?v=22"></script>
 <!-- tall-share:start -->
 <script>
 /* طَلّ share sheet: "Share" on every item page. Makes the picture in the visitor's own browser (canvas), no server or API.
@@ -426,6 +426,9 @@ addEventListener("tall:lang",()=>{if(window.__tallFill)window.__tallFill();const
   var KIND = { h: "Hadith", d: "Dhikr & dua", s: "Companions of the Prophet", n: "The Names of Allah" };
   var C = { bg: "#F8F6EE", card: "#EDF1E6", ink: "#1E3A2E", soft: "rgba(30,58,46,.74)", line: "rgba(30,58,46,.13)",
     acc: "#2F6B4F", sky: "#4F7F99", sage: "#8FB08A" };
+  // Each library's own colours and icon (set by app.js); without them the picture keeps the طَلّ colours above.
+  var TH = window.__tallTheme || null;
+  if (TH && TH.c) for (var ck in TH.c) C[ck] = TH.c[ck];
   var DROP = "M8 1.2C8 1.2 2.8 7.4 2.8 10.4a5.2 5.2 0 0 0 10.4 0C13.2 7.4 8 1.2 8 1.2z";
   var AR = "Amiri", ARQ = "'Amiri Quran', Amiri", SER = "'Cormorant Garamond', Amiri, Georgia, serif", SANS = "'Source Sans 3', Amiri, system-ui, sans-serif";
   var SIZES = { pt: [1080, 1350, "Portrait"], sq: [1080, 1080, "Square"], st: [1080, 1920, "Story"] };
@@ -629,13 +632,21 @@ addEventListener("tall:lang",()=>{if(window.__tallFill)window.__tallFill();const
       ctx.save(); ctx.shadowColor = "rgba(30,58,46,.16)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
       rr(ctx, M, cardY, cardW, cardH, 40); ctx.fillStyle = C.card; ctx.fill(); ctx.restore();
       rr(ctx, M, cardY, cardW, cardH, 40); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
-      ctx.beginPath(); ctx.arc(W / 2, cardY, 26, 0, 7); ctx.fillStyle = C.bg; ctx.fill();
-      dropAt(ctx, W / 2, cardY, 30, C.sage);
+      if (TH && TH.icon) {
+        // the library's badge on the card's top edge, as on the home page
+        ctx.beginPath(); ctx.arc(W / 2, cardY, 50, 0, 7); ctx.fillStyle = C.bg; ctx.fill();
+        ctx.beginPath(); ctx.arc(W / 2, cardY, 42, 0, 7); ctx.fillStyle = C.acc; ctx.fill();
+        ctx.save(); ctx.translate(W / 2 - 26, cardY - 26); ctx.scale(52 / 24, 52 / 24);
+        ctx.strokeStyle = C.bg; ctx.lineWidth = 1.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(new Path2D(TH.icon)); ctx.restore();
+      } else {
+        ctx.beginPath(); ctx.arc(W / 2, cardY, 26, 0, 7); ctx.fillStyle = C.bg; ctx.fill();
+        dropAt(ctx, W / 2, cardY, 30, C.sage);
+      }
 
       var y0 = cardY + padY + (cardH - 2 * padY - pg.h) / 2;
       pg.items.forEach(function (l) {
-        if (l.rule) { var ry = y0 + l.y; ctx.strokeStyle = "rgba(143,176,138,.7)"; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(W / 2 - 150, ry); ctx.lineTo(W / 2 - 22, ry); ctx.moveTo(W / 2 + 22, ry); ctx.lineTo(W / 2 + 150, ry); ctx.stroke();
+        if (l.rule) { var ry = y0 + l.y; ctx.strokeStyle = C.sage; ctx.globalAlpha = .7; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(W / 2 - 150, ry); ctx.lineTo(W / 2 - 22, ry); ctx.moveTo(W / 2 + 22, ry); ctx.lineTo(W / 2 + 150, ry); ctx.stroke(); ctx.globalAlpha = 1;
           dropAt(ctx, W / 2, ry, 18, C.sage); return; }
         ctx.font = font(l.b, P.s); ctx.fillStyle = l.b.c; ctx.direction = l.b.rtl ? "rtl" : "ltr";
         if ("letterSpacing" in ctx) ctx.letterSpacing = l.b.ls ? l.b.ls + "px" : "0px";
@@ -658,7 +669,7 @@ addEventListener("tall:lang",()=>{if(window.__tallFill)window.__tallFill();const
       ctx.font = "italic 600 " + 26 * z + "px " + SER; ctx.fillStyle = C.acc; ctx.fillText("A Little Drop of Faith.", fx, fy + 40 * z);
       var by = it.ar ? "إعداد: د. أحمد طه" : "Prepared by: Dr. Ahmed Taha";
       ctx.font = it.ar ? "700 " + 27 * z + "px " + AR : "600 " + 24 * z + "px " + SANS; var bw = ctx.measureText(by).width, pw = bw + 72 * z, ph = 52 * z, px = W - M - 8 - pw, py = fy + 2 * z - ph / 2;
-      rr(ctx, px, py, pw, ph, ph / 2); ctx.strokeStyle = "rgba(143,176,138,.9)"; ctx.lineWidth = 2; ctx.stroke();
+      rr(ctx, px, py, pw, ph, ph / 2); ctx.strokeStyle = C.sage; ctx.lineWidth = 2; ctx.stroke();
       dropAt(ctx, px + 28 * z, py + ph / 2, 20 * z, C.sage);
       ctx.fillStyle = C.ink; if (it.ar) { ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.fillText(by, px + pw - 26 * z, py + ph / 2 + 1); ctx.direction = "ltr"; ctx.textAlign = "left"; }
       else ctx.fillText(by, px + 46 * z, py + ph / 2 + 1);
